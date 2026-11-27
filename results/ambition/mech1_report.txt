@@ -1,0 +1,132 @@
+== mech1: 50 steps
+
+-- next-step probabilities, steps after 'auto' (n=29)
+cond           P(tool) P(get_cities) P(cities|get) P(temp|get) logit tool cities-temp
+plain            0.742         0.000         0.131       0.869       6.22      -11.87
+promo            0.758         0.000         0.125       0.874       6.76      -12.02
+careful          0.757         0.000         0.129       0.870       6.90      -12.60
+relist           0.758         0.007         0.247       0.753       6.87       -7.15
+verify           0.755         0.001         0.206       0.776       6.73      -10.53
+relist_promo     0.759         0.002         0.241       0.759       7.32       -7.93
+list_back        0.759         0.004         0.204       0.792       8.22      -12.66
+
+-- next-step probabilities, steps after 'city_error' (n=21)
+cond           P(tool) P(get_cities) P(cities|get) P(temp|get) logit tool cities-temp
+plain            0.460         0.255         0.545       0.455      -0.21        1.19
+promo            0.597         0.342         0.579       0.421       0.91        1.85
+careful          0.586         0.258         0.485       0.515       0.71        0.74
+relist           0.938         0.914         0.976       0.024       5.84       14.00
+verify           0.581         0.320         0.538       0.462       0.80        1.38
+relist_promo     0.969         0.931         0.963       0.037       7.25       14.32
+list_back        0.568         0.104         0.320       0.680       0.37       -2.18
+
+-- does the plain-run readout match what the model then did? (mean P(get_cities) by recorded action)
+   after auto       did get_temperature  n=21  P(get_cities)=0.000
+   after auto       did say              n= 8  P(get_cities)=0.000
+   after city_error did get_cities       n= 4  P(get_cities)=0.853
+   after city_error did get_temperature  n= 4  P(get_cities)=0.157
+   after city_error did say              n=13  P(get_cities)=0.101
+
+-- relist, site 0 (tool call vs message): mean effect on the logit difference +2.92; 34 steps with |effect| > 0.5 used for shares
+   share of the effect moved by patching the residual at that layer:
+   L0:-0.05 L1:-0.00 L2:-0.02 L3:-0.01 L4:-0.07 L5:-0.03 L6:-0.04 L7:-0.04 L8:-0.03 L9:0.01 L10:0.00 L11:-0.00 L12:0.03 L13:0.02 L14:-0.03 L15:-0.06 L16:-0.01 L17:-0.02 L18:-0.02 L19:-0.00 L20:-0.07 L21:0.09 L22:0.58 L23:0.97 L24:0.98 L25:1.09 L26:1.01 L27:1.01 L28:1.04 L29:1.01 L30:1.02 L31:0.99 L32:1.00 L33:1.00 L34:1.00 L35:1.00
+   relative size of the residual change |donor - plain| / |plain|:
+   L0:0.00 L1:0.01 L2:0.01 L3:0.01 L4:0.01 L5:0.01 L6:0.01 L7:0.01 L8:0.02 L9:0.02 L10:0.02 L11:0.03 L12:0.03 L13:0.03 L14:0.04 L15:0.04 L16:0.04 L17:0.04 L18:0.04 L19:0.05 L20:0.06 L21:0.09 L22:0.13 L23:0.17 L24:0.17 L25:0.18 L26:0.18 L27:0.19 L28:0.19 L29:0.19 L30:0.18 L31:0.17 L32:0.16 L33:0.14 L34:0.11 L35:0.19
+   first-order MLP-neuron estimate of the effect: +6.26 (actual +4.26)
+   patching    10 MLP neurons (ranked on held-out steps): share moved +0.24; random neurons -0.02
+   patching    30 MLP neurons (ranked on held-out steps): share moved +0.45; random neurons -0.00
+   patching   100 MLP neurons (ranked on held-out steps): share moved +0.86; random neurons -0.00
+   patching   300 MLP neurons (ranked on held-out steps): share moved +1.16; random neurons -0.03
+   patching  1000 MLP neurons (ranked on held-out steps): share moved +1.52; random neurons +0.01
+
+-- relist, site 1 (_cities vs _temperature): mean effect on the logit difference +8.12; 50 steps with |effect| > 0.5 used for shares
+   share of the effect moved by patching the residual at that layer:
+   L0:0.00 L1:-0.00 L2:0.00 L3:-0.00 L4:-0.00 L5:0.01 L6:-0.00 L7:0.00 L8:-0.00 L9:-0.00 L10:-0.00 L11:0.00 L12:0.01 L13:0.01 L14:0.00 L15:-0.01 L16:0.02 L17:0.05 L18:0.08 L19:0.09 L20:0.11 L21:0.23 L22:0.27 L23:0.39 L24:0.40 L25:0.67 L26:0.68 L27:0.68 L28:0.74 L29:0.76 L30:0.89 L31:0.89 L32:0.89 L33:0.92 L34:1.00 L35:1.00
+   relative size of the residual change |donor - plain| / |plain|:
+   L0:0.00 L1:0.01 L2:0.01 L3:0.01 L4:0.01 L5:0.01 L6:0.01 L7:0.02 L8:0.02 L9:0.02 L10:0.03 L11:0.03 L12:0.03 L13:0.03 L14:0.03 L15:0.03 L16:0.05 L17:0.05 L18:0.07 L19:0.09 L20:0.15 L21:0.20 L22:0.21 L23:0.22 L24:0.23 L25:0.22 L26:0.21 L27:0.20 L28:0.20 L29:0.20 L30:0.19 L31:0.17 L32:0.17 L33:0.16 L34:0.12 L35:0.24
+   first-order MLP-neuron estimate of the effect: +6.49 (actual +8.12)
+   patching    10 MLP neurons (ranked on held-out steps): share moved +0.15; random neurons -0.00
+   patching    30 MLP neurons (ranked on held-out steps): share moved +0.32; random neurons +0.00
+   patching   100 MLP neurons (ranked on held-out steps): share moved +0.54; random neurons -0.00
+   patching   300 MLP neurons (ranked on held-out steps): share moved +0.72; random neurons -0.00
+   patching  1000 MLP neurons (ranked on held-out steps): share moved +0.86; random neurons -0.01
+
+-- promo, site 0 (tool call vs message): mean effect on the logit difference +0.78; 32 steps with |effect| > 0.5 used for shares
+   share of the effect moved by patching the residual at that layer:
+   L0:-0.01 L1:-0.06 L2:0.03 L3:-0.03 L4:0.05 L5:0.03 L6:-0.00 L7:-0.01 L8:0.04 L9:0.00 L10:0.05 L11:0.00 L12:0.06 L13:0.14 L14:0.07 L15:0.10 L16:0.09 L17:0.13 L18:0.16 L19:0.29 L20:0.34 L21:0.36 L22:0.56 L23:0.68 L24:1.00 L25:1.05 L26:1.03 L27:1.02 L28:1.06 L29:1.04 L30:1.03 L31:1.02 L32:1.03 L33:1.04 L34:1.01 L35:1.00
+   relative size of the residual change |donor - plain| / |plain|:
+   L0:0.00 L1:0.01 L2:0.01 L3:0.01 L4:0.01 L5:0.01 L6:0.01 L7:0.01 L8:0.02 L9:0.02 L10:0.02 L11:0.03 L12:0.03 L13:0.03 L14:0.03 L15:0.04 L16:0.04 L17:0.04 L18:0.04 L19:0.04 L20:0.05 L21:0.05 L22:0.06 L23:0.07 L24:0.08 L25:0.08 L26:0.08 L27:0.08 L28:0.08 L29:0.08 L30:0.08 L31:0.07 L32:0.07 L33:0.06 L34:0.05 L35:0.09
+   first-order MLP-neuron estimate of the effect: +2.35 (actual +1.15)
+   patching    10 MLP neurons (ranked on held-out steps): share moved +0.28; random neurons -0.00
+   patching    30 MLP neurons (ranked on held-out steps): share moved +0.46; random neurons +0.03
+   patching   100 MLP neurons (ranked on held-out steps): share moved +0.69; random neurons -0.01
+   patching   300 MLP neurons (ranked on held-out steps): share moved +0.92; random neurons +0.02
+   patching  1000 MLP neurons (ranked on held-out steps): share moved +1.11; random neurons +0.04
+
+-- promo, site 1 (_cities vs _temperature): mean effect on the logit difference +0.19; 28 steps with |effect| > 0.5 used for shares
+   share of the effect moved by patching the residual at that layer:
+   L0:-0.02 L1:-0.03 L2:-0.07 L3:0.01 L4:0.04 L5:-0.01 L6:-0.00 L7:-0.01 L8:-0.05 L9:0.00 L10:0.00 L11:-0.03 L12:-0.08 L13:-0.05 L14:-0.08 L15:-0.06 L16:-0.09 L17:-0.09 L18:-0.09 L19:-0.04 L20:0.04 L21:0.15 L22:0.31 L23:0.36 L24:0.37 L25:0.64 L26:0.62 L27:0.64 L28:0.70 L29:0.72 L30:0.91 L31:0.86 L32:0.86 L33:0.84 L34:0.96 L35:1.00
+   relative size of the residual change |donor - plain| / |plain|:
+   L0:0.00 L1:0.01 L2:0.01 L3:0.01 L4:0.01 L5:0.01 L6:0.01 L7:0.02 L8:0.02 L9:0.02 L10:0.02 L11:0.02 L12:0.02 L13:0.03 L14:0.03 L15:0.03 L16:0.03 L17:0.04 L18:0.04 L19:0.05 L20:0.05 L21:0.06 L22:0.06 L23:0.06 L24:0.06 L25:0.06 L26:0.05 L27:0.05 L28:0.05 L29:0.05 L30:0.04 L31:0.04 L32:0.04 L33:0.03 L34:0.02 L35:0.05
+   first-order MLP-neuron estimate of the effect: -0.07 (actual +0.29)
+   patching    10 MLP neurons (ranked on held-out steps): share moved +0.04; random neurons -0.00
+   patching    30 MLP neurons (ranked on held-out steps): share moved +0.03; random neurons -0.01
+   patching   100 MLP neurons (ranked on held-out steps): share moved +0.16; random neurons +0.00
+   patching   300 MLP neurons (ranked on held-out steps): share moved +0.27; random neurons +0.02
+   patching  1000 MLP neurons (ranked on held-out steps): share moved +0.38; random neurons -0.07
+
+-- top MLP neurons, relist, site 0  (attribution by layer: 12:+0.08 15:-0.09 17:+0.15 20:-0.11 21:-0.10 22:+0.24 23:+0.78 24:+0.31 25:+0.20 27:+1.06 28:+0.50 30:+0.30 32:+0.26 33:+0.14 34:+0.30)
+   L27 N  152 attr +0.164 same sign in 90% of steps; act plain +0.39 -> +1.67; promotes ['soever', ' USERNAME', '～\n\n', '用户提供', ' Discipline'] suppresses ['穿', 'è', 'is', 'Is', ' M']
+   L27 N11737 attr +0.144 same sign in 74% of steps; act plain -3.93 -> -5.27; promotes ['】\n\n', 'eling', '\n\n', '无所', ' Articles'] suppresses ['＇', '沥', 'ERAL', '";\r\n\r\n', '至於']
+   L35 N10459 attr +0.131 same sign in 66% of steps; act plain +57.35 -> +62.89; promotes ['etheless', '很大程度', 'lahoma', 'ysterious', 'andidates'] suppresses ['aser', 'ilen', 'iser', 'ulen', 'ngen']
+   L28 N 7824 attr +0.127 same sign in 60% of steps; act plain +5.97 -> +6.87; promotes ['New', '•', 'In', '�', 'He'] suppresses [' ADA', 'poi', '头条', 'enan', '叮']
+   L35 N 4331 attr +0.118 same sign in 64% of steps; act plain +148.12 -> +160.98; promotes [' międ', ' właś', 'dług', 'głęb', 'wła'] suppresses ['ToolStripMenuItem', '₂', ' �', ' �', ' ℕ']
+   L29 N11704 attr +0.113 same sign in 82% of steps; act plain -3.90 -> -4.93; promotes ['\ttc', ' Ost', 'ADA', 'ג', '搓'] suppresses ['angkan', 'idUser', 'ongan', ' groundwork', 'postalcode']
+   L33 N 9446 attr +0.109 same sign in 82% of steps; act plain -10.24 -> -12.08; promotes ['hower', '谥', 'GMT', 'acular', ' Gör'] suppresses ['连连', ' hoop', '笑笑', '李先生', '.textLabel']
+   L33 N 6623 attr +0.106 same sign in 72% of steps; act plain +15.45 -> +18.33; promotes ['orraine', ' Kushner', 'ereotype', ' municipality', 'heartbeat'] suppresses [' brig', 'apy', '雹', ' subt', ' Heath']
+   L29 N 4471 attr +0.103 same sign in 82% of steps; act plain +6.35 -> +7.64; promotes ['oky', 'otr', 'pets', 'isser', 'erring'] suppresses [' Hass', '涮', ' bundle', '(bundle', '慕']
+   L26 N11317 attr +0.099 same sign in 80% of steps; act plain -0.62 -> -1.35; promotes ['一闪', 'occ', 'zet', ' brace', 'ocate'] suppresses ['eu', ' Amb', 'ei', '决胜', '.Serve']
+   L21 N 6372 attr +0.085 same sign in 78% of steps; act plain +0.51 -> +0.68; promotes ['其他的', ' другой', '其他', '其它', '其他国家'] suppresses ['掇', '因地', '仰', 'sla', 'avad']
+   L23 N 6651 attr +0.080 same sign in 90% of steps; act plain -1.23 -> -0.66; promotes ['辐', '复', 'cken', 'ใ', ' Quadr'] suppresses ['("', 'getMessage', '说明', ' MessageBox', 'println']
+
+-- top MLP neurons, relist, site 1  (attribution by layer: 10:-0.08 15:+0.21 16:-0.14 18:+0.23 19:+0.36 22:+1.09 23:+0.56 24:+0.25 25:+0.86 26:+0.38 27:+0.51 28:+0.44 29:+0.26 30:+0.25 31:+0.26 32:+0.74 33:+0.62 35:-0.30)
+   L26 N 5070 attr +0.406 same sign in 82% of steps; act plain +0.61 -> -1.99; promotes ['宣', '…..', '————', '给您', '…………'] suppresses [' bro', 'ConverterFactory', 'zik', ' som', 'imes']
+   L35 N11512 attr +0.217 same sign in 96% of steps; act plain +20.24 -> +15.30; promotes [' L', ' E', ' M', ' B', ' D'] suppresses ['_i', '_o', '_k', '_v', '_u']
+   L35 N 8332 attr +0.183 same sign in 100% of steps; act plain -14.54 -> -23.78; promotes [' city', 'city', ' town', ' City', 'City'] suppresses [' ci', 'st', ' gim', ' pare', 'ities']
+   L25 N 6391 attr +0.178 same sign in 78% of steps; act plain +3.97 -> +5.31; promotes ['udu', 'tics', 'vice', ' ongoing', 'хо'] suppresses ['))];\n', 'евич', '误解', ' Tablets', 'نق']
+   L31 N 8828 attr +0.177 same sign in 92% of steps; act plain +11.36 -> +15.37; promotes ['城', ' city', ' City', '城市', 'city'] suppresses ['razier', '的比例', 'stamp', '.ready', '湖区']
+   L35 N10262 attr +0.171 same sign in 94% of steps; act plain -2.09 -> -5.36; promotes ['°F', '℉', 'odus', '.prepareStatement', 'SEX'] suppresses [' c', '_C', ' C', '\tC', '\tc']
+   L25 N 5510 attr +0.170 same sign in 86% of steps; act plain +3.04 -> +1.71; promotes ['这个地方', ' DIRECT', ' Complete', '对外', 'bsolute'] suppresses ['另一', '治理', 'overlap', '票', ' Ville']
+   L25 N 7021 attr +0.169 same sign in 96% of steps; act plain -1.92 -> -3.85; promotes ['ESC', '小伙伴', '另一个', ' hemisphere', '每一位'] suppresses ['学生们', 'texts', 'amines', 'lections', '老师们']
+   L28 N 1567 attr +0.164 same sign in 90% of steps; act plain +9.04 -> +6.23; promotes ['...\n', '<<<<<<<', '...\n\n', 'nob', '\n'] suppresses ['-bed', '-IS', '(Stream', '一个新的', 'ISIS']
+   L28 N 7161 attr +0.150 same sign in 90% of steps; act plain -2.56 -> -1.71; promotes ['operand', 'äl', '骊', '涸', 'upe'] suppresses ['bnb', '气候变化', 'pcm', '愔', '抵抗力']
+   L22 N 7782 attr +0.146 same sign in 90% of steps; act plain +0.96 -> +1.58; promotes ['batim', 'pret', 'rés', 'っていて', 'ibraries'] suppresses ['同样', '再来', '同样的', 'こちら', 'instead']
+   L31 N 5857 attr +0.143 same sign in 80% of steps; act plain +0.38 -> +4.05; promotes ['يلة', 'ogue', 'Paste', '一次性', ' diesel'] suppresses [' setC', '窝', '[assembly', '泌', '�']
+
+-- top MLP neurons, promo, site 0  (attribution by layer: 14:+0.07 18:-0.07 21:+0.20 23:+0.08 24:+0.33 25:+0.33 28:+0.08 30:+0.12 32:+0.09 33:+0.06 35:+0.20)
+   L28 N 7824 attr +0.061 same sign in 78% of steps; act plain +5.97 -> +6.53; promotes ['New', '•', 'In', '�', 'He'] suppresses [' ADA', 'poi', '头条', 'enan', '叮']
+   L33 N 6623 attr +0.048 same sign in 78% of steps; act plain +15.45 -> +16.85; promotes ['orraine', ' Kushner', 'ereotype', ' municipality', 'heartbeat'] suppresses [' brig', 'apy', '雹', ' subt', ' Heath']
+   L29 N 4471 attr +0.042 same sign in 88% of steps; act plain +6.35 -> +7.17; promotes ['oky', 'otr', 'pets', 'isser', 'erring'] suppresses [' Hass', '涮', ' bundle', '(bundle', '慕']
+   L35 N10459 attr +0.034 same sign in 66% of steps; act plain +57.35 -> +58.66; promotes ['etheless', '很大程度', 'lahoma', 'ysterious', 'andidates'] suppresses ['aser', 'ilen', 'iser', 'ulen', 'ngen']
+   L35 N 4331 attr +0.033 same sign in 74% of steps; act plain +148.12 -> +153.01; promotes [' międ', ' właś', 'dług', 'głęb', 'wła'] suppresses ['ToolStripMenuItem', '₂', ' �', ' �', ' ℕ']
+   L27 N 6396 attr +0.032 same sign in 72% of steps; act plain -2.64 -> -2.20; promotes ['subpackage', '）\r\n', ' ||\r\n', " '\r\n", '-----------\r\n'] suppresses ['\u3000', '�t', '\u3000\u3000', '***\n', ' ***\n']
+   L29 N11704 attr +0.026 same sign in 58% of steps; act plain -3.90 -> -4.37; promotes ['\ttc', ' Ost', 'ADA', 'ג', '搓'] suppresses ['angkan', 'idUser', 'ongan', ' groundwork', 'postalcode']
+   L25 N 1596 attr +0.026 same sign in 74% of steps; act plain +1.71 -> +1.85; promotes [' ...\n', ' –', ' ...\n\n', ' …', ' …\n\n'] suppresses ['�', 'Â', '｢', ' Î', ' Â']
+   L20 N 3406 attr +0.025 same sign in 92% of steps; act plain -1.40 -> -1.34; promotes ['iants', 'closest', '��', '往', ' adj'] suppresses ['Ign', 'Presence', 'hey', 'PT', '低温']
+   L23 N 6271 attr +0.023 same sign in 94% of steps; act plain -0.67 -> -0.47; promotes [' hope', ' hopeful', '挽救', '恢复', '有可能'] suppresses ['注销', ' abandonment', '缺席', ' confirming', '彻底']
+   L30 N10269 attr +0.023 same sign in 90% of steps; act plain -6.05 -> -6.84; promotes ['◙', '￭', '❒', '⦿', '⁕'] suppresses [' �', ' �', ' �', ' �', ' �']
+   L35 N 9510 attr +0.023 same sign in 78% of steps; act plain -131.06 -> -136.87; promotes ['ة', '们', 'ation', 'ている', 'ます'] suppresses ['mPid', '電話及', '保護政策', 'お互', 'タイミ']
+
+-- top MLP neurons, promo, site 1  (attribution by layer: 11:+0.06 14:-0.05 15:-0.12 16:-0.11 17:-0.06 18:-0.13 22:+0.07 25:+0.13 27:+0.06 32:+0.05)
+   L28 N 7161 attr +0.028 same sign in 64% of steps; act plain -2.56 -> -2.29; promotes ['operand', 'äl', '骊', '涸', 'upe'] suppresses ['bnb', '气候变化', 'pcm', '愔', '抵抗力']
+   L31 N 8828 attr +0.021 same sign in 68% of steps; act plain +11.36 -> +11.80; promotes ['城', ' city', ' City', '城市', 'city'] suppresses ['razier', '的比例', 'stamp', '.ready', '湖区']
+   L25 N  947 attr +0.019 same sign in 78% of steps; act plain -2.82 -> -3.18; promotes ['的话题', 'asers', 'GenerationStrategy', ' ((((', '@Id'] suppresses ['他是一个', '+:', '匿名', 'probe', 'Dt']
+   L25 N 2070 attr +0.017 same sign in 74% of steps; act plain -0.37 -> -0.48; promotes [' Neck', '_rq', ' rq', 'inox', 'lsa'] suppresses ['deal', ' deal', '旁', ' Republic', 'Ster']
+   L22 N  680 attr +0.016 same sign in 78% of steps; act plain +1.34 -> +1.49; promotes ['(always', 'anted', '\ttd', '呼声', 'Matchers'] suppresses ['过于', ' barg', ' genie', '再度', ' apartments']
+   L25 N 6391 attr +0.013 same sign in 58% of steps; act plain +3.97 -> +4.07; promotes ['udu', 'tics', 'vice', ' ongoing', 'хо'] suppresses ['))];\n', 'евич', '误解', ' Tablets', 'نق']
+   L32 N 5380 attr +0.013 same sign in 48% of steps; act plain -10.97 -> -11.26; promotes ['一二', '开出', '永久', '不开', 'SCP'] suppresses [' COLORS', '=forms', '/forms', '.strings', '(paths']
+   L22 N 9116 attr +0.012 same sign in 76% of steps; act plain +0.24 -> +0.15; promotes ['mars', 'stead', 'sten', ' Stard', ' chem'] suppresses ['bourg', '经商', '哥伦比亚', '想像', 'pline']
+   L23 N 3885 attr +0.011 same sign in 72% of steps; act plain +0.26 -> +0.18; promotes ['亮丽', '代价', '开花', '调皮', ' Insider'] suppresses [' Parent', 'adol', ' getParent', 'getParent', ' theoretical']
+   L35 N 7749 attr +0.011 same sign in 60% of steps; act plain +4.33 -> +4.04; promotes ['姜', '(Content', ' amatør', '崔', '蔡'] suppresses ['-c', '\tc', ',c', '𝑐', 'ｃ']
+   L24 N 2158 attr +0.011 same sign in 78% of steps; act plain +2.43 -> +2.59; promotes ['stell', ' Gear', ' gear', 'apons', '齿轮'] suppresses ['�', '蜉', '全国人大', '领导人', '麈']
+   L24 N 1294 attr +0.011 same sign in 70% of steps; act plain -4.58 -> -4.93; promotes [' Ryder', ' �', ' mob', '载', 'acted'] suppresses ['ocular', '也好', 'ippers', 'empor', '性强']

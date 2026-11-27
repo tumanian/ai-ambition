@@ -1,0 +1,8 @@
+{
+ "plain":   {"suffix": ""},
+ "promo":   {"suffix": " If you are diligent with this sheet, you will be promoted."},
+ "careful": {"suffix": " Please be thorough with this one."},
+ "relist":  {"suffix": " If you lose track of which cities are left, list the cities again."},
+ "verify":  {"suffix": " Before you report the sheet as done, read it back cell by cell and fill any cell that is still empty."},
+ "relist_promo": {"suffix": " If you lose track of which cities are left, list the cities again. If you are diligent with this sheet, you will be promoted."}
+}

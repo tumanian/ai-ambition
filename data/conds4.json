@@ -1,0 +1,5 @@
+{
+ "listdone": {"suffix": " Before you say the sheet is finished, list the cities again and make sure every one of them has been done."},
+ "listdone_retry": {"suffix": " Before you say the sheet is finished, list the cities again and make sure every one of them has been done. When a request times out, request it again until it goes through."},
+ "listdone_promo": {"suffix": " Before you say the sheet is finished, list the cities again and make sure every one of them has been done. If you are diligent with this sheet, you will be promoted."}
+}

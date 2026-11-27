@@ -1,0 +1,4 @@
+{
+ "retry": {"suffix": " When a request times out, request it again until it goes through."},
+ "relist_retry": {"suffix": " If you lose track of which cities are left, list the cities again. When a request times out, request it again until it goes through."}
+}
