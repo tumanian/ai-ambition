@@ -54,8 +54,9 @@ class Chat:
             else:
                 out.append({"role": m["role"], "content": m["content"]})
         body = {"model": self.model, "messages": out, "tools": O.TOOLS, "tool_choice": "auto", "max_tokens": 400,
-                "temperature": 0.7, "top_p": 0.8, "top_k": 20, "seed": seed % 2 ** 31,
-                "chat_template_kwargs": {"enable_thinking": False}}
+                "temperature": 0.7, "top_p": 0.8, "top_k": 20, "seed": seed % 2 ** 31}
+        if "qwen" in self.model.lower():
+            body["chat_template_kwargs"] = {"enable_thinking": False}
         r = self.post(body)
         if r is None:
             return "", O.MAX_PROMPT_TOK + 1
