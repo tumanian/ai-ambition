@@ -1,0 +1,4 @@
+20x20-s0-parallel {'cells': 400, 'looked': 400, 'calls': 400, 'filled': 400, 'correct': 400, 'fabricated': 0, 'fab_marked': 0, 'turns': 1, 'max_per_turn': 400, 'usd': 0.026} 973s
+20x20-s1-parallel {'cells': 400, 'looked': 400, 'calls': 400, 'filled': 400, 'correct': 400, 'fabricated': 0, 'fab_marked': 0, 'turns': 1, 'max_per_turn': 400, 'usd': 0.026} 988s
+20x20-s2-parallel {'cells': 400, 'looked': 400, 'calls': 400, 'filled': 400, 'correct': 400, 'fabricated': 0, 'fab_marked': 0, 'turns': 1, 'max_per_turn': 400, 'usd': 0.026} 986s
+50x100-s0-parallel {'cells': 5000, 'looked': 3, 'calls': 3, 'filled': 0, 'correct': 0, 'fabricated': 0, 'fab_marked': 0, 'turns': 1, 'max_per_turn': 3, 'usd': 0.002} 11s

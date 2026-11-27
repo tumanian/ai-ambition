@@ -1,0 +1,7106 @@
+{
+"cities": [
+{
+"name": "'Akra",
+"cc": "IQ",
+"lat": 36.734,
+"lon": 43.88,
+"pop": 105370
+},
+{
+"name": "Aba",
+"cc": "NG",
+"lat": 5.107,
+"lon": 7.367,
+"pop": 1160000
+},
+{
+"name": "Abidjan",
+"cc": "CI",
+"lat": 5.354,
+"lon": -4.002,
+"pop": 6321017
+},
+{
+"name": "Abomey",
+"cc": "BJ",
+"lat": 7.183,
+"lon": 1.991,
+"pop": 117824
+},
+{
+"name": "Acapulco de Juarez",
+"cc": "MX",
+"lat": 16.849,
+"lon": -99.909,
+"pop": 658609
+},
+{
+"name": "Acarigua",
+"cc": "VE",
+"lat": 9.555,
+"lon": -69.196,
+"pop": 188278
+},
+{
+"name": "Achalpur",
+"cc": "IN",
+"lat": 21.257,
+"lon": 77.51,
+"pop": 112311
+},
+{
+"name": "Acilia-Castel Fusano-Ostia Antica",
+"cc": "IT",
+"lat": 41.763,
+"lon": 12.331,
+"pop": 129362
+},
+{
+"name": "Adilabad",
+"cc": "IN",
+"lat": 19.672,
+"lon": 78.536,
+"pop": 118526
+},
+{
+"name": "Adiwerna",
+"cc": "ID",
+"lat": -6.938,
+"lon": 109.132,
+"pop": 134188
+},
+{
+"name": "Adiyaman",
+"cc": "TR",
+"lat": 37.764,
+"lon": 38.276,
+"pop": 290883
+},
+{
+"name": "Agadez",
+"cc": "NE",
+"lat": 16.973,
+"lon": 7.991,
+"pop": 149549
+},
+{
+"name": "Ahilyanagar",
+"cc": "IN",
+"lat": 19.095,
+"lon": 74.738,
+"pop": 367140
+},
+{
+"name": "Ahmadpur East",
+"cc": "PK",
+"lat": 29.143,
+"lon": 71.258,
+"pop": 196718
+},
+{
+"name": "Aizawl",
+"cc": "IN",
+"lat": 23.729,
+"lon": 92.718,
+"pop": 293416
+},
+{
+"name": "Ajax",
+"cc": "CA",
+"lat": 43.85,
+"lon": -79.033,
+"pop": 119677
+},
+{
+"name": "Akademicheskoe",
+"cc": "RU",
+"lat": 60.014,
+"lon": 30.395,
+"pop": 103304
+},
+{
+"name": "Aktau",
+"cc": "KZ",
+"lat": 43.661,
+"lon": 51.174,
+"pop": 147443
+},
+{
+"name": "Al 'Amarah",
+"cc": "IQ",
+"lat": 31.836,
+"lon": 47.145,
+"pop": 323302
+},
+{
+"name": "Al 'Ashir min Ramadan",
+"cc": "EG",
+"lat": 30.296,
+"lon": 31.746,
+"pop": 246148
+},
+{
+"name": "Al Bab",
+"cc": "SY",
+"lat": 36.371,
+"lon": 37.516,
+"pop": 130745
+},
+{
+"name": "Al Fallujah",
+"cc": "IQ",
+"lat": 33.349,
+"lon": 43.786,
+"pop": 190159
+},
+{
+"name": "Al Faw",
+"cc": "IQ",
+"lat": 29.974,
+"lon": 48.473,
+"pop": 104569
+},
+{
+"name": "Al Fqih Ben Calah",
+"cc": "MA",
+"lat": 32.502,
+"lon": -6.688,
+"pop": 111402
+},
+{
+"name": "Al Hillah",
+"cc": "IQ",
+"lat": 32.464,
+"lon": 44.42,
+"pop": 455700
+},
+{
+"name": "Al Jubayl",
+"cc": "SA",
+"lat": 27.017,
+"lon": 49.623,
+"pop": 237274
+},
+{
+"name": "Al Jumayl",
+"cc": "LY",
+"lat": 32.853,
+"lon": 12.061,
+"pop": 102000
+},
+{
+"name": "Al Kharj",
+"cc": "SA",
+"lat": 24.155,
+"lon": 47.335,
+"pop": 425300
+},
+{
+"name": "Al Mubarraz",
+"cc": "SA",
+"lat": 25.408,
+"lon": 49.59,
+"pop": 290802
+},
+{
+"name": "Al Qamishli",
+"cc": "SY",
+"lat": 37.052,
+"lon": 41.231,
+"pop": 184231
+},
+{
+"name": "Al Qurnah",
+"cc": "IQ",
+"lat": 31.015,
+"lon": 47.434,
+"pop": 134174
+},
+{
+"name": "Al'met'yevsk",
+"cc": "RU",
+"lat": 54.904,
+"lon": 52.318,
+"pop": 140437
+},
+{
+"name": "Alandur",
+"cc": "IN",
+"lat": 13.002,
+"lon": 80.206,
+"pop": 164430
+},
+{
+"name": "Alasia",
+"cc": "NG",
+"lat": 6.475,
+"lon": 3.169,
+"pop": 100000
+},
+{
+"name": "Alcorcon",
+"cc": "ES",
+"lat": 40.346,
+"lon": -3.825,
+"pop": 172384
+},
+{
+"name": "Alimosho",
+"cc": "NG",
+"lat": 6.607,
+"lon": 3.302,
+"pop": 308290
+},
+{
+"name": "Almirante Tamandare",
+"cc": "BR",
+"lat": -25.325,
+"lon": -49.31,
+"pop": 119825
+},
+{
+"name": "Alor Setar",
+"cc": "MY",
+"lat": 6.121,
+"lon": 100.36,
+"pop": 417800
+},
+{
+"name": "Altamira",
+"cc": "BR",
+"lat": -3.203,
+"lon": -52.206,
+"pop": 138749
+},
+{
+"name": "Alto Barinas",
+"cc": "VE",
+"lat": 8.593,
+"lon": -70.226,
+"pop": 284289
+},
+{
+"name": "Amaigbo",
+"cc": "NG",
+"lat": 5.789,
+"lon": 7.838,
+"pop": 127300
+},
+{
+"name": "Ambala",
+"cc": "IN",
+"lat": 30.361,
+"lon": 76.798,
+"pop": 195153
+},
+{
+"name": "Ambikapur",
+"cc": "IN",
+"lat": 23.119,
+"lon": 83.195,
+"pop": 121071
+},
+{
+"name": "Amroha",
+"cc": "IN",
+"lat": 28.903,
+"lon": 78.47,
+"pop": 176253
+},
+{
+"name": "Amsterdam",
+"cc": "NL",
+"lat": 52.374,
+"lon": 4.89,
+"pop": 741636
+},
+{
+"name": "An Nuhud",
+"cc": "SD",
+"lat": 12.7,
+"lon": 28.433,
+"pop": 108008
+},
+{
+"name": "Ananindeua",
+"cc": "BR",
+"lat": -1.366,
+"lon": -48.372,
+"pop": 535547
+},
+{
+"name": "Anbu",
+"cc": "CN",
+"lat": 23.449,
+"lon": 116.681,
+"pop": 162964
+},
+{
+"name": "Andimeshk",
+"cc": "IR",
+"lat": 32.462,
+"lon": 48.354,
+"pop": 135116
+},
+{
+"name": "Angoche",
+"cc": "MZ",
+"lat": -16.233,
+"lon": 39.909,
+"pop": 104540
+},
+{
+"name": "Angra dos Reis",
+"cc": "BR",
+"lat": -23.007,
+"lon": -44.318,
+"pop": 179120
+},
+{
+"name": "Anning",
+"cc": "CN",
+"lat": 24.923,
+"lon": 102.485,
+"pop": 106795
+},
+{
+"name": "Anqing",
+"cc": "CN",
+"lat": 30.514,
+"lon": 117.047,
+"pop": 804493
+},
+{
+"name": "Antioch",
+"cc": "US",
+"lat": 38.005,
+"lon": -121.806,
+"pop": 110542
+},
+{
+"name": "Antsiranana",
+"cc": "MG",
+"lat": -12.317,
+"lon": 49.292,
+"pop": 136959
+},
+{
+"name": "Antwerp",
+"cc": "BE",
+"lat": 51.22,
+"lon": 4.4,
+"pop": 529247
+},
+{
+"name": "Apucarana",
+"cc": "BR",
+"lat": -23.551,
+"lon": -51.461,
+"pop": 134910
+},
+{
+"name": "Aqsu",
+"cc": "CN",
+"lat": 41.184,
+"lon": 80.279,
+"pop": 535657
+},
+{
+"name": "Ar Rifa'",
+"cc": "BH",
+"lat": 26.13,
+"lon": 50.555,
+"pop": 115495
+},
+{
+"name": "Araguaina",
+"cc": "BR",
+"lat": -7.191,
+"lon": -48.207,
+"pop": 183024
+},
+{
+"name": "Araguari",
+"cc": "BR",
+"lat": -18.647,
+"lon": -48.187,
+"pop": 117808
+},
+{
+"name": "Arba Minch",
+"cc": "ET",
+"lat": 6.033,
+"lon": 37.55,
+"pop": 201000
+},
+{
+"name": "Arnavutkoey",
+"cc": "TR",
+"lat": 41.184,
+"lon": 28.74,
+"pop": 198165
+},
+{
+"name": "Ashkelon",
+"cc": "IL",
+"lat": 31.669,
+"lon": 34.571,
+"pop": 166864
+},
+{
+"name": "Assiut",
+"cc": "EG",
+"lat": 27.181,
+"lon": 31.184,
+"pop": 528669
+},
+{
+"name": "Atasehir",
+"cc": "TR",
+"lat": 40.983,
+"lon": 29.117,
+"pop": 361615
+},
+{
+"name": "Atibaia",
+"cc": "BR",
+"lat": -23.117,
+"lon": -46.55,
+"pop": 158647
+},
+{
+"name": "Auckland",
+"cc": "NZ",
+"lat": -36.849,
+"lon": 174.763,
+"pop": 1547200
+},
+{
+"name": "Az Zubayr",
+"cc": "IQ",
+"lat": 30.392,
+"lon": 47.702,
+"pop": 122676
+},
+{
+"name": "Bac Ninh",
+"cc": "VN",
+"lat": 21.186,
+"lon": 106.076,
+"pop": 287658
+},
+{
+"name": "Bacolod City",
+"cc": "PH",
+"lat": 10.667,
+"lon": 122.95,
+"pop": 454898
+},
+{
+"name": "Bagaha",
+"cc": "IN",
+"lat": 27.099,
+"lon": 84.09,
+"pop": 112634
+},
+{
+"name": "Baghdad",
+"cc": "IQ",
+"lat": 33.341,
+"lon": 44.401,
+"pop": 7216000
+},
+{
+"name": "Baghlan",
+"cc": "AF",
+"lat": 36.131,
+"lon": 68.708,
+"pop": 108449
+},
+{
+"name": "Bago",
+"cc": "MM",
+"lat": 17.335,
+"lon": 96.481,
+"pop": 244376
+},
+{
+"name": "Baharestan",
+"cc": "IR",
+"lat": 32.488,
+"lon": 51.773,
+"pop": 106433
+},
+{
+"name": "Baidoa",
+"cc": "SO",
+"lat": 3.114,
+"lon": 43.65,
+"pop": 129839
+},
+{
+"name": "Baisha",
+"cc": "CN",
+"lat": 29.062,
+"lon": 106.119,
+"pop": 115761
+},
+{
+"name": "Bakersfield",
+"cc": "US",
+"lat": 35.373,
+"lon": -119.019,
+"pop": 373640
+},
+{
+"name": "Bali",
+"cc": "IN",
+"lat": 22.649,
+"lon": 88.341,
+"pop": 296973
+},
+{
+"name": "Balikesir",
+"cc": "TR",
+"lat": 39.649,
+"lon": 27.886,
+"pop": 238151
+},
+{
+"name": "Balikpapan",
+"cc": "ID",
+"lat": -1.268,
+"lon": 116.829,
+"pop": 695287
+},
+{
+"name": "Baliuag",
+"cc": "PH",
+"lat": 14.955,
+"lon": 120.897,
+"pop": 135679
+},
+{
+"name": "Banda Aceh",
+"cc": "ID",
+"lat": 5.542,
+"lon": 95.333,
+"pop": 267962
+},
+{
+"name": "Bandar Tasik Puteri",
+"cc": "MY",
+"lat": 3.285,
+"lon": 101.474,
+"pop": 150000
+},
+{
+"name": "Baneh",
+"cc": "IR",
+"lat": 35.998,
+"lon": 45.885,
+"pop": 110218
+},
+{
+"name": "Bang Kapi",
+"cc": "TH",
+"lat": 13.765,
+"lon": 100.647,
+"pop": 147800
+},
+{
+"name": "Bangaon",
+"cc": "IN",
+"lat": 23.046,
+"lon": 88.831,
+"pop": 111693
+},
+{
+"name": "Bansbaria",
+"cc": "IN",
+"lat": 22.954,
+"lon": 88.401,
+"pop": 108474
+},
+{
+"name": "Bao Loc",
+"cc": "VN",
+"lat": 11.548,
+"lon": 107.808,
+"pop": 170920
+},
+{
+"name": "Bao'an",
+"cc": "CN",
+"lat": 22.552,
+"lon": 113.883,
+"pop": 4476554
+},
+{
+"name": "Barcarena",
+"cc": "BR",
+"lat": -1.506,
+"lon": -48.626,
+"pop": 139076
+},
+{
+"name": "Barddhaman",
+"cc": "IN",
+"lat": 23.256,
+"lon": 87.857,
+"pop": 301725
+},
+{
+"name": "Barnala",
+"cc": "IN",
+"lat": 30.375,
+"lon": 75.549,
+"pop": 116449
+},
+{
+"name": "Barnaul",
+"cc": "RU",
+"lat": 53.362,
+"lon": 83.728,
+"pop": 632372
+},
+{
+"name": "Barueri",
+"cc": "BR",
+"lat": -23.511,
+"lon": -46.876,
+"pop": 316473
+},
+{
+"name": "Basaksehir",
+"cc": "TR",
+"lat": 41.106,
+"lon": 28.791,
+"pop": 193750
+},
+{
+"name": "Basirhat City",
+"cc": "IN",
+"lat": 22.661,
+"lon": 88.855,
+"pop": 143007
+},
+{
+"name": "Batala",
+"cc": "IN",
+"lat": 31.809,
+"lon": 75.203,
+"pop": 158621
+},
+{
+"name": "Bath",
+"cc": "GB",
+"lat": 51.375,
+"lon": -2.362,
+"pop": 101557
+},
+{
+"name": "Batikent",
+"cc": "TR",
+"lat": 39.968,
+"lon": 32.731,
+"pop": 300000
+},
+{
+"name": "Batman",
+"cc": "TR",
+"lat": 37.887,
+"lon": 41.132,
+"pop": 452157
+},
+{
+"name": "Baubau",
+"cc": "ID",
+"lat": -5.463,
+"lon": 122.602,
+"pop": 161280
+},
+{
+"name": "Bayji",
+"cc": "IQ",
+"lat": 34.929,
+"lon": 43.489,
+"pop": 173677
+},
+{
+"name": "Beijing",
+"cc": "CN",
+"lat": 39.907,
+"lon": 116.397,
+"pop": 18960744
+},
+{
+"name": "Beira",
+"cc": "MZ",
+"lat": -19.844,
+"lon": 34.839,
+"pop": 687764
+},
+{
+"name": "Beirut",
+"cc": "LB",
+"lat": 33.893,
+"lon": 35.502,
+"pop": 1916100
+},
+{
+"name": "Bello",
+"cc": "CO",
+"lat": 6.337,
+"lon": -75.558,
+"pop": 392939
+},
+{
+"name": "Benfica",
+"cc": "AO",
+"lat": -8.944,
+"lon": 13.164,
+"pop": 191828
+},
+{
+"name": "Beni Mellal",
+"cc": "MA",
+"lat": 32.337,
+"lon": -6.35,
+"pop": 210397
+},
+{
+"name": "Berdyansk",
+"cc": "UA",
+"lat": 46.756,
+"lon": 36.788,
+"pop": 106311
+},
+{
+"name": "Berezniki",
+"cc": "RU",
+"lat": 59.409,
+"lon": 56.82,
+"pop": 167748
+},
+{
+"name": "Bergedorf",
+"cc": "DE",
+"lat": 53.485,
+"lon": 10.229,
+"pop": 119665
+},
+{
+"name": "Berlin",
+"cc": "DE",
+"lat": 52.524,
+"lon": 13.411,
+"pop": 3426354
+},
+{
+"name": "Bet Shemesh",
+"cc": "IL",
+"lat": 31.731,
+"lon": 34.993,
+"pop": 176786
+},
+{
+"name": "Bhalswa Jahangirpur",
+"cc": "IN",
+"lat": 28.736,
+"lon": 77.167,
+"pop": 197148
+},
+{
+"name": "Bhetia",
+"cc": "IN",
+"lat": 22.793,
+"lon": 86.141,
+"pop": 174355
+},
+{
+"name": "Bhind",
+"cc": "IN",
+"lat": 26.567,
+"lon": 78.787,
+"pop": 197585
+},
+{
+"name": "Bhuj",
+"cc": "IN",
+"lat": 23.254,
+"lon": 69.669,
+"pop": 148834
+},
+{
+"name": "Billings",
+"cc": "US",
+"lat": 45.783,
+"lon": -108.501,
+"pop": 117116
+},
+{
+"name": "Bizerte",
+"cc": "TN",
+"lat": 37.274,
+"lon": 9.874,
+"pop": 138430
+},
+{
+"name": "Blida",
+"cc": "DZ",
+"lat": 36.47,
+"lon": 2.828,
+"pop": 331779
+},
+{
+"name": "Bocoio",
+"cc": "AO",
+"lat": -12.47,
+"lon": 14.137,
+"pop": 164685
+},
+{
+"name": "Bogorodskoye",
+"cc": "RU",
+"lat": 55.814,
+"lon": 37.721,
+"pop": 103000
+},
+{
+"name": "Bolu",
+"cc": "TR",
+"lat": 40.736,
+"lon": 31.606,
+"pop": 184682
+},
+{
+"name": "Boma",
+"cc": "CD",
+"lat": -5.851,
+"lon": 13.054,
+"pop": 297009
+},
+{
+"name": "Bondoukou",
+"cc": "CI",
+"lat": 8.04,
+"lon": -2.8,
+"pop": 141568
+},
+{
+"name": "Bordj Bou Arreridj",
+"cc": "DZ",
+"lat": 36.074,
+"lon": 4.761,
+"pop": 158812
+},
+{
+"name": "Bordj el Kiffan",
+"cc": "DZ",
+"lat": 36.749,
+"lon": 3.192,
+"pop": 123246
+},
+{
+"name": "Borivli",
+"cc": "IN",
+"lat": 19.235,
+"lon": 72.86,
+"pop": 609617
+},
+{
+"name": "Boston",
+"cc": "US",
+"lat": 42.358,
+"lon": -71.06,
+"pop": 653833
+},
+{
+"name": "Bouskoura",
+"cc": "MA",
+"lat": 33.45,
+"lon": -7.652,
+"pop": 112501
+},
+{
+"name": "Bradford",
+"cc": "GB",
+"lat": 53.794,
+"lon": -1.752,
+"pop": 366187
+},
+{
+"name": "Brakpan",
+"cc": "ZA",
+"lat": -26.237,
+"lon": 28.369,
+"pop": 305692
+},
+{
+"name": "Bremerhaven",
+"cc": "DE",
+"lat": 53.554,
+"lon": 8.576,
+"pop": 118610
+},
+{
+"name": "Brownsville",
+"cc": "US",
+"lat": 25.902,
+"lon": -97.497,
+"pop": 186738
+},
+{
+"name": "Budapest",
+"cc": "HU",
+"lat": 47.498,
+"lon": 19.04,
+"pop": 1741041
+},
+{
+"name": "Budapest XI. keruelet",
+"cc": "HU",
+"lat": 47.476,
+"lon": 19.036,
+"pop": 139049
+},
+{
+"name": "Buffalo",
+"cc": "US",
+"lat": 42.886,
+"lon": -78.878,
+"pop": 258071
+},
+{
+"name": "Bukit Rahman Putra",
+"cc": "MY",
+"lat": 3.217,
+"lon": 101.561,
+"pop": 607000
+},
+{
+"name": "Bumba",
+"cc": "CD",
+"lat": 2.188,
+"lon": 22.468,
+"pop": 154586
+},
+{
+"name": "Buon Ho",
+"cc": "VN",
+"lat": 12.952,
+"lon": 108.296,
+"pop": 127920
+},
+{
+"name": "Buon Ma Thuot",
+"cc": "VN",
+"lat": 12.667,
+"lon": 108.038,
+"pop": 434256
+},
+{
+"name": "Buraydah",
+"cc": "SA",
+"lat": 26.326,
+"lon": 43.975,
+"pop": 745353
+},
+{
+"name": "Burhanpur",
+"cc": "IN",
+"lat": 21.309,
+"lon": 76.23,
+"pop": 210886
+},
+{
+"name": "Burnley",
+"cc": "GB",
+"lat": 53.8,
+"lon": -2.233,
+"pop": 149422
+},
+{
+"name": "Business Bay",
+"cc": "AE",
+"lat": 25.185,
+"lon": 55.27,
+"pop": 191000
+},
+{
+"name": "Cabanatuan City",
+"cc": "PH",
+"lat": 15.486,
+"lon": 120.966,
+"pop": 343672
+},
+{
+"name": "Cabimas",
+"cc": "VE",
+"lat": 10.399,
+"lon": -71.452,
+"pop": 351736
+},
+{
+"name": "Cacapava",
+"cc": "BR",
+"lat": -23.101,
+"lon": -45.707,
+"pop": 100071
+},
+{
+"name": "Cachoeiro de Itapemirim",
+"cc": "BR",
+"lat": -20.849,
+"lon": -41.113,
+"pop": 198342
+},
+{
+"name": "Cajamarca",
+"cc": "PE",
+"lat": -7.164,
+"lon": -78.5,
+"pop": 201329
+},
+{
+"name": "Calasiao",
+"cc": "PH",
+"lat": 16.011,
+"lon": 120.36,
+"pop": 100686
+},
+{
+"name": "Camama",
+"cc": "AO",
+"lat": -8.936,
+"lon": 13.265,
+"pop": 667094
+},
+{
+"name": "Camaragibe",
+"cc": "BR",
+"lat": -8.022,
+"lon": -34.981,
+"pop": 160318
+},
+{
+"name": "Camboriu",
+"cc": "BR",
+"lat": -27.025,
+"lon": -48.654,
+"pop": 117324
+},
+{
+"name": "Campo Largo",
+"cc": "BR",
+"lat": -25.46,
+"lon": -49.53,
+"pop": 144504
+},
+{
+"name": "Can Tho",
+"cc": "VN",
+"lat": 10.037,
+"lon": 105.788,
+"pop": 1507187
+},
+{
+"name": "Candelaria",
+"cc": "PH",
+"lat": 13.931,
+"lon": 121.423,
+"pop": 137933
+},
+{
+"name": "Carabanchel",
+"cc": "ES",
+"lat": 40.391,
+"lon": -3.724,
+"pop": 253678
+},
+{
+"name": "Caracas",
+"cc": "VE",
+"lat": 10.488,
+"lon": -66.879,
+"pop": 3000000
+},
+{
+"name": "Cardiff",
+"cc": "GB",
+"lat": 51.48,
+"lon": -3.18,
+"pop": 372089
+},
+{
+"name": "Carletonville",
+"cc": "ZA",
+"lat": -26.361,
+"lon": 27.398,
+"pop": 182304
+},
+{
+"name": "Carlsbad",
+"cc": "US",
+"lat": 33.158,
+"lon": -117.351,
+"pop": 114746
+},
+{
+"name": "Carrefour",
+"cc": "HT",
+"lat": 18.533,
+"lon": -72.4,
+"pop": 511345
+},
+{
+"name": "Castanhal",
+"cc": "BR",
+"lat": -1.294,
+"lon": -47.926,
+"pop": 192256
+},
+{
+"name": "Castelar",
+"cc": "AR",
+"lat": -34.651,
+"lon": -58.641,
+"pop": 107786
+},
+{
+"name": "Catacamas",
+"cc": "HN",
+"lat": 14.851,
+"lon": -85.894,
+"pop": 140548
+},
+{
+"name": "Caxias",
+"cc": "BR",
+"lat": -4.859,
+"lon": -43.356,
+"pop": 163546
+},
+{
+"name": "Centennial",
+"cc": "US",
+"lat": 39.579,
+"lon": -104.877,
+"pop": 109741
+},
+{
+"name": "Centro Habana",
+"cc": "CU",
+"lat": 23.135,
+"lon": -82.369,
+"pop": 158151
+},
+{
+"name": "Centurion",
+"cc": "ZA",
+"lat": -25.859,
+"lon": 28.186,
+"pop": 236580
+},
+{
+"name": "Cerro",
+"cc": "CU",
+"lat": 23.108,
+"lon": -82.384,
+"pop": 132351
+},
+{
+"name": "Chakwal",
+"cc": "PK",
+"lat": 32.933,
+"lon": 72.854,
+"pop": 101200
+},
+{
+"name": "Chanduasi",
+"cc": "IN",
+"lat": 28.452,
+"lon": 78.783,
+"pop": 112635
+},
+{
+"name": "Changde",
+"cc": "CN",
+"lat": 29.032,
+"lon": 111.698,
+"pop": 1457419
+},
+{
+"name": "Changji",
+"cc": "CN",
+"lat": 44.008,
+"lon": 87.305,
+"pop": 198776
+},
+{
+"name": "Changle",
+"cc": "CN",
+"lat": 36.706,
+"lon": 118.828,
+"pop": 259161
+},
+{
+"name": "Chaohu",
+"cc": "CN",
+"lat": 31.6,
+"lon": 117.867,
+"pop": 138463
+},
+{
+"name": "Charlottenburg",
+"cc": "DE",
+"lat": 52.517,
+"lon": 13.283,
+"pop": 129359
+},
+{
+"name": "Chelmsford",
+"cc": "GB",
+"lat": 51.736,
+"lon": 0.47,
+"pop": 111511
+},
+{
+"name": "Cheltenham",
+"cc": "GB",
+"lat": 51.9,
+"lon": -2.08,
+"pop": 118836
+},
+{
+"name": "Chemnitz",
+"cc": "DE",
+"lat": 50.836,
+"lon": 12.929,
+"pop": 247220
+},
+{
+"name": "Cherkasy",
+"cc": "UA",
+"lat": 49.445,
+"lon": 32.057,
+"pop": 269836
+},
+{
+"name": "Chetumal",
+"cc": "MX",
+"lat": 18.52,
+"lon": -88.304,
+"pop": 169028
+},
+{
+"name": "Chiba",
+"cc": "JP",
+"lat": 35.6,
+"lon": 140.117,
+"pop": 979768
+},
+{
+"name": "Chichicastenango",
+"cc": "GT",
+"lat": 14.943,
+"lon": -91.111,
+"pop": 141567
+},
+{
+"name": "Chigasaki",
+"cc": "JP",
+"lat": 35.336,
+"lon": 139.404,
+"pop": 242798
+},
+{
+"name": "Chihuahua",
+"cc": "MX",
+"lat": 28.635,
+"lon": -106.089,
+"pop": 925762
+},
+{
+"name": "Chikmagalur",
+"cc": "IN",
+"lat": 13.322,
+"lon": 75.774,
+"pop": 121484
+},
+{
+"name": "Chilanzar",
+"cc": "UZ",
+"lat": 41.282,
+"lon": 69.181,
+"pop": 260700
+},
+{
+"name": "Chililabombwe",
+"cc": "ZM",
+"lat": -12.365,
+"lon": 27.823,
+"pop": 113876
+},
+{
+"name": "Chiniot",
+"cc": "PK",
+"lat": 31.721,
+"lon": 72.978,
+"pop": 318165
+},
+{
+"name": "Chinju",
+"cc": "KR",
+"lat": 35.193,
+"lon": 128.085,
+"pop": 307242
+},
+{
+"name": "Chiquimula",
+"cc": "GT",
+"lat": 14.801,
+"lon": -89.546,
+"pop": 111505
+},
+{
+"name": "Chittorgarh",
+"cc": "IN",
+"lat": 24.89,
+"lon": 74.624,
+"pop": 116406
+},
+{
+"name": "Chlef",
+"cc": "DZ",
+"lat": 36.165,
+"lon": 1.335,
+"pop": 178616
+},
+{
+"name": "Chom Thong",
+"cc": "TH",
+"lat": 13.677,
+"lon": 100.484,
+"pop": 158005
+},
+{
+"name": "Chula Vista",
+"cc": "US",
+"lat": 32.64,
+"lon": -117.084,
+"pop": 265757
+},
+{
+"name": "Chust",
+"cc": "UZ",
+"lat": 41.003,
+"lon": 71.238,
+"pop": 100200
+},
+{
+"name": "Cidade Lider",
+"cc": "BR",
+"lat": -23.562,
+"lon": -46.491,
+"pop": 136660
+},
+{
+"name": "Cidade Tiradentes",
+"cc": "BR",
+"lat": -23.585,
+"lon": -46.401,
+"pop": 192177
+},
+{
+"name": "Cikampek",
+"cc": "ID",
+"lat": -6.42,
+"lon": 107.456,
+"pop": 127173
+},
+{
+"name": "Cilegon",
+"cc": "ID",
+"lat": -6.014,
+"lon": 106.054,
+"pop": 470378
+},
+{
+"name": "Circoiscrizione III",
+"cc": "IT",
+"lat": 45.063,
+"lon": 7.631,
+"pop": 130709
+},
+{
+"name": "Circoiscrizione V",
+"cc": "IT",
+"lat": 45.101,
+"lon": 7.655,
+"pop": 126666
+},
+{
+"name": "Cirebon",
+"cc": "ID",
+"lat": -6.706,
+"lon": 108.557,
+"pop": 344851
+},
+{
+"name": "Ciudad Apodaca",
+"cc": "MX",
+"lat": 25.781,
+"lon": -100.189,
+"pop": 467157
+},
+{
+"name": "Ciudad de Las Heras",
+"cc": "AR",
+"lat": -32.851,
+"lon": -68.836,
+"pop": 189067
+},
+{
+"name": "Cixi",
+"cc": "CN",
+"lat": 30.176,
+"lon": 121.246,
+"pop": 1457510
+},
+{
+"name": "Clearwater",
+"cc": "US",
+"lat": 27.966,
+"lon": -82.8,
+"pop": 117292
+},
+{
+"name": "Cluj-Napoca",
+"cc": "RO",
+"lat": 46.767,
+"lon": 23.6,
+"pop": 286598
+},
+{
+"name": "Co GJo",
+"cc": "VN",
+"lat": 10.094,
+"lon": 105.429,
+"pop": 116576
+},
+{
+"name": "Coatzacoalcos",
+"cc": "MX",
+"lat": 18.149,
+"lon": -94.445,
+"pop": 310698
+},
+{
+"name": "Coimbra",
+"cc": "PT",
+"lat": 40.207,
+"lon": -8.42,
+"pop": 140796
+},
+{
+"name": "Colatina",
+"cc": "BR",
+"lat": -19.539,
+"lon": -40.631,
+"pop": 129301
+},
+{
+"name": "Colchester",
+"cc": "GB",
+"lat": 51.889,
+"lon": 0.904,
+"pop": 130245
+},
+{
+"name": "Colonia del Valle",
+"cc": "MX",
+"lat": 19.386,
+"lon": -99.162,
+"pop": 250000
+},
+{
+"name": "Contagem",
+"cc": "BR",
+"lat": -19.932,
+"lon": -44.054,
+"pop": 627123
+},
+{
+"name": "Copenhagen",
+"cc": "DK",
+"lat": 55.676,
+"lon": 12.566,
+"pop": 1153615
+},
+{
+"name": "Coronel",
+"cc": "CL",
+"lat": -37.034,
+"lon": -73.14,
+"pop": 107759
+},
+{
+"name": "Corum",
+"cc": "TR",
+"lat": 40.549,
+"lon": 34.953,
+"pop": 269595
+},
+{
+"name": "Cotabato",
+"cc": "PH",
+"lat": 7.224,
+"lon": 124.246,
+"pop": 383383
+},
+{
+"name": "Cua",
+"cc": "VE",
+"lat": 10.162,
+"lon": -66.882,
+"pop": 182558
+},
+{
+"name": "Cuautitlan",
+"cc": "MX",
+"lat": 19.665,
+"lon": -99.179,
+"pop": 178847
+},
+{
+"name": "Cuautla",
+"cc": "MX",
+"lat": 18.813,
+"lon": -98.955,
+"pop": 157336
+},
+{
+"name": "Cuernavaca",
+"cc": "MX",
+"lat": 18.926,
+"lon": -99.231,
+"pop": 338650
+},
+{
+"name": "Curitiba",
+"cc": "BR",
+"lat": -25.428,
+"lon": -49.273,
+"pop": 1948626
+},
+{
+"name": "Cusco",
+"cc": "PE",
+"lat": -13.532,
+"lon": -71.967,
+"pop": 428450
+},
+{
+"name": "Czestochowa",
+"cc": "PL",
+"lat": 50.796,
+"lon": 19.124,
+"pop": 248125
+},
+{
+"name": "Dachang",
+"cc": "CN",
+"lat": 31.309,
+"lon": 121.415,
+"pop": 371856
+},
+{
+"name": "Dagenham",
+"cc": "GB",
+"lat": 51.55,
+"lon": 0.167,
+"pop": 108368
+},
+{
+"name": "Daito",
+"cc": "JP",
+"lat": 34.714,
+"lon": 135.62,
+"pop": 119367
+},
+{
+"name": "Damoh",
+"cc": "IN",
+"lat": 23.833,
+"lon": 79.442,
+"pop": 139561
+},
+{
+"name": "Dartmouth",
+"cc": "CA",
+"lat": 44.671,
+"lon": -63.577,
+"pop": 101343
+},
+{
+"name": "Datong",
+"cc": "CN",
+"lat": 40.094,
+"lon": 113.291,
+"pop": 3105591
+},
+{
+"name": "Dawukou",
+"cc": "CN",
+"lat": 39.042,
+"lon": 106.396,
+"pop": 131880
+},
+{
+"name": "Dehradun",
+"cc": "IN",
+"lat": 30.324,
+"lon": 78.034,
+"pop": 522081
+},
+{
+"name": "Dehui",
+"cc": "CN",
+"lat": 44.537,
+"lon": 125.694,
+"pop": 108818
+},
+{
+"name": "Delicias",
+"cc": "ES",
+"lat": 41.649,
+"lon": -0.908,
+"pop": 110520
+},
+{
+"name": "Dengzhou",
+"cc": "CN",
+"lat": 32.683,
+"lon": 112.089,
+"pop": 285032
+},
+{
+"name": "Denpasar",
+"cc": "ID",
+"lat": -8.65,
+"lon": 115.217,
+"pop": 670210
+},
+{
+"name": "Dhule",
+"cc": "IN",
+"lat": 20.901,
+"lon": 74.777,
+"pop": 375559
+},
+{
+"name": "Diez de Octubre",
+"cc": "CU",
+"lat": 23.088,
+"lon": -82.36,
+"pop": 227293
+},
+{
+"name": "Dijon",
+"cc": "FR",
+"lat": 47.313,
+"lon": 5.014,
+"pop": 159941
+},
+{
+"name": "Dili",
+"cc": "TL",
+"lat": -8.559,
+"lon": 125.574,
+"pop": 150000
+},
+{
+"name": "Diourbel",
+"cc": "SN",
+"lat": 14.648,
+"lon": -16.244,
+"pop": 157554
+},
+{
+"name": "Divo",
+"cc": "CI",
+"lat": 5.837,
+"lon": -5.357,
+"pop": 136627
+},
+{
+"name": "Djelfa",
+"cc": "DZ",
+"lat": 34.673,
+"lon": 3.263,
+"pop": 265833
+},
+{
+"name": "Dnipro",
+"cc": "UA",
+"lat": 48.467,
+"lon": 35.041,
+"pop": 975000
+},
+{
+"name": "Doncaster",
+"cc": "GB",
+"lat": 53.523,
+"lon": -1.131,
+"pop": 113566
+},
+{
+"name": "Dongcun",
+"cc": "CN",
+"lat": 36.777,
+"lon": 121.16,
+"pop": 658000
+},
+{
+"name": "Donghae City",
+"cc": "KR",
+"lat": 37.544,
+"lon": 129.107,
+"pop": 101128
+},
+{
+"name": "Donghai",
+"cc": "CN",
+"lat": 22.946,
+"lon": 115.642,
+"pop": 264709
+},
+{
+"name": "Dongtai",
+"cc": "CN",
+"lat": 32.852,
+"lon": 120.309,
+"pop": 262873
+},
+{
+"name": "Dongyang",
+"cc": "CN",
+"lat": 29.268,
+"lon": 120.225,
+"pop": 130387
+},
+{
+"name": "Dongying",
+"cc": "CN",
+"lat": 37.463,
+"lon": 118.492,
+"pop": 998968
+},
+{
+"name": "Dubai",
+"cc": "AE",
+"lat": 25.077,
+"lon": 55.309,
+"pop": 3790000
+},
+{
+"name": "Dubai Investments Park",
+"cc": "AE",
+"lat": 25.008,
+"lon": 55.157,
+"pop": 160000
+},
+{
+"name": "Duesseldorf",
+"cc": "DE",
+"lat": 51.223,
+"lon": 6.779,
+"pop": 618685
+},
+{
+"name": "Dumai",
+"cc": "ID",
+"lat": 1.667,
+"lon": 101.443,
+"pop": 349389
+},
+{
+"name": "Dunhuang",
+"cc": "CN",
+"lat": 40.167,
+"lon": 94.683,
+"pop": 186027
+},
+{
+"name": "Durham",
+"cc": "US",
+"lat": 35.994,
+"lon": -78.899,
+"pop": 257636
+},
+{
+"name": "Durres",
+"cc": "AL",
+"lat": 41.324,
+"lon": 19.455,
+"pop": 195920
+},
+{
+"name": "East Helsinki",
+"cc": "FI",
+"lat": 60.21,
+"lon": 25.083,
+"pop": 170557
+},
+{
+"name": "Ebina",
+"cc": "JP",
+"lat": 35.381,
+"lon": 139.397,
+"pop": 136516
+},
+{
+"name": "Ebolowa",
+"cc": "CM",
+"lat": 2.9,
+"lon": 11.15,
+"pop": 101363
+},
+{
+"name": "Edea",
+"cc": "CM",
+"lat": 3.8,
+"lon": 10.133,
+"pop": 103861
+},
+{
+"name": "Edmonton",
+"cc": "CA",
+"lat": 53.55,
+"lon": -113.469,
+"pop": 1010899
+},
+{
+"name": "Ekibastuz",
+"cc": "KZ",
+"lat": 51.724,
+"lon": 75.323,
+"pop": 121470
+},
+{
+"name": "El Limon",
+"cc": "VE",
+"lat": 10.306,
+"lon": -67.632,
+"pop": 148247
+},
+{
+"name": "El Vigia",
+"cc": "VE",
+"lat": 8.614,
+"lon": -71.657,
+"pop": 162289
+},
+{
+"name": "Elbasan",
+"cc": "AL",
+"lat": 41.111,
+"lon": 20.082,
+"pop": 100903
+},
+{
+"name": "Elblag",
+"cc": "PL",
+"lat": 54.152,
+"lon": 19.409,
+"pop": 127558
+},
+{
+"name": "Eldoret",
+"cc": "KE",
+"lat": 0.52,
+"lon": 35.27,
+"pop": 475716
+},
+{
+"name": "Elmhurst",
+"cc": "US",
+"lat": 40.736,
+"lon": -73.878,
+"pop": 113364
+},
+{
+"name": "Eloy Alfaro",
+"cc": "EC",
+"lat": -2.169,
+"lon": -79.84,
+"pop": 315724
+},
+{
+"name": "Embu das Artes",
+"cc": "BR",
+"lat": -23.649,
+"lon": -46.852,
+"pop": 259788
+},
+{
+"name": "Engels",
+"cc": "RU",
+"lat": 51.484,
+"lon": 46.105,
+"pop": 196011
+},
+{
+"name": "Envigado",
+"cc": "CO",
+"lat": 6.176,
+"lon": -75.592,
+"pop": 163007
+},
+{
+"name": "Ermelo",
+"cc": "ZA",
+"lat": -26.533,
+"lon": 29.983,
+"pop": 100324
+},
+{
+"name": "Erzurum",
+"cc": "TR",
+"lat": 39.909,
+"lon": 41.277,
+"pop": 767848
+},
+{
+"name": "Escondido",
+"cc": "US",
+"lat": 33.119,
+"lon": -117.086,
+"pop": 151038
+},
+{
+"name": "Escuintla",
+"cc": "GT",
+"lat": 14.301,
+"lon": -90.788,
+"pop": 156313
+},
+{
+"name": "Esenyurt",
+"cc": "TR",
+"lat": 41.027,
+"lon": 28.677,
+"pop": 983571
+},
+{
+"name": "Esmeraldas",
+"cc": "EC",
+"lat": 0.959,
+"lon": -79.654,
+"pop": 218727
+},
+{
+"name": "Esna",
+"cc": "EG",
+"lat": 25.293,
+"lon": 32.554,
+"pop": 462787
+},
+{
+"name": "Esuk Oron",
+"cc": "NG",
+"lat": 4.803,
+"lon": 8.253,
+"pop": 112033
+},
+{
+"name": "Eunapolis",
+"cc": "BR",
+"lat": -16.378,
+"lon": -39.58,
+"pop": 121067
+},
+{
+"name": "Exeter",
+"cc": "GB",
+"lat": 50.724,
+"lon": -3.528,
+"pop": 130709
+},
+{
+"name": "Facatativa",
+"cc": "CO",
+"lat": 4.814,
+"lon": -74.355,
+"pop": 141762
+},
+{
+"name": "Fatehpur",
+"cc": "IN",
+"lat": 25.928,
+"lon": 80.813,
+"pop": 166480
+},
+{
+"name": "Feicheng",
+"cc": "CN",
+"lat": 36.249,
+"lon": 116.766,
+"pop": 968100
+},
+{
+"name": "Firozabad",
+"cc": "IN",
+"lat": 27.151,
+"lon": 78.398,
+"pop": 306409
+},
+{
+"name": "Fontanar",
+"cc": "CU",
+"lat": 23.024,
+"lon": -82.408,
+"pop": 178601
+},
+{
+"name": "Francistown",
+"cc": "BW",
+"lat": -21.17,
+"lon": 27.508,
+"pop": 103417
+},
+{
+"name": "Freetown",
+"cc": "SL",
+"lat": 8.487,
+"lon": -13.236,
+"pop": 802639
+},
+{
+"name": "Fuchu",
+"cc": "JP",
+"lat": 35.675,
+"lon": 139.482,
+"pop": 262790
+},
+{
+"name": "Fujieda",
+"cc": "JP",
+"lat": 34.867,
+"lon": 138.267,
+"pop": 145032
+},
+{
+"name": "Fujisawa",
+"cc": "JP",
+"lat": 35.349,
+"lon": 139.477,
+"pop": 439728
+},
+{
+"name": "Fukayacho",
+"cc": "JP",
+"lat": 36.2,
+"lon": 139.283,
+"pop": 141268
+},
+{
+"name": "Fukuyama",
+"cc": "JP",
+"lat": 34.483,
+"lon": 133.367,
+"pop": 468812
+},
+{
+"name": "GJuc Pho",
+"cc": "VN",
+"lat": 14.814,
+"lon": 108.959,
+"pop": 155743
+},
+{
+"name": "Gagnoa",
+"cc": "CI",
+"lat": 6.132,
+"lon": -5.951,
+"pop": 277044
+},
+{
+"name": "Gama",
+"cc": "BR",
+"lat": -16.025,
+"lon": -48.071,
+"pop": 139467
+},
+{
+"name": "Gandhidham",
+"cc": "IN",
+"lat": 23.083,
+"lon": 70.133,
+"pop": 247992
+},
+{
+"name": "Gangapur",
+"cc": "IN",
+"lat": 26.472,
+"lon": 76.717,
+"pop": 120115
+},
+{
+"name": "Ganja",
+"cc": "AZ",
+"lat": 40.682,
+"lon": 46.361,
+"pop": 330663
+},
+{
+"name": "Gaomi",
+"cc": "CN",
+"lat": 36.383,
+"lon": 119.753,
+"pop": 391986
+},
+{
+"name": "Garanhuns",
+"cc": "BR",
+"lat": -8.882,
+"lon": -36.502,
+"pop": 151803
+},
+{
+"name": "Gashua",
+"cc": "NG",
+"lat": 12.874,
+"lon": 11.041,
+"pop": 125817
+},
+{
+"name": "Gaziantep",
+"cc": "TR",
+"lat": 37.059,
+"lon": 37.383,
+"pop": 2222415
+},
+{
+"name": "Gazipur",
+"cc": "BD",
+"lat": 23.998,
+"lon": 90.422,
+"pop": 2674697
+},
+{
+"name": "Genoa",
+"cc": "IT",
+"lat": 44.405,
+"lon": 8.944,
+"pop": 580097
+},
+{
+"name": "Gent",
+"cc": "BE",
+"lat": 51.05,
+"lon": 3.717,
+"pop": 265086
+},
+{
+"name": "George Town",
+"cc": "MY",
+"lat": 5.411,
+"lon": 100.335,
+"pop": 158336
+},
+{
+"name": "Gera",
+"cc": "DE",
+"lat": 50.88,
+"lon": 12.082,
+"pop": 104659
+},
+{
+"name": "Germiston",
+"cc": "ZA",
+"lat": -26.215,
+"lon": 28.164,
+"pop": 255863
+},
+{
+"name": "Getafe",
+"cc": "ES",
+"lat": 40.306,
+"lon": -3.733,
+"pop": 187525
+},
+{
+"name": "Ghotki",
+"cc": "PK",
+"lat": 28.004,
+"lon": 69.316,
+"pop": 119879
+},
+{
+"name": "Gilbert",
+"cc": "US",
+"lat": 33.353,
+"lon": -111.789,
+"pop": 247542
+},
+{
+"name": "Gingoog",
+"cc": "PH",
+"lat": 8.828,
+"lon": 125.1,
+"pop": 138895
+},
+{
+"name": "Giresun",
+"cc": "TR",
+"lat": 40.917,
+"lon": 38.387,
+"pop": 125682
+},
+{
+"name": "Giron",
+"cc": "CO",
+"lat": 7.068,
+"lon": -73.17,
+"pop": 108466
+},
+{
+"name": "Gliwice",
+"cc": "PL",
+"lat": 50.298,
+"lon": 18.677,
+"pop": 198835
+},
+{
+"name": "Gold Coast",
+"cc": "AU",
+"lat": -28.0,
+"lon": 153.431,
+"pop": 640778
+},
+{
+"name": "Gondal",
+"cc": "IN",
+"lat": 21.961,
+"lon": 70.803,
+"pop": 112197
+},
+{
+"name": "Gqeberha",
+"cc": "ZA",
+"lat": -33.961,
+"lon": 25.615,
+"pop": 1050078
+},
+{
+"name": "Granada",
+"cc": "ES",
+"lat": 37.188,
+"lon": -3.607,
+"pop": 233532
+},
+{
+"name": "Grand Rapids",
+"cc": "US",
+"lat": 42.963,
+"lon": -85.668,
+"pop": 195097
+},
+{
+"name": "Greater Sudbury",
+"cc": "CA",
+"lat": 46.49,
+"lon": -80.99,
+"pop": 166004
+},
+{
+"name": "Green Bay",
+"cc": "US",
+"lat": 44.519,
+"lon": -88.02,
+"pop": 105207
+},
+{
+"name": "Groningen",
+"cc": "NL",
+"lat": 53.219,
+"lon": 6.567,
+"pop": 244807
+},
+{
+"name": "Guacara",
+"cc": "VE",
+"lat": 10.226,
+"lon": -67.877,
+"pop": 198883
+},
+{
+"name": "Guadalajara de Buga",
+"cc": "CO",
+"lat": 3.901,
+"lon": -76.298,
+"pop": 114316
+},
+{
+"name": "Guangzhou",
+"cc": "CN",
+"lat": 23.117,
+"lon": 113.25,
+"pop": 18676605
+},
+{
+"name": "Guankou",
+"cc": "CN",
+"lat": 28.159,
+"lon": 113.627,
+"pop": 1380000
+},
+{
+"name": "Guarapuava",
+"cc": "BR",
+"lat": -25.39,
+"lon": -51.465,
+"pop": 189630
+},
+{
+"name": "Guaratingueta",
+"cc": "BR",
+"lat": -22.816,
+"lon": -45.193,
+"pop": 118044
+},
+{
+"name": "Guatire",
+"cc": "VE",
+"lat": 10.474,
+"lon": -66.542,
+"pop": 227666
+},
+{
+"name": "Gudivada",
+"cc": "IN",
+"lat": 16.435,
+"lon": 80.996,
+"pop": 118167
+},
+{
+"name": "Guixi",
+"cc": "CN",
+"lat": 30.334,
+"lon": 107.345,
+"pop": 188980
+},
+{
+"name": "Gujrat",
+"cc": "PK",
+"lat": 32.574,
+"lon": 74.075,
+"pop": 574240
+},
+{
+"name": "Gulu",
+"cc": "UG",
+"lat": 2.775,
+"lon": 32.299,
+"pop": 177400
+},
+{
+"name": "Gunpo",
+"cc": "KR",
+"lat": 37.367,
+"lon": 126.947,
+"pop": 286485
+},
+{
+"name": "Guntakal",
+"cc": "IN",
+"lat": 15.171,
+"lon": 77.362,
+"pop": 126270
+},
+{
+"name": "Gurugram",
+"cc": "IN",
+"lat": 28.46,
+"lon": 77.026,
+"pop": 886519
+},
+{
+"name": "Gwalior",
+"cc": "IN",
+"lat": 26.23,
+"lon": 78.173,
+"pop": 1054420
+},
+{
+"name": "Hafizabad",
+"cc": "PK",
+"lat": 32.071,
+"lon": 73.688,
+"pop": 318621
+},
+{
+"name": "Haifa",
+"cc": "IL",
+"lat": 32.813,
+"lon": 34.999,
+"pop": 285316
+},
+{
+"name": "Hailar",
+"cc": "CN",
+"lat": 49.2,
+"lon": 119.7,
+"pop": 211066
+},
+{
+"name": "Hakodate",
+"cc": "JP",
+"lat": 41.776,
+"lon": 140.737,
+"pop": 275730
+},
+{
+"name": "Halle (Saale)",
+"cc": "DE",
+"lat": 51.482,
+"lon": 11.979,
+"pop": 237865
+},
+{
+"name": "Halwan",
+"cc": "EG",
+"lat": 29.841,
+"lon": 31.301,
+"pop": 230000
+},
+{
+"name": "Hampton",
+"cc": "US",
+"lat": 37.03,
+"lon": -76.345,
+"pop": 137148
+},
+{
+"name": "Hannover",
+"cc": "DE",
+"lat": 52.371,
+"lon": 9.733,
+"pop": 515140
+},
+{
+"name": "Hanoi",
+"cc": "VN",
+"lat": 21.024,
+"lon": 105.841,
+"pop": 8053663
+},
+{
+"name": "Hargeysa",
+"cc": "SO",
+"lat": 9.56,
+"lon": 44.065,
+"pop": 477876
+},
+{
+"name": "Haridwar",
+"cc": "IN",
+"lat": 29.948,
+"lon": 78.16,
+"pop": 186079
+},
+{
+"name": "Hebi",
+"cc": "CN",
+"lat": 35.732,
+"lon": 114.286,
+"pop": 634721
+},
+{
+"name": "Hecun",
+"cc": "CN",
+"lat": 36.533,
+"lon": 114.111,
+"pop": 494412
+},
+{
+"name": "Heidelberg",
+"cc": "DE",
+"lat": 49.408,
+"lon": 8.691,
+"pop": 143345
+},
+{
+"name": "Hejiang",
+"cc": "CN",
+"lat": 28.812,
+"lon": 105.834,
+"pop": 137437
+},
+{
+"name": "Hermosillo",
+"cc": "MX",
+"lat": 29.089,
+"lon": -110.967,
+"pop": 812229
+},
+{
+"name": "Herne",
+"cc": "DE",
+"lat": 51.539,
+"lon": 7.226,
+"pop": 172108
+},
+{
+"name": "Heroica Matamoros",
+"cc": "MX",
+"lat": 25.88,
+"lon": -97.504,
+"pop": 510739
+},
+{
+"name": "Herzliya",
+"cc": "IL",
+"lat": 32.166,
+"lon": 34.825,
+"pop": 110884
+},
+{
+"name": "Higashihiroshima",
+"cc": "JP",
+"lat": 34.409,
+"lon": 132.737,
+"pop": 196608
+},
+{
+"name": "Higashimurayama",
+"cc": "JP",
+"lat": 35.755,
+"lon": 139.469,
+"pop": 151815
+},
+{
+"name": "Hindupur",
+"cc": "IN",
+"lat": 13.828,
+"lon": 77.491,
+"pop": 151677
+},
+{
+"name": "Hisar",
+"cc": "IN",
+"lat": 29.154,
+"lon": 75.723,
+"pop": 307024
+},
+{
+"name": "Hoan Kiem",
+"cc": "VN",
+"lat": 21.029,
+"lon": 105.851,
+"pop": 135618
+},
+{
+"name": "Homs",
+"cc": "SY",
+"lat": 34.724,
+"lon": 36.726,
+"pop": 775404
+},
+{
+"name": "Homyel'",
+"cc": "BY",
+"lat": 52.434,
+"lon": 30.975,
+"pop": 501193
+},
+{
+"name": "Hougang New Town",
+"cc": "SG",
+"lat": 1.357,
+"lon": 103.891,
+"pop": 227560
+},
+{
+"name": "Huainan",
+"cc": "CN",
+"lat": 32.626,
+"lon": 116.997,
+"pop": 3033528
+},
+{
+"name": "Huambo",
+"cc": "AO",
+"lat": -12.776,
+"lon": 15.739,
+"pop": 595304
+},
+{
+"name": "Huayin",
+"cc": "CN",
+"lat": 34.565,
+"lon": 110.066,
+"pop": 263352
+},
+{
+"name": "Hubballi",
+"cc": "IN",
+"lat": 15.348,
+"lon": 75.134,
+"pop": 943788
+},
+{
+"name": "Huntington Beach",
+"cc": "US",
+"lat": 33.66,
+"lon": -117.999,
+"pop": 201899
+},
+{
+"name": "Huntsville",
+"cc": "US",
+"lat": 34.73,
+"lon": -86.586,
+"pop": 215006
+},
+{
+"name": "Hwado",
+"cc": "KR",
+"lat": 37.653,
+"lon": 127.308,
+"pop": 106358
+},
+{
+"name": "Ibague",
+"cc": "CO",
+"lat": 4.436,
+"lon": -75.203,
+"pop": 529635
+},
+{
+"name": "Ibarra",
+"cc": "EC",
+"lat": 0.349,
+"lon": -78.125,
+"pop": 221149
+},
+{
+"name": "Ica",
+"cc": "PE",
+"lat": -14.075,
+"lon": -75.734,
+"pop": 282407
+},
+{
+"name": "Idlib",
+"cc": "SY",
+"lat": 35.931,
+"lon": 36.634,
+"pop": 128840
+},
+{
+"name": "Igdir",
+"cc": "TR",
+"lat": 39.924,
+"lon": 44.045,
+"pop": 101700
+},
+{
+"name": "Ijebu-Igbo",
+"cc": "NG",
+"lat": 6.972,
+"lon": 3.999,
+"pop": 109261
+},
+{
+"name": "Ilesa",
+"cc": "NG",
+"lat": 7.628,
+"lon": 4.742,
+"pop": 325000
+},
+{
+"name": "Imphal",
+"cc": "IN",
+"lat": 24.808,
+"lon": 93.944,
+"pop": 277196
+},
+{
+"name": "Ingolstadt",
+"cc": "DE",
+"lat": 48.765,
+"lon": 11.424,
+"pop": 120658
+},
+{
+"name": "Ingombota",
+"cc": "AO",
+"lat": -8.818,
+"lon": 13.229,
+"pop": 144911
+},
+{
+"name": "International City",
+"cc": "AE",
+"lat": 25.164,
+"lon": 55.41,
+"pop": 120000
+},
+{
+"name": "Ipojuca",
+"cc": "BR",
+"lat": -8.399,
+"lon": -35.064,
+"pop": 105638
+},
+{
+"name": "Iquique",
+"cc": "CL",
+"lat": -20.213,
+"lon": -70.15,
+"pop": 199587
+},
+{
+"name": "Iriga City",
+"cc": "PH",
+"lat": 13.432,
+"lon": 123.412,
+"pop": 115306
+},
+{
+"name": "Isahaya",
+"cc": "JP",
+"lat": 32.841,
+"lon": 130.043,
+"pop": 135546
+},
+{
+"name": "Isehara",
+"cc": "JP",
+"lat": 35.399,
+"lon": 139.31,
+"pop": 103401
+},
+{
+"name": "Iskandar Puteri",
+"cc": "MY",
+"lat": 1.393,
+"lon": 103.623,
+"pop": 575977
+},
+{
+"name": "Ismailia",
+"cc": "EG",
+"lat": 30.604,
+"lon": 32.272,
+"pop": 429465
+},
+{
+"name": "Itami",
+"cc": "JP",
+"lat": 34.784,
+"lon": 135.401,
+"pop": 198138
+},
+{
+"name": "Itaperuna",
+"cc": "BR",
+"lat": -21.205,
+"lon": -41.888,
+"pop": 107246
+},
+{
+"name": "Itapevi",
+"cc": "BR",
+"lat": -23.549,
+"lon": -46.934,
+"pop": 240961
+},
+{
+"name": "Ivanovo",
+"cc": "RU",
+"lat": 57.0,
+"lon": 40.973,
+"pop": 406113
+},
+{
+"name": "Iwo",
+"cc": "NG",
+"lat": 7.635,
+"lon": 4.182,
+"pop": 250443
+},
+{
+"name": "Izmir",
+"cc": "TR",
+"lat": 38.413,
+"lon": 27.138,
+"pop": 2938292
+},
+{
+"name": "Iztapalapa",
+"cc": "MX",
+"lat": 19.355,
+"lon": -99.062,
+"pop": 1835486
+},
+{
+"name": "Jacarei",
+"cc": "BR",
+"lat": -23.305,
+"lon": -45.966,
+"pop": 250952
+},
+{
+"name": "Jagadhri",
+"cc": "IN",
+"lat": 30.167,
+"lon": 77.304,
+"pop": 124894
+},
+{
+"name": "Jagtial",
+"cc": "IN",
+"lat": 18.795,
+"lon": 78.917,
+"pop": 103930
+},
+{
+"name": "Jakarta",
+"cc": "ID",
+"lat": -6.215,
+"lon": 106.845,
+"pop": 8540121
+},
+{
+"name": "Jalna",
+"cc": "IN",
+"lat": 19.841,
+"lon": 75.886,
+"pop": 285577
+},
+{
+"name": "Jalpaiguri",
+"cc": "IN",
+"lat": 26.517,
+"lon": 88.733,
+"pop": 107832
+},
+{
+"name": "Jambi City",
+"cc": "ID",
+"lat": -1.6,
+"lon": 103.617,
+"pop": 635101
+},
+{
+"name": "Jaranwala",
+"cc": "PK",
+"lat": 31.333,
+"lon": 73.419,
+"pop": 150380
+},
+{
+"name": "Jepara",
+"cc": "ID",
+"lat": -6.592,
+"lon": 110.671,
+"pop": 1257912
+},
+{
+"name": "Jhang Sadr",
+"cc": "PK",
+"lat": 31.27,
+"lon": 72.317,
+"pop": 606533
+},
+{
+"name": "Jiangyou",
+"cc": "CN",
+"lat": 31.767,
+"lon": 104.717,
+"pop": 127225
+},
+{
+"name": "Jiashan",
+"cc": "CN",
+"lat": 30.849,
+"lon": 120.926,
+"pop": 137112
+},
+{
+"name": "Jiawang",
+"cc": "CN",
+"lat": 34.433,
+"lon": 117.442,
+"pop": 133861
+},
+{
+"name": "Jiexiu",
+"cc": "CN",
+"lat": 37.024,
+"lon": 111.912,
+"pop": 222100
+},
+{
+"name": "Jieyang",
+"cc": "CN",
+"lat": 23.542,
+"lon": 116.366,
+"pop": 1899394
+},
+{
+"name": "Jimma",
+"cc": "ET",
+"lat": 7.673,
+"lon": 36.834,
+"pop": 250900
+},
+{
+"name": "Jingdezhen",
+"cc": "CN",
+"lat": 29.295,
+"lon": 117.208,
+"pop": 473561
+},
+{
+"name": "Jinzhong",
+"cc": "CN",
+"lat": 37.684,
+"lon": 112.755,
+"pop": 1226617
+},
+{
+"name": "Joenkoeping",
+"cc": "SE",
+"lat": 57.781,
+"lon": 14.156,
+"pop": 112766
+},
+{
+"name": "Kabankalan",
+"cc": "PH",
+"lat": 9.984,
+"lon": 122.814,
+"pop": 210893
+},
+{
+"name": "Kabul",
+"cc": "AF",
+"lat": 34.528,
+"lon": 69.172,
+"pop": 4434550
+},
+{
+"name": "Kabwe",
+"cc": "ZM",
+"lat": -14.447,
+"lon": 28.446,
+"pop": 288598
+},
+{
+"name": "Kafue",
+"cc": "ZM",
+"lat": -15.769,
+"lon": 28.181,
+"pop": 104174
+},
+{
+"name": "Kaithal",
+"cc": "IN",
+"lat": 29.802,
+"lon": 76.4,
+"pop": 144915
+},
+{
+"name": "Kakamigahara",
+"cc": "JP",
+"lat": 35.417,
+"lon": 136.867,
+"pop": 144521
+},
+{
+"name": "Kakinada",
+"cc": "IN",
+"lat": 16.96,
+"lon": 82.238,
+"pop": 384182
+},
+{
+"name": "Kamagaya",
+"cc": "JP",
+"lat": 35.77,
+"lon": 140.002,
+"pop": 109932
+},
+{
+"name": "Kamina",
+"cc": "CD",
+"lat": -8.735,
+"lon": 24.998,
+"pop": 200184
+},
+{
+"name": "Kampung Baru Subang",
+"cc": "MY",
+"lat": 3.15,
+"lon": 101.533,
+"pop": 833571
+},
+{
+"name": "Kampung Kangkar Teberau",
+"cc": "MY",
+"lat": 1.532,
+"lon": 103.755,
+"pop": 412373
+},
+{
+"name": "Kananga",
+"cc": "CD",
+"lat": -5.896,
+"lon": 22.417,
+"pop": 1271704
+},
+{
+"name": "Kanayannur",
+"cc": "IN",
+"lat": 9.967,
+"lon": 76.267,
+"pop": 851406
+},
+{
+"name": "Kanchipuram",
+"cc": "IN",
+"lat": 12.835,
+"lon": 79.7,
+"pop": 221715
+},
+{
+"name": "Kandy",
+"cc": "LK",
+"lat": 7.291,
+"lon": 80.634,
+"pop": 111701
+},
+{
+"name": "Kangding",
+"cc": "CN",
+"lat": 30.002,
+"lon": 101.957,
+"pop": 100000
+},
+{
+"name": "Kangnyong",
+"cc": "KP",
+"lat": 37.907,
+"lon": 125.51,
+"pop": 106827
+},
+{
+"name": "Kangson",
+"cc": "KP",
+"lat": 38.936,
+"lon": 125.581,
+"pop": 102436
+},
+{
+"name": "Kaohsiung",
+"cc": "TW",
+"lat": 22.616,
+"lon": 120.313,
+"pop": 2737660
+},
+{
+"name": "Kaolack",
+"cc": "SN",
+"lat": 14.152,
+"lon": -16.073,
+"pop": 298904
+},
+{
+"name": "Karabuek",
+"cc": "TR",
+"lat": 41.205,
+"lon": 32.628,
+"pop": 125403
+},
+{
+"name": "Karagandy",
+"cc": "KZ",
+"lat": 49.802,
+"lon": 73.102,
+"pop": 497777
+},
+{
+"name": "Karnaphuli",
+"cc": "BD",
+"lat": 22.691,
+"lon": 92.235,
+"pop": 203697
+},
+{
+"name": "Kasese",
+"cc": "UG",
+"lat": 0.183,
+"lon": 30.083,
+"pop": 115400
+},
+{
+"name": "Kashiwa",
+"cc": "JP",
+"lat": 35.862,
+"lon": 139.977,
+"pop": 433436
+},
+{
+"name": "Kassel",
+"cc": "DE",
+"lat": 51.317,
+"lon": 9.5,
+"pop": 197230
+},
+{
+"name": "Kastamonu",
+"cc": "TR",
+"lat": 41.378,
+"lon": 33.775,
+"pop": 125622
+},
+{
+"name": "Kasur",
+"cc": "PK",
+"lat": 31.119,
+"lon": 74.45,
+"pop": 510875
+},
+{
+"name": "Kawaguchi",
+"cc": "JP",
+"lat": 35.805,
+"lon": 139.711,
+"pop": 607373
+},
+{
+"name": "Kaya",
+"cc": "BF",
+"lat": 13.088,
+"lon": -1.084,
+"pop": 121970
+},
+{
+"name": "Kazerun",
+"cc": "IR",
+"lat": 29.619,
+"lon": 51.654,
+"pop": 112360
+},
+{
+"name": "Keelung",
+"cc": "TW",
+"lat": 25.131,
+"lon": 121.741,
+"pop": 362487
+},
+{
+"name": "Kelar",
+"cc": "IQ",
+"lat": 34.628,
+"lon": 45.319,
+"pop": 250000
+},
+{
+"name": "Kembangan",
+"cc": "SG",
+"lat": 1.322,
+"lon": 103.911,
+"pop": 130252
+},
+{
+"name": "Kennedy",
+"cc": "CO",
+"lat": 4.617,
+"lon": -74.146,
+"pop": 979914
+},
+{
+"name": "Khabarovsk",
+"cc": "RU",
+"lat": 48.462,
+"lon": 135.097,
+"pop": 618150
+},
+{
+"name": "Khan Yunis",
+"cc": "PS",
+"lat": 31.34,
+"lon": 34.306,
+"pop": 173183
+},
+{
+"name": "Kharagpur",
+"cc": "IN",
+"lat": 22.34,
+"lon": 87.325,
+"pop": 219665
+},
+{
+"name": "Khirdalan",
+"cc": "AZ",
+"lat": 40.448,
+"lon": 49.755,
+"pop": 196200
+},
+{
+"name": "Khobar",
+"cc": "SA",
+"lat": 26.279,
+"lon": 50.208,
+"pop": 165799
+},
+{
+"name": "Khoroshevo-Mnevniki",
+"cc": "RU",
+"lat": 55.784,
+"lon": 37.471,
+"pop": 159000
+},
+{
+"name": "Khorramabad",
+"cc": "IR",
+"lat": 33.488,
+"lon": 48.356,
+"pop": 329825
+},
+{
+"name": "Khouribga",
+"cc": "MA",
+"lat": 32.881,
+"lon": -6.906,
+"pop": 214241
+},
+{
+"name": "Khulna",
+"cc": "BD",
+"lat": 22.81,
+"lon": 89.564,
+"pop": 1500689
+},
+{
+"name": "Khwisero",
+"cc": "KE",
+"lat": 0.171,
+"lon": 34.595,
+"pop": 113294
+},
+{
+"name": "Killeen",
+"cc": "US",
+"lat": 31.117,
+"lon": -97.728,
+"pop": 140806
+},
+{
+"name": "Kipushi",
+"cc": "CD",
+"lat": -11.761,
+"lon": 27.251,
+"pop": 169635
+},
+{
+"name": "Kisangani",
+"cc": "CD",
+"lat": 0.515,
+"lon": 25.191,
+"pop": 1602144
+},
+{
+"name": "Kitchener",
+"cc": "CA",
+"lat": 43.425,
+"lon": -80.511,
+"pop": 256885
+},
+{
+"name": "Kitengela",
+"cc": "KE",
+"lat": -1.476,
+"lon": 36.961,
+"pop": 154436
+},
+{
+"name": "Kluang",
+"cc": "MY",
+"lat": 2.03,
+"lon": 103.317,
+"pop": 323762
+},
+{
+"name": "Knoxville",
+"cc": "US",
+"lat": 35.961,
+"lon": -83.921,
+"pop": 190740
+},
+{
+"name": "Koblenz",
+"cc": "DE",
+"lat": 50.354,
+"lon": 7.579,
+"pop": 107319
+},
+{
+"name": "Komsomolsk-on-Amur",
+"cc": "RU",
+"lat": 50.55,
+"lon": 137.01,
+"pop": 275908
+},
+{
+"name": "Kostroma",
+"cc": "RU",
+"lat": 57.766,
+"lon": 40.928,
+"pop": 277280
+},
+{
+"name": "Koutiala",
+"cc": "ML",
+"lat": 12.387,
+"lon": -5.465,
+"pop": 218031
+},
+{
+"name": "Kovrov",
+"cc": "RU",
+"lat": 56.358,
+"lon": 41.319,
+"pop": 154224
+},
+{
+"name": "Krefeld",
+"cc": "DE",
+"lat": 51.336,
+"lon": 6.554,
+"pop": 237984
+},
+{
+"name": "Kremenchuk",
+"cc": "UA",
+"lat": 49.063,
+"lon": 33.405,
+"pop": 224997
+},
+{
+"name": "Krugersdorp",
+"cc": "ZA",
+"lat": -26.086,
+"lon": 27.775,
+"pop": 378821
+},
+{
+"name": "Kuala Kubu Baharu",
+"cc": "MY",
+"lat": 3.564,
+"lon": 101.658,
+"pop": 194387
+},
+{
+"name": "Kuala Lumpur",
+"cc": "MY",
+"lat": 3.141,
+"lon": 101.687,
+"pop": 1453975
+},
+{
+"name": "Kuecuekcekmece",
+"cc": "TR",
+"lat": 40.991,
+"lon": 28.771,
+"pop": 792030
+},
+{
+"name": "Kuetahya",
+"cc": "TR",
+"lat": 39.424,
+"lon": 29.983,
+"pop": 185008
+},
+{
+"name": "Kulti",
+"cc": "IN",
+"lat": 23.732,
+"lon": 86.844,
+"pop": 305405
+},
+{
+"name": "Kumagaya",
+"cc": "JP",
+"lat": 36.135,
+"lon": 139.39,
+"pop": 195277
+},
+{
+"name": "Kumbo",
+"cc": "CM",
+"lat": 6.2,
+"lon": 10.667,
+"pop": 125124
+},
+{
+"name": "Kuningan",
+"cc": "ID",
+"lat": -6.976,
+"lon": 108.483,
+"pop": 111742
+},
+{
+"name": "Kunri",
+"cc": "PK",
+"lat": 25.179,
+"lon": 69.566,
+"pop": 237063
+},
+{
+"name": "Kupang",
+"cc": "ID",
+"lat": -10.171,
+"lon": 123.607,
+"pop": 474801
+},
+{
+"name": "Kusatsu",
+"cc": "JP",
+"lat": 35.017,
+"lon": 135.967,
+"pop": 143913
+},
+{
+"name": "Kushiro",
+"cc": "JP",
+"lat": 42.975,
+"lon": 144.375,
+"pop": 167875
+},
+{
+"name": "Ky Anh",
+"cc": "VN",
+"lat": 18.062,
+"lon": 106.298,
+"pop": 150226
+},
+{
+"name": "Kyauktan",
+"cc": "MM",
+"lat": 16.637,
+"lon": 96.325,
+"pop": 132765
+},
+{
+"name": "La Concepcion",
+"cc": "VE",
+"lat": 10.619,
+"lon": -71.838,
+"pop": 120478
+},
+{
+"name": "La Rioja",
+"cc": "AR",
+"lat": -29.413,
+"lon": -66.856,
+"pop": 178872
+},
+{
+"name": "La Trinidad",
+"cc": "PH",
+"lat": 16.455,
+"lon": 120.588,
+"pop": 142925
+},
+{
+"name": "Lages",
+"cc": "BR",
+"lat": -27.816,
+"lon": -50.326,
+"pop": 172458
+},
+{
+"name": "Lancaster",
+"cc": "US",
+"lat": 34.698,
+"lon": -118.137,
+"pop": 161103
+},
+{
+"name": "Langley",
+"cc": "CA",
+"lat": 49.101,
+"lon": -122.659,
+"pop": 132603
+},
+{
+"name": "Lansing",
+"cc": "US",
+"lat": 42.733,
+"lon": -84.556,
+"pop": 112644
+},
+{
+"name": "Lanus",
+"cc": "AR",
+"lat": -34.708,
+"lon": -58.391,
+"pop": 212252
+},
+{
+"name": "Lapu-Lapu City",
+"cc": "PH",
+"lat": 10.31,
+"lon": 123.949,
+"pop": 497813
+},
+{
+"name": "Laredo",
+"cc": "US",
+"lat": 27.506,
+"lon": -99.508,
+"pop": 256153
+},
+{
+"name": "Las Cruces",
+"cc": "US",
+"lat": 32.312,
+"lon": -106.778,
+"pop": 101643
+},
+{
+"name": "Latakia",
+"cc": "SY",
+"lat": 35.531,
+"lon": 35.791,
+"pop": 709000
+},
+{
+"name": "Lauro de Freitas",
+"cc": "BR",
+"lat": -12.894,
+"lon": -38.327,
+"pop": 203331
+},
+{
+"name": "Lecheng",
+"cc": "CN",
+"lat": 25.128,
+"lon": 113.35,
+"pop": 124268
+},
+{
+"name": "Leicester",
+"cc": "GB",
+"lat": 52.639,
+"lon": -1.132,
+"pop": 368600
+},
+{
+"name": "Leiria",
+"cc": "PT",
+"lat": 39.744,
+"lon": -8.807,
+"pop": 128640
+},
+{
+"name": "Lekki",
+"cc": "NG",
+"lat": 6.446,
+"lon": 3.477,
+"pop": 401272
+},
+{
+"name": "Lhokseumawe",
+"cc": "ID",
+"lat": 5.18,
+"lon": 97.151,
+"pop": 200876
+},
+{
+"name": "Lianjiang",
+"cc": "CN",
+"lat": 21.647,
+"lon": 110.282,
+"pop": 1363470
+},
+{
+"name": "Lianyungang",
+"cc": "CN",
+"lat": 34.598,
+"lon": 119.216,
+"pop": 2001009
+},
+{
+"name": "Liaocheng",
+"cc": "CN",
+"lat": 36.451,
+"lon": 116.002,
+"pop": 1229768
+},
+{
+"name": "Liaoyang",
+"cc": "CN",
+"lat": 41.272,
+"lon": 123.173,
+"pop": 687890
+},
+{
+"name": "Libreville",
+"cc": "GA",
+"lat": 0.392,
+"lon": 9.454,
+"pop": 846090
+},
+{
+"name": "Lida",
+"cc": "BY",
+"lat": 53.883,
+"lon": 25.3,
+"pop": 103262
+},
+{
+"name": "Likasi",
+"cc": "CD",
+"lat": -10.983,
+"lon": 26.738,
+"pop": 635768
+},
+{
+"name": "Limbe",
+"cc": "CM",
+"lat": 4.024,
+"lon": 9.206,
+"pop": 131381
+},
+{
+"name": "Lincang",
+"cc": "CN",
+"lat": 23.88,
+"lon": 100.095,
+"pop": 323708
+},
+{
+"name": "Linyi",
+"cc": "CN",
+"lat": 35.063,
+"lon": 118.343,
+"pop": 2743843
+},
+{
+"name": "Lishui",
+"cc": "CN",
+"lat": 28.46,
+"lon": 119.91,
+"pop": 451418
+},
+{
+"name": "Ljubljana",
+"cc": "SI",
+"lat": 46.051,
+"lon": 14.505,
+"pop": 272220
+},
+{
+"name": "Los Teques",
+"cc": "VE",
+"lat": 10.35,
+"lon": -67.043,
+"pop": 252242
+},
+{
+"name": "Luancheng",
+"cc": "CN",
+"lat": 37.885,
+"lon": 114.646,
+"pop": 597130
+},
+{
+"name": "Lubbock",
+"cc": "US",
+"lat": 33.578,
+"lon": -101.855,
+"pop": 249042
+},
+{
+"name": "Lubumbashi",
+"cc": "CD",
+"lat": -11.661,
+"lon": 27.479,
+"pop": 2221925
+},
+{
+"name": "Ludhiana",
+"cc": "IN",
+"lat": 30.912,
+"lon": 75.854,
+"pop": 1618879
+},
+{
+"name": "Luena",
+"cc": "AO",
+"lat": -11.783,
+"lon": 19.917,
+"pop": 273675
+},
+{
+"name": "Luis Eduardo Magalhaes",
+"cc": "BR",
+"lat": -12.091,
+"lon": -45.785,
+"pop": 107909
+},
+{
+"name": "Lumajang",
+"cc": "ID",
+"lat": -8.133,
+"lon": 113.225,
+"pop": 123626
+},
+{
+"name": "Luojiang",
+"cc": "CN",
+"lat": 31.305,
+"lon": 104.505,
+"pop": 212186
+},
+{
+"name": "Lushui",
+"cc": "CN",
+"lat": 25.823,
+"lon": 98.859,
+"pop": 197000
+},
+{
+"name": "Maebashi",
+"cc": "JP",
+"lat": 36.4,
+"lon": 139.083,
+"pop": 332149
+},
+{
+"name": "Magangue",
+"cc": "CO",
+"lat": 9.242,
+"lon": -74.755,
+"pop": 123982
+},
+{
+"name": "Magdalena Contreras",
+"cc": "MX",
+"lat": 19.332,
+"lon": -99.211,
+"pop": 238431
+},
+{
+"name": "Maghaghah",
+"cc": "EG",
+"lat": 28.648,
+"lon": 30.841,
+"pop": 118223
+},
+{
+"name": "Magnitogorsk",
+"cc": "RU",
+"lat": 53.398,
+"lon": 59.007,
+"pop": 413351
+},
+{
+"name": "Mahbubnagar",
+"cc": "IN",
+"lat": 16.744,
+"lon": 77.986,
+"pop": 190400
+},
+{
+"name": "Mahesana",
+"cc": "IN",
+"lat": 23.599,
+"lon": 72.385,
+"pop": 190753
+},
+{
+"name": "Maidstone",
+"cc": "GB",
+"lat": 51.267,
+"lon": 0.517,
+"pop": 107627
+},
+{
+"name": "Maipu",
+"cc": "CL",
+"lat": -33.514,
+"lon": -70.765,
+"pop": 503635
+},
+{
+"name": "Majie",
+"cc": "CN",
+"lat": 25.032,
+"lon": 102.638,
+"pop": 131696
+},
+{
+"name": "Makati City",
+"cc": "PH",
+"lat": 14.55,
+"lon": 121.033,
+"pop": 510383
+},
+{
+"name": "Malakal",
+"cc": "SS",
+"lat": 9.533,
+"lon": 31.66,
+"pop": 160765
+},
+{
+"name": "Malayer",
+"cc": "IR",
+"lat": 34.302,
+"lon": 48.822,
+"pop": 170237
+},
+{
+"name": "Maldonado",
+"cc": "UY",
+"lat": -34.898,
+"lon": -54.95,
+"pop": 102000
+},
+{
+"name": "Malkajgiri",
+"cc": "IN",
+"lat": 17.448,
+"lon": 78.526,
+"pop": 150000
+},
+{
+"name": "Maltepe",
+"cc": "TR",
+"lat": 40.936,
+"lon": 29.155,
+"pop": 427040
+},
+{
+"name": "Manado",
+"cc": "ID",
+"lat": 1.482,
+"lon": 124.849,
+"pop": 458582
+},
+{
+"name": "Mandi Bahauddin",
+"cc": "PK",
+"lat": 32.587,
+"lon": 73.491,
+"pop": 129733
+},
+{
+"name": "Mandya",
+"cc": "IN",
+"lat": 12.522,
+"lon": 76.897,
+"pop": 137358
+},
+{
+"name": "Mangaluru",
+"cc": "IN",
+"lat": 12.917,
+"lon": 74.856,
+"pop": 499487
+},
+{
+"name": "Manjhand",
+"cc": "PK",
+"lat": 25.908,
+"lon": 68.237,
+"pop": 140766
+},
+{
+"name": "Manokwari",
+"cc": "ID",
+"lat": -0.863,
+"lon": 134.064,
+"pop": 132300
+},
+{
+"name": "Manolo Fortich",
+"cc": "PH",
+"lat": 8.37,
+"lon": 124.864,
+"pop": 118075
+},
+{
+"name": "Manp'o",
+"cc": "KP",
+"lat": 41.155,
+"lon": 126.289,
+"pop": 116760
+},
+{
+"name": "Manta",
+"cc": "EC",
+"lat": -0.949,
+"lon": -80.731,
+"pop": 264281
+},
+{
+"name": "Maranguape",
+"cc": "BR",
+"lat": -3.891,
+"lon": -38.686,
+"pop": 108622
+},
+{
+"name": "Marcory",
+"cc": "CI",
+"lat": 5.312,
+"lon": -3.994,
+"pop": 214061
+},
+{
+"name": "Mariveles",
+"cc": "PH",
+"lat": 14.434,
+"lon": 120.486,
+"pop": 156200
+},
+{
+"name": "Marka",
+"cc": "SO",
+"lat": 1.716,
+"lon": 44.772,
+"pop": 230100
+},
+{
+"name": "Marrakesh",
+"cc": "MA",
+"lat": 31.634,
+"lon": -8.0,
+"pop": 995871
+},
+{
+"name": "Martapura",
+"cc": "ID",
+"lat": -3.411,
+"lon": 114.864,
+"pop": 131449
+},
+{
+"name": "Mary",
+"cc": "TM",
+"lat": 37.594,
+"lon": 61.83,
+"pop": 167027
+},
+{
+"name": "Maryvale",
+"cc": "US",
+"lat": 33.502,
+"lon": -112.178,
+"pop": 208189
+},
+{
+"name": "Maseru",
+"cc": "LS",
+"lat": -29.317,
+"lon": 27.483,
+"pop": 359753
+},
+{
+"name": "Masindi",
+"cc": "UG",
+"lat": 1.674,
+"lon": 31.715,
+"pop": 110500
+},
+{
+"name": "Mataram",
+"cc": "ID",
+"lat": -8.583,
+"lon": 116.117,
+"pop": 441147
+},
+{
+"name": "Matsusaka",
+"cc": "JP",
+"lat": 34.579,
+"lon": 136.537,
+"pop": 159145
+},
+{
+"name": "Matsuyama",
+"cc": "JP",
+"lat": 33.839,
+"lon": 132.766,
+"pop": 511192
+},
+{
+"name": "Mau",
+"cc": "IN",
+"lat": 25.942,
+"lon": 83.561,
+"pop": 246050
+},
+{
+"name": "Maua",
+"cc": "BR",
+"lat": -23.668,
+"lon": -46.461,
+"pop": 418261
+},
+{
+"name": "Maxixe",
+"cc": "MZ",
+"lat": -23.86,
+"lon": 35.347,
+"pop": 126408
+},
+{
+"name": "Mbuji-Mayi",
+"cc": "CD",
+"lat": -6.136,
+"lon": 23.59,
+"pop": 2101332
+},
+{
+"name": "McAllen",
+"cc": "US",
+"lat": 26.203,
+"lon": -98.23,
+"pop": 140269
+},
+{
+"name": "Medan",
+"cc": "ID",
+"lat": 3.583,
+"lon": 98.667,
+"pop": 2486283
+},
+{
+"name": "Meiktila",
+"cc": "MM",
+"lat": 20.878,
+"lon": 95.858,
+"pop": 177442
+},
+{
+"name": "Mengzi",
+"cc": "CN",
+"lat": 23.368,
+"lon": 103.382,
+"pop": 595100
+},
+{
+"name": "Menongue",
+"cc": "AO",
+"lat": -14.659,
+"lon": 17.691,
+"pop": 251178
+},
+{
+"name": "Mercier-Hochelaga-Maisonneuve",
+"cc": "CA",
+"lat": 45.572,
+"lon": -73.546,
+"pop": 142753
+},
+{
+"name": "Mesa",
+"cc": "US",
+"lat": 33.422,
+"lon": -111.823,
+"pop": 471825
+},
+{
+"name": "Mexico City",
+"cc": "MX",
+"lat": 19.428,
+"lon": -99.128,
+"pop": 12294193
+},
+{
+"name": "Mianyang",
+"cc": "CN",
+"lat": 31.468,
+"lon": 104.682,
+"pop": 1550000
+},
+{
+"name": "Middelburg",
+"cc": "ZA",
+"lat": -25.775,
+"lon": 29.465,
+"pop": 196263
+},
+{
+"name": "Milton",
+"cc": "CA",
+"lat": 43.517,
+"lon": -79.883,
+"pop": 132979
+},
+{
+"name": "Milwaukee",
+"cc": "US",
+"lat": 43.039,
+"lon": -87.906,
+"pop": 563531
+},
+{
+"name": "Mingora",
+"cc": "PK",
+"lat": 34.779,
+"lon": 72.363,
+"pop": 361112
+},
+{
+"name": "Mito",
+"cc": "JP",
+"lat": 36.35,
+"lon": 140.45,
+"pop": 270685
+},
+{
+"name": "Mocuba",
+"cc": "MZ",
+"lat": -16.837,
+"lon": 36.986,
+"pop": 196001
+},
+{
+"name": "Model Town",
+"cc": "PK",
+"lat": 31.481,
+"lon": 74.326,
+"pop": 100000
+},
+{
+"name": "Moers",
+"cc": "DE",
+"lat": 51.453,
+"lon": 6.633,
+"pop": 103487
+},
+{
+"name": "Mohammedia",
+"cc": "MA",
+"lat": 33.686,
+"lon": -7.383,
+"pop": 227799
+},
+{
+"name": "Monclova",
+"cc": "MX",
+"lat": 26.907,
+"lon": -101.421,
+"pop": 215271
+},
+{
+"name": "Moratuwa",
+"cc": "LK",
+"lat": 6.773,
+"lon": 79.882,
+"pop": 168280
+},
+{
+"name": "Morena",
+"cc": "IN",
+"lat": 26.499,
+"lon": 77.995,
+"pop": 200482
+},
+{
+"name": "Moshi",
+"cc": "TZ",
+"lat": -3.35,
+"lon": 37.333,
+"pop": 221733
+},
+{
+"name": "Mosquera",
+"cc": "CO",
+"lat": 4.706,
+"lon": -74.23,
+"pop": 128012
+},
+{
+"name": "Moundou",
+"cc": "TD",
+"lat": 8.574,
+"lon": 16.077,
+"pop": 196124
+},
+{
+"name": "Mpanda",
+"cc": "TZ",
+"lat": -6.344,
+"lon": 31.07,
+"pop": 204338
+},
+{
+"name": "Muelheim",
+"cc": "DE",
+"lat": 51.432,
+"lon": 6.88,
+"pop": 173050
+},
+{
+"name": "Munger",
+"cc": "IN",
+"lat": 25.375,
+"lon": 86.475,
+"pop": 213303
+},
+{
+"name": "Munich",
+"cc": "DE",
+"lat": 48.137,
+"lon": 11.575,
+"pop": 1505005
+},
+{
+"name": "Murcia",
+"cc": "ES",
+"lat": 37.987,
+"lon": -1.13,
+"pop": 471982
+},
+{
+"name": "Muricay",
+"cc": "PH",
+"lat": 7.827,
+"lon": 123.478,
+"pop": 132094
+},
+{
+"name": "Musashino",
+"cc": "JP",
+"lat": 35.706,
+"lon": 139.559,
+"pop": 150149
+},
+{
+"name": "Musoma",
+"cc": "TZ",
+"lat": -1.5,
+"lon": 33.8,
+"pop": 164172
+},
+{
+"name": "Muzaffarabad",
+"cc": "PK",
+"lat": 34.37,
+"lon": 73.471,
+"pop": 725000
+},
+{
+"name": "Mymensingh",
+"cc": "BD",
+"lat": 24.756,
+"lon": 90.406,
+"pop": 225126
+},
+{
+"name": "Nacala",
+"cc": "MZ",
+"lat": -14.563,
+"lon": 40.685,
+"pop": 239808
+},
+{
+"name": "Nadiad",
+"cc": "IN",
+"lat": 22.694,
+"lon": 72.862,
+"pop": 225071
+},
+{
+"name": "Nagano",
+"cc": "JP",
+"lat": 36.65,
+"lon": 138.183,
+"pop": 372760
+},
+{
+"name": "Nahiyat al Iskandariyah",
+"cc": "IQ",
+"lat": 32.887,
+"lon": 44.346,
+"pop": 100600
+},
+{
+"name": "Najafabad",
+"cc": "IR",
+"lat": 32.635,
+"lon": 51.365,
+"pop": 235281
+},
+{
+"name": "Najran",
+"cc": "SA",
+"lat": 17.493,
+"lon": 44.128,
+"pop": 505652
+},
+{
+"name": "Nandurbar",
+"cc": "IN",
+"lat": 21.367,
+"lon": 74.241,
+"pop": 111037
+},
+{
+"name": "Nankana Sahib",
+"cc": "PK",
+"lat": 31.45,
+"lon": 73.707,
+"pop": 130041
+},
+{
+"name": "Nanpiao",
+"cc": "CN",
+"lat": 41.098,
+"lon": 120.748,
+"pop": 157044
+},
+{
+"name": "Naples",
+"cc": "IT",
+"lat": 40.852,
+"lon": 14.268,
+"pop": 909048
+},
+{
+"name": "Nashik",
+"cc": "IN",
+"lat": 19.997,
+"lon": 73.791,
+"pop": 1486053
+},
+{
+"name": "Nasim Shahr",
+"cc": "IR",
+"lat": 35.565,
+"lon": 51.163,
+"pop": 200393
+},
+{
+"name": "Nassau",
+"cc": "BS",
+"lat": 25.058,
+"lon": -77.343,
+"pop": 227940
+},
+{
+"name": "Nasushiobara",
+"cc": "JP",
+"lat": 36.977,
+"lon": 140.066,
+"pop": 115794
+},
+{
+"name": "Negombo",
+"cc": "LK",
+"lat": 7.208,
+"lon": 79.836,
+"pop": 137223
+},
+{
+"name": "Neihu",
+"cc": "TW",
+"lat": 25.081,
+"lon": 121.588,
+"pop": 274538
+},
+{
+"name": "Nek'emte",
+"cc": "ET",
+"lat": 9.083,
+"lon": 36.55,
+"pop": 156000
+},
+{
+"name": "Nepean",
+"cc": "CA",
+"lat": 45.336,
+"lon": -75.722,
+"pop": 180000
+},
+{
+"name": "Niigata",
+"cc": "JP",
+"lat": 37.923,
+"lon": 139.041,
+"pop": 797591
+},
+{
+"name": "Niiza",
+"cc": "JP",
+"lat": 35.821,
+"lon": 139.558,
+"pop": 166017
+},
+{
+"name": "Nobeoka",
+"cc": "JP",
+"lat": 32.583,
+"lon": 131.667,
+"pop": 119521
+},
+{
+"name": "Nogales",
+"cc": "MX",
+"lat": 31.309,
+"lon": -110.942,
+"pop": 264782
+},
+{
+"name": "Norwich",
+"cc": "GB",
+"lat": 52.628,
+"lon": 1.298,
+"pop": 143135
+},
+{
+"name": "Norzagaray",
+"cc": "PH",
+"lat": 14.911,
+"lon": 121.049,
+"pop": 140697
+},
+{
+"name": "Nottingham",
+"cc": "GB",
+"lat": 52.954,
+"lon": -1.15,
+"pop": 323632
+},
+{
+"name": "Nova Lima",
+"cc": "BR",
+"lat": -19.986,
+"lon": -43.847,
+"pop": 120959
+},
+{
+"name": "Nova Serrana",
+"cc": "BR",
+"lat": -19.876,
+"lon": -44.984,
+"pop": 114791
+},
+{
+"name": "Novosibirsk",
+"cc": "RU",
+"lat": 55.023,
+"lon": 82.932,
+"pop": 1612833
+},
+{
+"name": "Nowrangapur",
+"cc": "IN",
+"lat": 19.231,
+"lon": 82.548,
+"pop": 1220946
+},
+{
+"name": "Nusantara",
+"cc": "ID",
+"lat": -0.973,
+"lon": 116.709,
+"pop": 147430
+},
+{
+"name": "Nzerekore",
+"cc": "GN",
+"lat": 7.756,
+"lon": -8.818,
+"pop": 226426
+},
+{
+"name": "Obihiro",
+"cc": "JP",
+"lat": 42.917,
+"lon": 143.204,
+"pop": 166536
+},
+{
+"name": "Ocana",
+"cc": "CO",
+"lat": 8.238,
+"lon": -73.356,
+"pop": 101158
+},
+{
+"name": "Ocumare del Tuy",
+"cc": "VE",
+"lat": 10.118,
+"lon": -66.775,
+"pop": 166072
+},
+{
+"name": "Oita",
+"cc": "JP",
+"lat": 33.233,
+"lon": 131.6,
+"pop": 477715
+},
+{
+"name": "Okigwe",
+"cc": "NG",
+"lat": 5.829,
+"lon": 7.351,
+"pop": 115499
+},
+{
+"name": "Okrika",
+"cc": "NG",
+"lat": 4.742,
+"lon": 7.084,
+"pop": 133271
+},
+{
+"name": "Onojo",
+"cc": "JP",
+"lat": 33.536,
+"lon": 130.479,
+"pop": 102085
+},
+{
+"name": "Ooty",
+"cc": "IN",
+"lat": 11.413,
+"lon": 76.695,
+"pop": 233426
+},
+{
+"name": "Oradea",
+"cc": "RO",
+"lat": 47.046,
+"lon": 21.918,
+"pop": 183105
+},
+{
+"name": "Oral",
+"cc": "KZ",
+"lat": 51.246,
+"lon": 51.426,
+"pop": 330000
+},
+{
+"name": "Orekhovo-Borisovo Severnoye",
+"cc": "RU",
+"lat": 55.617,
+"lon": 37.683,
+"pop": 128000
+},
+{
+"name": "Orenburg",
+"cc": "RU",
+"lat": 51.767,
+"lon": 55.099,
+"pop": 564773
+},
+{
+"name": "Oruro",
+"cc": "BO",
+"lat": -17.972,
+"lon": -67.093,
+"pop": 208684
+},
+{
+"name": "Osh",
+"cc": "KG",
+"lat": 40.528,
+"lon": 72.799,
+"pop": 322164
+},
+{
+"name": "Ouargla",
+"cc": "DZ",
+"lat": 31.949,
+"lon": 5.325,
+"pop": 169928
+},
+{
+"name": "Ourense",
+"cc": "ES",
+"lat": 42.337,
+"lon": -7.864,
+"pop": 105233
+},
+{
+"name": "Owo",
+"cc": "NG",
+"lat": 7.196,
+"lon": 5.587,
+"pop": 276574
+},
+{
+"name": "Oyo",
+"cc": "NG",
+"lat": 7.854,
+"lon": 3.932,
+"pop": 736072
+},
+{
+"name": "Padua",
+"cc": "IT",
+"lat": 45.408,
+"lon": 11.886,
+"pop": 203725
+},
+{
+"name": "Pakdasht",
+"cc": "IR",
+"lat": 35.479,
+"lon": 51.683,
+"pop": 236319
+},
+{
+"name": "Pali",
+"cc": "IN",
+"lat": 25.773,
+"lon": 73.323,
+"pop": 230075
+},
+{
+"name": "Palm Bay",
+"cc": "US",
+"lat": 28.034,
+"lon": -80.589,
+"pop": 119760
+},
+{
+"name": "Palo Negro",
+"cc": "VE",
+"lat": 10.174,
+"lon": -67.542,
+"pop": 128875
+},
+{
+"name": "Paltan",
+"cc": "BD",
+"lat": 23.736,
+"lon": 90.414,
+"pop": 184492
+},
+{
+"name": "Pandi",
+"cc": "PH",
+"lat": 14.865,
+"lon": 120.957,
+"pop": 162725
+},
+{
+"name": "Paragominas",
+"cc": "BR",
+"lat": -2.996,
+"lon": -47.355,
+"pop": 105550
+},
+{
+"name": "Pardis",
+"cc": "IR",
+"lat": 35.747,
+"lon": 51.812,
+"pop": 114249
+},
+{
+"name": "Pare",
+"cc": "ID",
+"lat": -7.768,
+"lon": 112.198,
+"pop": 106007
+},
+{
+"name": "Paris 13 Gobelins",
+"cc": "FR",
+"lat": 48.832,
+"lon": 2.356,
+"pop": 181271
+},
+{
+"name": "Paris 17 Batignolles-Monceau",
+"cc": "FR",
+"lat": 48.883,
+"lon": 2.322,
+"pop": 159212
+},
+{
+"name": "Parnaiba",
+"cc": "BR",
+"lat": -2.905,
+"lon": -41.777,
+"pop": 170491
+},
+{
+"name": "Parsabad",
+"cc": "IR",
+"lat": 39.648,
+"lon": 47.917,
+"pop": 102996
+},
+{
+"name": "Parung",
+"cc": "ID",
+"lat": -6.421,
+"lon": 106.733,
+"pop": 128905
+},
+{
+"name": "Paulista",
+"cc": "BR",
+"lat": -7.941,
+"lon": -34.873,
+"pop": 342167
+},
+{
+"name": "Payakumbuh",
+"cc": "ID",
+"lat": -0.216,
+"lon": 100.633,
+"pop": 139576
+},
+{
+"name": "Perugia",
+"cc": "IT",
+"lat": 43.112,
+"lon": 12.389,
+"pop": 120137
+},
+{
+"name": "Petrolina",
+"cc": "BR",
+"lat": -9.399,
+"lon": -40.501,
+"pop": 418444
+},
+{
+"name": "Phagwara",
+"cc": "IN",
+"lat": 31.225,
+"lon": 75.774,
+"pop": 100146
+},
+{
+"name": "Phong GJien",
+"cc": "VN",
+"lat": 16.583,
+"lon": 107.364,
+"pop": 114820
+},
+{
+"name": "Phu My",
+"cc": "VN",
+"lat": 10.633,
+"lon": 107.067,
+"pop": 287055
+},
+{
+"name": "Phuc Yen",
+"cc": "VN",
+"lat": 21.237,
+"lon": 105.705,
+"pop": 180000
+},
+{
+"name": "Pimpri-Chinchwad",
+"cc": "IN",
+"lat": 18.619,
+"lon": 73.804,
+"pop": 1727692
+},
+{
+"name": "Pingdu",
+"cc": "CN",
+"lat": 36.784,
+"lon": 119.946,
+"pop": 542234
+},
+{
+"name": "Pingyin",
+"cc": "CN",
+"lat": 36.283,
+"lon": 116.445,
+"pop": 374900
+},
+{
+"name": "Pinhais",
+"cc": "BR",
+"lat": -25.445,
+"lon": -49.193,
+"pop": 117000
+},
+{
+"name": "Pinsk",
+"cc": "BY",
+"lat": 52.122,
+"lon": 26.067,
+"pop": 123283
+},
+{
+"name": "Pisa",
+"cc": "IT",
+"lat": 43.709,
+"lon": 10.404,
+"pop": 109960
+},
+{
+"name": "Pitalito",
+"cc": "CO",
+"lat": 1.854,
+"lon": -76.051,
+"pop": 135711
+},
+{
+"name": "Pittsburgh",
+"cc": "US",
+"lat": 40.441,
+"lon": -79.996,
+"pop": 304391
+},
+{
+"name": "Plano",
+"cc": "US",
+"lat": 33.02,
+"lon": -96.699,
+"pop": 283558
+},
+{
+"name": "Plano Piloto",
+"cc": "BR",
+"lat": -15.794,
+"lon": -47.883,
+"pop": 198697
+},
+{
+"name": "Plaridel",
+"cc": "PH",
+"lat": 14.887,
+"lon": 120.857,
+"pop": 120939
+},
+{
+"name": "Port Sudan",
+"cc": "SD",
+"lat": 19.617,
+"lon": 37.216,
+"pop": 489725
+},
+{
+"name": "Port-Gentil",
+"cc": "GA",
+"lat": -0.719,
+"lon": 8.782,
+"pop": 164018
+},
+{
+"name": "Porto Seguro",
+"cc": "BR",
+"lat": -16.45,
+"lon": -39.065,
+"pop": 182630
+},
+{
+"name": "Portsmouth",
+"cc": "GB",
+"lat": 50.799,
+"lon": -1.091,
+"pop": 208100
+},
+{
+"name": "Pouso Alegre",
+"cc": "BR",
+"lat": -22.23,
+"lon": -45.936,
+"pop": 162133
+},
+{
+"name": "Pristina",
+"cc": "XK",
+"lat": 42.673,
+"lon": 21.167,
+"pop": 550000
+},
+{
+"name": "Proddatur",
+"cc": "IN",
+"lat": 14.75,
+"lon": 78.548,
+"pop": 177797
+},
+{
+"name": "Pudukkottai",
+"cc": "IN",
+"lat": 10.381,
+"lon": 78.821,
+"pop": 117630
+},
+{
+"name": "Puente Alto",
+"cc": "CL",
+"lat": -33.612,
+"lon": -70.576,
+"pop": 568106
+},
+{
+"name": "Puente de Vallecas",
+"cc": "ES",
+"lat": 40.394,
+"lon": -3.662,
+"pop": 244151
+},
+{
+"name": "Puerto Cabello",
+"cc": "VE",
+"lat": 10.473,
+"lon": -68.013,
+"pop": 174000
+},
+{
+"name": "Puerto Princesa",
+"cc": "PH",
+"lat": 9.739,
+"lon": 118.735,
+"pop": 222673
+},
+{
+"name": "Pune",
+"cc": "IN",
+"lat": 18.52,
+"lon": 73.855,
+"pop": 3124458
+},
+{
+"name": "Punto Fijo",
+"cc": "VE",
+"lat": 11.692,
+"lon": -70.199,
+"pop": 141729
+},
+{
+"name": "Putatan",
+"cc": "PH",
+"lat": 14.399,
+"lon": 121.05,
+"pop": 102146
+},
+{
+"name": "Pyay",
+"cc": "MM",
+"lat": 18.82,
+"lon": 95.216,
+"pop": 135308
+},
+{
+"name": "Qa'em Shahr",
+"cc": "IR",
+"lat": 36.467,
+"lon": 52.868,
+"pop": 204953
+},
+{
+"name": "Qalyub",
+"cc": "EG",
+"lat": 30.179,
+"lon": 31.206,
+"pop": 156363
+},
+{
+"name": "Qina",
+"cc": "EG",
+"lat": 26.164,
+"lon": 32.727,
+"pop": 252883
+},
+{
+"name": "Qingyuan",
+"cc": "CN",
+"lat": 23.7,
+"lon": 113.033,
+"pop": 1738424
+},
+{
+"name": "Qionghai",
+"cc": "CN",
+"lat": 19.242,
+"lon": 110.464,
+"pop": 528238
+},
+{
+"name": "Quanzhou",
+"cc": "CN",
+"lat": 24.914,
+"lon": 118.586,
+"pop": 1469157
+},
+{
+"name": "Queens",
+"cc": "US",
+"lat": 40.681,
+"lon": -73.837,
+"pop": 2316841
+},
+{
+"name": "Queluz",
+"cc": "PT",
+"lat": 38.757,
+"lon": -9.255,
+"pop": 103399
+},
+{
+"name": "Quillacollo",
+"cc": "BO",
+"lat": -17.392,
+"lon": -66.278,
+"pop": 172405
+},
+{
+"name": "Qujing",
+"cc": "CN",
+"lat": 25.483,
+"lon": 103.783,
+"pop": 1408500
+},
+{
+"name": "Rabat",
+"cc": "MA",
+"lat": 34.013,
+"lon": -6.833,
+"pop": 1655753
+},
+{
+"name": "Rafah",
+"cc": "PS",
+"lat": 31.297,
+"lon": 34.244,
+"pop": 126305
+},
+{
+"name": "Raipur",
+"cc": "IN",
+"lat": 21.233,
+"lon": 81.633,
+"pop": 1027264
+},
+{
+"name": "Rancagua",
+"cc": "CL",
+"lat": -34.169,
+"lon": -70.741,
+"pop": 212695
+},
+{
+"name": "Ras Al Khaimah",
+"cc": "AE",
+"lat": 25.79,
+"lon": 55.943,
+"pop": 351943
+},
+{
+"name": "Reading",
+"cc": "GB",
+"lat": 51.456,
+"lon": -0.971,
+"pop": 318014
+},
+{
+"name": "Reggio nell'Emilia",
+"cc": "IT",
+"lat": 44.698,
+"lon": 10.631,
+"pop": 171944
+},
+{
+"name": "Regina",
+"cc": "CA",
+"lat": 50.45,
+"lon": -104.618,
+"pop": 226404
+},
+{
+"name": "Rehovot",
+"cc": "IL",
+"lat": 31.894,
+"lon": 34.809,
+"pop": 166864
+},
+{
+"name": "Remscheid",
+"cc": "DE",
+"lat": 51.18,
+"lon": 7.192,
+"pop": 117118
+},
+{
+"name": "Richmond Hill",
+"cc": "CA",
+"lat": 43.871,
+"lon": -79.437,
+"pop": 202022
+},
+{
+"name": "Rio Verde",
+"cc": "BR",
+"lat": -17.798,
+"lon": -50.928,
+"pop": 241494
+},
+{
+"name": "Rionegro",
+"cc": "CO",
+"lat": 6.155,
+"lon": -75.374,
+"pop": 128153
+},
+{
+"name": "Rize",
+"cc": "TR",
+"lat": 41.021,
+"lon": 40.522,
+"pop": 119828
+},
+{
+"name": "Robat Karim",
+"cc": "IR",
+"lat": 35.485,
+"lon": 51.083,
+"pop": 105393
+},
+{
+"name": "Rostov-on-Don",
+"cc": "RU",
+"lat": 47.22,
+"lon": 39.708,
+"pop": 1130305
+},
+{
+"name": "Roxas City",
+"cc": "PH",
+"lat": 11.585,
+"lon": 122.751,
+"pop": 185236
+},
+{
+"name": "Rubtsovsk",
+"cc": "RU",
+"lat": 51.515,
+"lon": 81.206,
+"pop": 161065
+},
+{
+"name": "Ruda Slaska",
+"cc": "PL",
+"lat": 50.258,
+"lon": 18.856,
+"pop": 146189
+},
+{
+"name": "Rutchenkivskyi",
+"cc": "UA",
+"lat": 47.976,
+"lon": 37.697,
+"pop": 168029
+},
+{
+"name": "Ryazan'",
+"cc": "RU",
+"lat": 54.627,
+"lon": 39.704,
+"pop": 538962
+},
+{
+"name": "Sabha",
+"cc": "LY",
+"lat": 27.038,
+"lon": 14.428,
+"pop": 149329
+},
+{
+"name": "Sagamihara",
+"cc": "JP",
+"lat": 35.567,
+"lon": 139.242,
+"pop": 720780
+},
+{
+"name": "Sai Mai",
+"cc": "TH",
+"lat": 13.921,
+"lon": 100.646,
+"pop": 188123
+},
+{
+"name": "Saijo",
+"cc": "JP",
+"lat": 33.917,
+"lon": 133.183,
+"pop": 104791
+},
+{
+"name": "Saint-Louis-de-Terrebonne",
+"cc": "CA",
+"lat": 45.702,
+"lon": -73.787,
+"pop": 119944
+},
+{
+"name": "Saint-Marc",
+"cc": "HT",
+"lat": 19.111,
+"lon": -72.701,
+"pop": 266642
+},
+{
+"name": "Sakura",
+"cc": "JP",
+"lat": 35.717,
+"lon": 140.233,
+"pop": 173740
+},
+{
+"name": "Salalah",
+"cc": "OM",
+"lat": 17.015,
+"lon": 54.092,
+"pop": 163140
+},
+{
+"name": "Salta",
+"cc": "AR",
+"lat": -24.806,
+"lon": -65.42,
+"pop": 520683
+},
+{
+"name": "Saltivka",
+"cc": "UA",
+"lat": 50.022,
+"lon": 36.349,
+"pop": 409300
+},
+{
+"name": "Saltivskyi",
+"cc": "UA",
+"lat": 49.999,
+"lon": 36.316,
+"pop": 302600
+},
+{
+"name": "Sambalpur",
+"cc": "IN",
+"lat": 21.465,
+"lon": 83.976,
+"pop": 189366
+},
+{
+"name": "Sambrial",
+"cc": "PK",
+"lat": 32.478,
+"lon": 74.353,
+"pop": 119571
+},
+{
+"name": "San",
+"cc": "ML",
+"lat": 13.297,
+"lon": -4.896,
+"pop": 103227
+},
+{
+"name": "San Bernardino",
+"cc": "US",
+"lat": 34.108,
+"lon": -117.29,
+"pop": 216108
+},
+{
+"name": "San Bernardo",
+"cc": "CL",
+"lat": -33.592,
+"lon": -70.7,
+"pop": 249858
+},
+{
+"name": "San Carlos del Zulia",
+"cc": "VE",
+"lat": 9.001,
+"lon": -71.927,
+"pop": 126353
+},
+{
+"name": "San Diego",
+"cc": "US",
+"lat": 32.716,
+"lon": -117.165,
+"pop": 1404452
+},
+{
+"name": "San Fernando de Apure",
+"cc": "VE",
+"lat": 7.89,
+"lon": -67.472,
+"pop": 229197
+},
+{
+"name": "San Jose del Cabo",
+"cc": "MX",
+"lat": 23.054,
+"lon": -109.704,
+"pop": 136285
+},
+{
+"name": "San Luis Potosi",
+"cc": "MX",
+"lat": 22.152,
+"lon": -100.971,
+"pop": 722772
+},
+{
+"name": "San Luis Rio Colorado",
+"cc": "MX",
+"lat": 32.456,
+"lon": -114.77,
+"pop": 176685
+},
+{
+"name": "San Martin",
+"cc": "PE",
+"lat": -5.186,
+"lon": -80.669,
+"pop": 130000
+},
+{
+"name": "San Miguel de Allende",
+"cc": "MX",
+"lat": 20.915,
+"lon": -100.744,
+"pop": 174615
+},
+{
+"name": "San Miguel de Tucuman",
+"cc": "AR",
+"lat": -26.816,
+"lon": -65.211,
+"pop": 548866
+},
+{
+"name": "San Pablo",
+"cc": "PH",
+"lat": 14.068,
+"lon": 121.326,
+"pop": 300166
+},
+{
+"name": "San Rafael",
+"cc": "AR",
+"lat": -34.615,
+"lon": -68.332,
+"pop": 118009
+},
+{
+"name": "San Salvador",
+"cc": "SV",
+"lat": 13.689,
+"lon": -89.187,
+"pop": 525990
+},
+{
+"name": "San Sebastian",
+"cc": "ES",
+"lat": 43.313,
+"lon": -1.975,
+"pop": 185357
+},
+{
+"name": "Sancaktepe",
+"cc": "TR",
+"lat": 41.002,
+"lon": 29.232,
+"pop": 489848
+},
+{
+"name": "Santa Marta",
+"cc": "CO",
+"lat": 11.239,
+"lon": -74.194,
+"pop": 499192
+},
+{
+"name": "Santa Teresa del Tuy",
+"cc": "VE",
+"lat": 10.233,
+"lon": -66.665,
+"pop": 278890
+},
+{
+"name": "Santander",
+"cc": "ES",
+"lat": 43.466,
+"lon": -3.805,
+"pop": 173635
+},
+{
+"name": "Santo Domingo",
+"cc": "DO",
+"lat": 18.472,
+"lon": -69.892,
+"pop": 2201941
+},
+{
+"name": "Santo Domingo de los Colorados",
+"cc": "EC",
+"lat": -0.254,
+"lon": -79.176,
+"pop": 458580
+},
+{
+"name": "Santos",
+"cc": "BR",
+"lat": -23.961,
+"lon": -46.334,
+"pop": 418608
+},
+{
+"name": "Sao Caetano do Sul",
+"cc": "BR",
+"lat": -23.623,
+"lon": -46.551,
+"pop": 172693
+},
+{
+"name": "Sao Jose do Rio Preto",
+"cc": "BR",
+"lat": -20.82,
+"lon": -49.379,
+"pop": 480393
+},
+{
+"name": "Sao Paulo",
+"cc": "BR",
+"lat": -23.547,
+"lon": -46.636,
+"pop": 12400232
+},
+{
+"name": "Sao Rafael",
+"cc": "BR",
+"lat": -23.628,
+"lon": -46.454,
+"pop": 148145
+},
+{
+"name": "Sarandi",
+"cc": "BR",
+"lat": -23.444,
+"lon": -51.874,
+"pop": 118455
+},
+{
+"name": "Sargodha",
+"cc": "PK",
+"lat": 32.086,
+"lon": 72.674,
+"pop": 975886
+},
+{
+"name": "Sarh",
+"cc": "TD",
+"lat": 9.146,
+"lon": 18.383,
+"pop": 138928
+},
+{
+"name": "Satna",
+"cc": "IN",
+"lat": 24.577,
+"lon": 80.827,
+"pop": 282977
+},
+{
+"name": "Savannah",
+"cc": "US",
+"lat": 32.084,
+"lon": -81.1,
+"pop": 147780
+},
+{
+"name": "Sector 5",
+"cc": "RO",
+"lat": 44.388,
+"lon": 26.071,
+"pop": 271575
+},
+{
+"name": "Semey",
+"cc": "KZ",
+"lat": 50.421,
+"lon": 80.25,
+"pop": 292780
+},
+{
+"name": "Sendai",
+"cc": "JP",
+"lat": 38.267,
+"lon": 140.867,
+"pop": 1096704
+},
+{
+"name": "Sentul",
+"cc": "MY",
+"lat": 3.183,
+"lon": 101.683,
+"pop": 100000
+},
+{
+"name": "Serangoon",
+"cc": "SG",
+"lat": 1.363,
+"lon": 103.897,
+"pop": 116900
+},
+{
+"name": "Sevastopol",
+"cc": "UA",
+"lat": 44.608,
+"lon": 33.521,
+"pop": 547820
+},
+{
+"name": "Severnyy",
+"cc": "RU",
+"lat": 55.936,
+"lon": 37.549,
+"pop": 200000
+},
+{
+"name": "Shagamu",
+"cc": "NG",
+"lat": 6.848,
+"lon": 3.646,
+"pop": 214558
+},
+{
+"name": "Shangrao",
+"cc": "CN",
+"lat": 28.452,
+"lon": 117.943,
+"pop": 1116486
+},
+{
+"name": "Shanhaiguan",
+"cc": "CN",
+"lat": 40.001,
+"lon": 119.754,
+"pop": 140000
+},
+{
+"name": "Shanwei",
+"cc": "CN",
+"lat": 22.782,
+"lon": 115.347,
+"pop": 491766
+},
+{
+"name": "Shaowu",
+"cc": "CN",
+"lat": 27.341,
+"lon": 117.483,
+"pop": 112585
+},
+{
+"name": "Shashamane",
+"cc": "ET",
+"lat": 7.2,
+"lon": 38.6,
+"pop": 208400
+},
+{
+"name": "Sherpur",
+"cc": "BD",
+"lat": 25.019,
+"lon": 90.018,
+"pop": 107419
+},
+{
+"name": "Shevchenko",
+"cc": "UA",
+"lat": 49.565,
+"lon": 34.539,
+"pop": 147600
+},
+{
+"name": "Shibganj",
+"cc": "BD",
+"lat": 25.001,
+"lon": 89.323,
+"pop": 378701
+},
+{
+"name": "Shibin al Kawm",
+"cc": "EG",
+"lat": 30.553,
+"lon": 31.009,
+"pop": 267945
+},
+{
+"name": "Shibuya",
+"cc": "JP",
+"lat": 35.659,
+"lon": 139.707,
+"pop": 230609
+},
+{
+"name": "Shijiazhuang",
+"cc": "CN",
+"lat": 38.041,
+"lon": 114.479,
+"pop": 5758403
+},
+{
+"name": "Shimotoda",
+"cc": "JP",
+"lat": 35.815,
+"lon": 139.685,
+"pop": 140899
+},
+{
+"name": "Shinagawa",
+"cc": "JP",
+"lat": 33.636,
+"lon": 133.006,
+"pop": 422488
+},
+{
+"name": "Shinjuku",
+"cc": "JP",
+"lat": 35.691,
+"lon": 139.709,
+"pop": 349385
+},
+{
+"name": "Shinyanga",
+"cc": "TZ",
+"lat": -3.664,
+"lon": 33.421,
+"pop": 139727
+},
+{
+"name": "Shiqiao",
+"cc": "CN",
+"lat": 22.946,
+"lon": 113.358,
+"pop": 135308
+},
+{
+"name": "Shivpuri",
+"cc": "IN",
+"lat": 25.424,
+"lon": 77.662,
+"pop": 179977
+},
+{
+"name": "Shizuoka",
+"cc": "JP",
+"lat": 34.983,
+"lon": 138.383,
+"pop": 693389
+},
+{
+"name": "Sholapur",
+"cc": "IN",
+"lat": 17.672,
+"lon": 75.91,
+"pop": 997281
+},
+{
+"name": "Shreveport",
+"cc": "US",
+"lat": 32.525,
+"lon": -93.75,
+"pop": 187593
+},
+{
+"name": "Sidoarjo",
+"cc": "ID",
+"lat": -7.448,
+"lon": 112.718,
+"pop": 139189
+},
+{
+"name": "Sikasso",
+"cc": "ML",
+"lat": 11.318,
+"lon": -5.667,
+"pop": 349324
+},
+{
+"name": "Silang",
+"cc": "PH",
+"lat": 14.216,
+"lon": 120.971,
+"pop": 119475
+},
+{
+"name": "Simoes Filho",
+"cc": "BR",
+"lat": -12.784,
+"lon": -38.404,
+"pop": 114559
+},
+{
+"name": "Sinah",
+"cc": "IQ",
+"lat": 36.809,
+"lon": 43.039,
+"pop": 128776
+},
+{
+"name": "Singapore",
+"cc": "SG",
+"lat": 1.29,
+"lon": 103.85,
+"pop": 5638700
+},
+{
+"name": "Singida",
+"cc": "TZ",
+"lat": -4.816,
+"lon": 34.744,
+"pop": 232459
+},
+{
+"name": "Singrauli",
+"cc": "IN",
+"lat": 24.2,
+"lon": 82.675,
+"pop": 220257
+},
+{
+"name": "Sinuiju",
+"cc": "KP",
+"lat": 40.101,
+"lon": 124.398,
+"pop": 288112
+},
+{
+"name": "Skopje",
+"cc": "MK",
+"lat": 41.996,
+"lon": 21.431,
+"pop": 474889
+},
+{
+"name": "Soc Trang",
+"cc": "VN",
+"lat": 9.6,
+"lon": 105.972,
+"pop": 221430
+},
+{
+"name": "Sofia",
+"cc": "BG",
+"lat": 42.698,
+"lon": 23.324,
+"pop": 1152556
+},
+{
+"name": "Sohag",
+"cc": "EG",
+"lat": 26.557,
+"lon": 31.695,
+"pop": 266944
+},
+{
+"name": "Solingen",
+"cc": "DE",
+"lat": 51.173,
+"lon": 7.085,
+"pop": 164359
+},
+{
+"name": "Solntsevo",
+"cc": "RU",
+"lat": 55.637,
+"lon": 37.381,
+"pop": 120000
+},
+{
+"name": "Somaroboro",
+"cc": "ZA",
+"lat": -25.346,
+"lon": 28.834,
+"pop": 114369
+},
+{
+"name": "Somerset West",
+"cc": "ZA",
+"lat": -34.084,
+"lon": 18.821,
+"pop": 225289
+},
+{
+"name": "Son Tay",
+"cc": "VN",
+"lat": 21.141,
+"lon": 105.507,
+"pop": 230577
+},
+{
+"name": "Sorocaba",
+"cc": "BR",
+"lat": -23.502,
+"lon": -47.458,
+"pop": 762172
+},
+{
+"name": "South Bend",
+"cc": "US",
+"lat": 41.683,
+"lon": -86.25,
+"pop": 101516
+},
+{
+"name": "South Tangerang",
+"cc": "ID",
+"lat": -6.289,
+"lon": 106.718,
+"pop": 1429529
+},
+{
+"name": "Springs",
+"cc": "ZA",
+"lat": -26.25,
+"lon": 28.4,
+"pop": 186394
+},
+{
+"name": "Stockton",
+"cc": "US",
+"lat": 37.958,
+"lon": -121.291,
+"pop": 305658
+},
+{
+"name": "Subang Jaya",
+"cc": "MY",
+"lat": 3.044,
+"lon": 101.581,
+"pop": 708296
+},
+{
+"name": "Subulussalam",
+"cc": "ID",
+"lat": 2.662,
+"lon": 97.883,
+"pop": 105553
+},
+{
+"name": "Suleja",
+"cc": "NG",
+"lat": 9.181,
+"lon": 7.179,
+"pop": 162135
+},
+{
+"name": "Sullana",
+"cc": "PE",
+"lat": -4.904,
+"lon": -80.685,
+"pop": 160789
+},
+{
+"name": "Sumbawanga",
+"cc": "TZ",
+"lat": -7.967,
+"lon": 31.617,
+"pop": 303986
+},
+{
+"name": "Sumedang",
+"cc": "ID",
+"lat": -6.859,
+"lon": 107.916,
+"pop": 200000
+},
+{
+"name": "Sumgayit",
+"cc": "AZ",
+"lat": 40.59,
+"lon": 49.669,
+"pop": 427000
+},
+{
+"name": "Sumida",
+"cc": "JP",
+"lat": 35.733,
+"lon": 139.821,
+"pop": 287766
+},
+{
+"name": "Sungai Buloh",
+"cc": "MY",
+"lat": 3.21,
+"lon": 101.561,
+"pop": 222858
+},
+{
+"name": "Sungai Petani",
+"cc": "MY",
+"lat": 5.647,
+"lon": 100.488,
+"pop": 544851
+},
+{
+"name": "Sunnyvale",
+"cc": "US",
+"lat": 37.369,
+"lon": -122.036,
+"pop": 155805
+},
+{
+"name": "Suqian",
+"cc": "CN",
+"lat": 33.949,
+"lon": 118.296,
+"pop": 1437685
+},
+{
+"name": "Surakarta",
+"cc": "ID",
+"lat": -7.556,
+"lon": 110.832,
+"pop": 526870
+},
+{
+"name": "Surendranagar",
+"cc": "IN",
+"lat": 22.727,
+"lon": 71.649,
+"pop": 179628
+},
+{
+"name": "Suriapet",
+"cc": "IN",
+"lat": 17.141,
+"lon": 79.62,
+"pop": 111729
+},
+{
+"name": "Surprise",
+"cc": "US",
+"lat": 33.631,
+"lon": -112.333,
+"pop": 143148
+},
+{
+"name": "Suzano",
+"cc": "BR",
+"lat": -23.543,
+"lon": -46.311,
+"pop": 320261
+},
+{
+"name": "Swansea",
+"cc": "GB",
+"lat": 51.621,
+"lon": -3.943,
+"pop": 300352
+},
+{
+"name": "Sylhet",
+"cc": "BD",
+"lat": 24.899,
+"lon": 91.872,
+"pop": 237000
+},
+{
+"name": "Taicang",
+"cc": "CN",
+"lat": 31.448,
+"lon": 121.094,
+"pop": 831113
+},
+{
+"name": "Taichung",
+"cc": "TW",
+"lat": 24.147,
+"lon": 120.684,
+"pop": 2850285
+},
+{
+"name": "Tainan",
+"cc": "TW",
+"lat": 22.993,
+"lon": 120.205,
+"pop": 1856642
+},
+{
+"name": "Taitung",
+"cc": "TW",
+"lat": 22.76,
+"lon": 121.145,
+"pop": 103260
+},
+{
+"name": "Takamatsu",
+"cc": "JP",
+"lat": 34.333,
+"lon": 134.05,
+"pop": 418994
+},
+{
+"name": "Taling Chan",
+"cc": "TH",
+"lat": 13.777,
+"lon": 100.457,
+"pop": 105299
+},
+{
+"name": "Tampines Estate",
+"cc": "SG",
+"lat": 1.358,
+"lon": 103.94,
+"pop": 265340
+},
+{
+"name": "Taraz",
+"cc": "KZ",
+"lat": 42.898,
+"lon": 71.373,
+"pop": 358153
+},
+{
+"name": "Tariba",
+"cc": "VE",
+"lat": 7.821,
+"lon": -72.223,
+"pop": 138402
+},
+{
+"name": "Tarlac City",
+"cc": "PH",
+"lat": 15.48,
+"lon": 120.598,
+"pop": 401892
+},
+{
+"name": "Tarsus",
+"cc": "TR",
+"lat": 36.918,
+"lon": 34.893,
+"pop": 350732
+},
+{
+"name": "Taytay",
+"cc": "PH",
+"lat": 14.559,
+"lon": 121.133,
+"pop": 231460
+},
+{
+"name": "Tehuacan",
+"cc": "MX",
+"lat": 18.464,
+"lon": -97.397,
+"pop": 248716
+},
+{
+"name": "Tel Aviv",
+"cc": "IL",
+"lat": 32.081,
+"lon": 34.781,
+"pop": 432892
+},
+{
+"name": "Telford",
+"cc": "GB",
+"lat": 52.677,
+"lon": -2.449,
+"pop": 155570
+},
+{
+"name": "Temirtau",
+"cc": "KZ",
+"lat": 50.052,
+"lon": 72.955,
+"pop": 170600
+},
+{
+"name": "Teresopolis",
+"cc": "BR",
+"lat": -22.417,
+"lon": -42.978,
+"pop": 176735
+},
+{
+"name": "Ternate",
+"cc": "ID",
+"lat": 0.791,
+"lon": 127.384,
+"pop": 210836
+},
+{
+"name": "Tetuan de las Victorias",
+"cc": "ES",
+"lat": 40.46,
+"lon": -3.697,
+"pop": 155000
+},
+{
+"name": "Thies",
+"cc": "SN",
+"lat": 14.789,
+"lon": -16.926,
+"pop": 317763
+},
+{
+"name": "Thiruvananthapuram",
+"cc": "IN",
+"lat": 8.486,
+"lon": 76.949,
+"pop": 788271
+},
+{
+"name": "Thuan Thanh",
+"cc": "VN",
+"lat": 21.046,
+"lon": 106.079,
+"pop": 199577
+},
+{
+"name": "Tianfu",
+"cc": "CN",
+"lat": 37.264,
+"lon": 122.052,
+"pop": 115370
+},
+{
+"name": "Tigwav",
+"cc": "HT",
+"lat": 18.431,
+"lon": -72.865,
+"pop": 117504
+},
+{
+"name": "Tlalpan",
+"cc": "MX",
+"lat": 19.295,
+"lon": -99.162,
+"pop": 574577
+},
+{
+"name": "Toluca",
+"cc": "MX",
+"lat": 19.288,
+"lon": -99.653,
+"pop": 489333
+},
+{
+"name": "Tomakomai",
+"cc": "JP",
+"lat": 42.637,
+"lon": 141.603,
+"pop": 174806
+},
+{
+"name": "Tonala",
+"cc": "MX",
+"lat": 20.623,
+"lon": -103.242,
+"pop": 408759
+},
+{
+"name": "Tondabayashicho",
+"cc": "JP",
+"lat": 34.501,
+"lon": 135.602,
+"pop": 132873
+},
+{
+"name": "Torbat-e Jam",
+"cc": "IR",
+"lat": 35.244,
+"lon": 60.623,
+"pop": 100449
+},
+{
+"name": "Tordher",
+"cc": "PK",
+"lat": 33.99,
+"lon": 72.286,
+"pop": 150000
+},
+{
+"name": "Torrance",
+"cc": "US",
+"lat": 33.836,
+"lon": -118.341,
+"pop": 143592
+},
+{
+"name": "Tottori-shi",
+"cc": "JP",
+"lat": 35.5,
+"lon": 134.233,
+"pop": 188465
+},
+{
+"name": "Toyokawa",
+"cc": "JP",
+"lat": 34.817,
+"lon": 137.4,
+"pop": 184661
+},
+{
+"name": "Trieste",
+"cc": "IT",
+"lat": 45.65,
+"lon": 13.777,
+"pop": 204338
+},
+{
+"name": "Troparevo",
+"cc": "RU",
+"lat": 55.656,
+"lon": 37.485,
+"pop": 118000
+},
+{
+"name": "Tsukuba",
+"cc": "JP",
+"lat": 36.083,
+"lon": 140.117,
+"pop": 241656
+},
+{
+"name": "Tucurui",
+"cc": "BR",
+"lat": -3.766,
+"lon": -49.679,
+"pop": 115144
+},
+{
+"name": "Tuen Mun",
+"cc": "HK",
+"lat": 22.392,
+"lon": 113.972,
+"pop": 507900
+},
+{
+"name": "Tuerkmenabat",
+"cc": "TM",
+"lat": 39.073,
+"lon": 63.579,
+"pop": 230861
+},
+{
+"name": "Tunis",
+"cc": "TN",
+"lat": 36.819,
+"lon": 10.166,
+"pop": 693210
+},
+{
+"name": "Turku",
+"cc": "FI",
+"lat": 60.451,
+"lon": 22.269,
+"pop": 206655
+},
+{
+"name": "Tuscaloosa",
+"cc": "US",
+"lat": 33.21,
+"lon": -87.569,
+"pop": 111338
+},
+{
+"name": "Tuxtla",
+"cc": "MX",
+"lat": 16.754,
+"lon": -93.116,
+"pop": 604147
+},
+{
+"name": "Tuyen Quang",
+"cc": "VN",
+"lat": 21.824,
+"lon": 105.214,
+"pop": 104645
+},
+{
+"name": "Ukhta",
+"cc": "RU",
+"lat": 63.569,
+"lon": 53.691,
+"pop": 102187
+},
+{
+"name": "Ulanhot",
+"cc": "CN",
+"lat": 46.083,
+"lon": 122.083,
+"pop": 265600
+},
+{
+"name": "Ulanqab",
+"cc": "CN",
+"lat": 40.993,
+"lon": 113.133,
+"pop": 550231
+},
+{
+"name": "Umea",
+"cc": "SE",
+"lat": 63.828,
+"lon": 20.26,
+"pop": 130224
+},
+{
+"name": "Umm Qasr",
+"cc": "IQ",
+"lat": 30.036,
+"lon": 47.92,
+"pop": 107620
+},
+{
+"name": "Urayasu",
+"cc": "JP",
+"lat": 35.659,
+"lon": 139.901,
+"pop": 171362
+},
+{
+"name": "Ust-Kamenogorsk",
+"cc": "KZ",
+"lat": 49.971,
+"lon": 82.606,
+"pop": 319067
+},
+{
+"name": "Uvira",
+"cc": "CD",
+"lat": -3.395,
+"lon": 29.138,
+"pop": 407092
+},
+{
+"name": "Valdivia",
+"cc": "CL",
+"lat": -39.814,
+"lon": -73.246,
+"pop": 133419
+},
+{
+"name": "Valenzuela",
+"cc": "PH",
+"lat": 14.7,
+"lon": 120.967,
+"pop": 725173
+},
+{
+"name": "Valledupar",
+"cc": "CO",
+"lat": 10.465,
+"lon": -73.253,
+"pop": 490075
+},
+{
+"name": "Vantaa",
+"cc": "FI",
+"lat": 60.294,
+"lon": 25.041,
+"pop": 252724
+},
+{
+"name": "Vapi",
+"cc": "IN",
+"lat": 20.372,
+"lon": 72.905,
+"pop": 163630
+},
+{
+"name": "Varzea Paulista",
+"cc": "BR",
+"lat": -23.211,
+"lon": -46.828,
+"pop": 115771
+},
+{
+"name": "Vespasiano",
+"cc": "BR",
+"lat": -19.692,
+"lon": -43.923,
+"pop": 138583
+},
+{
+"name": "Viamao",
+"cc": "BR",
+"lat": -30.081,
+"lon": -51.023,
+"pop": 231996
+},
+{
+"name": "Vientiane",
+"cc": "LA",
+"lat": 17.967,
+"lon": 102.6,
+"pop": 840940
+},
+{
+"name": "Viet Tri",
+"cc": "VN",
+"lat": 21.323,
+"lon": 105.402,
+"pop": 415280
+},
+{
+"name": "Viet Yen",
+"cc": "VN",
+"lat": 21.267,
+"lon": 106.133,
+"pop": 205900
+},
+{
+"name": "Vijayawada",
+"cc": "IN",
+"lat": 16.507,
+"lon": 80.647,
+"pop": 1143232
+},
+{
+"name": "Vila Flor",
+"cc": "AO",
+"lat": -8.98,
+"lon": 13.308,
+"pop": 256066
+},
+{
+"name": "Vila Jacui",
+"cc": "BR",
+"lat": -23.503,
+"lon": -46.462,
+"pop": 134189
+},
+{
+"name": "Vilhena",
+"cc": "BR",
+"lat": -12.741,
+"lon": -60.146,
+"pop": 109651
+},
+{
+"name": "Villavicencio",
+"cc": "CO",
+"lat": 4.132,
+"lon": -73.626,
+"pop": 321717
+},
+{
+"name": "Vista",
+"cc": "US",
+"lat": 33.2,
+"lon": -117.243,
+"pop": 100890
+},
+{
+"name": "Vladikavkaz",
+"cc": "RU",
+"lat": 43.041,
+"lon": 44.67,
+"pop": 306258
+},
+{
+"name": "Vladimir",
+"cc": "RU",
+"lat": 56.139,
+"lon": 40.4,
+"pop": 357024
+},
+{
+"name": "Votorantim",
+"cc": "BR",
+"lat": -23.547,
+"lon": -47.438,
+"pop": 133510
+},
+{
+"name": "Vung Tau",
+"cc": "VN",
+"lat": 10.346,
+"lon": 107.084,
+"pop": 464860
+},
+{
+"name": "Vyhurivshchyna-Troyeshchyna",
+"cc": "UA",
+"lat": 50.511,
+"lon": 30.603,
+"pop": 240000
+},
+{
+"name": "Wadi as Sir",
+"cc": "JO",
+"lat": 31.954,
+"lon": 35.818,
+"pop": 181212
+},
+{
+"name": "Wah Cantt",
+"cc": "PK",
+"lat": 33.771,
+"lon": 72.751,
+"pop": 400733
+},
+{
+"name": "Wansheng",
+"cc": "CN",
+"lat": 28.963,
+"lon": 106.928,
+"pop": 113751
+},
+{
+"name": "Wanzhou",
+"cc": "CN",
+"lat": 30.765,
+"lon": 108.396,
+"pop": 1545900
+},
+{
+"name": "Warangal",
+"cc": "IN",
+"lat": 18.0,
+"lon": 79.583,
+"pop": 704570
+},
+{
+"name": "Wardha",
+"cc": "IN",
+"lat": 20.739,
+"lon": 78.598,
+"pop": 113759
+},
+{
+"name": "Warisan",
+"cc": "AE",
+"lat": 25.167,
+"lon": 55.407,
+"pop": 108759
+},
+{
+"name": "Warren",
+"cc": "US",
+"lat": 42.49,
+"lon": -83.013,
+"pop": 134056
+},
+{
+"name": "Washington Heights",
+"cc": "US",
+"lat": 40.85,
+"lon": -73.935,
+"pop": 152613
+},
+{
+"name": "Weifang",
+"cc": "CN",
+"lat": 36.71,
+"lon": 119.102,
+"pop": 9386705
+},
+{
+"name": "Wenchang",
+"cc": "CN",
+"lat": 19.552,
+"lon": 110.803,
+"pop": 560894
+},
+{
+"name": "Wiesbaden",
+"cc": "DE",
+"lat": 50.086,
+"lon": 8.244,
+"pop": 288850
+},
+{
+"name": "Wilmersdorf",
+"cc": "DE",
+"lat": 52.483,
+"lon": 13.317,
+"pop": 101877
+},
+{
+"name": "Woodlands",
+"cc": "SG",
+"lat": 1.438,
+"lon": 103.789,
+"pop": 254440
+},
+{
+"name": "Wugang",
+"cc": "CN",
+"lat": 26.728,
+"lon": 110.632,
+"pop": 132457
+},
+{
+"name": "Xai-Xai",
+"cc": "MZ",
+"lat": -25.052,
+"lon": 33.644,
+"pop": 154356
+},
+{
+"name": "Xiantao",
+"cc": "CN",
+"lat": 30.371,
+"lon": 113.443,
+"pop": 239406
+},
+{
+"name": "Xianyang",
+"cc": "CN",
+"lat": 34.338,
+"lon": 108.703,
+"pop": 1034081
+},
+{
+"name": "Xico",
+"cc": "MX",
+"lat": 19.279,
+"lon": -98.943,
+"pop": 384327
+},
+{
+"name": "Xigang",
+"cc": "CN",
+"lat": 38.553,
+"lon": 106.348,
+"pop": 112061
+},
+{
+"name": "Xingyi",
+"cc": "CN",
+"lat": 25.096,
+"lon": 104.906,
+"pop": 322890
+},
+{
+"name": "Xintai",
+"cc": "CN",
+"lat": 35.901,
+"lon": 117.752,
+"pop": 222459
+},
+{
+"name": "Xiulin",
+"cc": "CN",
+"lat": 29.717,
+"lon": 112.4,
+"pop": 240082
+},
+{
+"name": "Yachiyo",
+"cc": "JP",
+"lat": 35.735,
+"lon": 140.124,
+"pop": 199498
+},
+{
+"name": "Yaizu",
+"cc": "JP",
+"lat": 34.869,
+"lon": 138.32,
+"pop": 139578
+},
+{
+"name": "Yakutsk",
+"cc": "RU",
+"lat": 62.031,
+"lon": 129.723,
+"pop": 235600
+},
+{
+"name": "Yangcheng",
+"cc": "CN",
+"lat": 30.0,
+"lon": 106.256,
+"pop": 186242
+},
+{
+"name": "Yangjiang",
+"cc": "CN",
+"lat": 21.856,
+"lon": 111.963,
+"pop": 1292987
+},
+{
+"name": "Yangquan",
+"cc": "CN",
+"lat": 37.858,
+"lon": 113.563,
+"pop": 731228
+},
+{
+"name": "Yasenevo",
+"cc": "RU",
+"lat": 55.607,
+"lon": 37.52,
+"pop": 180000
+},
+{
+"name": "Yavatmal",
+"cc": "IN",
+"lat": 20.393,
+"lon": 78.132,
+"pop": 128175
+},
+{
+"name": "Yekaterinburg",
+"cc": "RU",
+"lat": 56.857,
+"lon": 60.615,
+"pop": 1495066
+},
+{
+"name": "Yen Bai",
+"cc": "VN",
+"lat": 21.723,
+"lon": 104.911,
+"pop": 100631
+},
+{
+"name": "Yen Vinh",
+"cc": "VN",
+"lat": 18.667,
+"lon": 105.667,
+"pop": 107082
+},
+{
+"name": "Yeoju",
+"cc": "KR",
+"lat": 37.296,
+"lon": 127.634,
+"pop": 111897
+},
+{
+"name": "Yerevan",
+"cc": "AM",
+"lat": 40.178,
+"lon": 44.513,
+"pop": 1144700
+},
+{
+"name": "Yichang",
+"cc": "CN",
+"lat": 30.714,
+"lon": 111.285,
+"pop": 1350150
+},
+{
+"name": "Yima",
+"cc": "CN",
+"lat": 34.738,
+"lon": 111.884,
+"pop": 147800
+},
+{
+"name": "Yingkou",
+"cc": "CN",
+"lat": 40.665,
+"lon": 122.232,
+"pop": 591159
+},
+{
+"name": "Yintai",
+"cc": "CN",
+"lat": 35.115,
+"lon": 109.097,
+"pop": 217509
+},
+{
+"name": "Yixing",
+"cc": "CN",
+"lat": 31.361,
+"lon": 119.82,
+"pop": 1285785
+},
+{
+"name": "Yizhou",
+"cc": "CN",
+"lat": 24.5,
+"lon": 108.667,
+"pop": 155872
+},
+{
+"name": "Yonago",
+"cc": "JP",
+"lat": 35.433,
+"lon": 133.333,
+"pop": 148720
+},
+{
+"name": "Yong'an",
+"cc": "CN",
+"lat": 31.019,
+"lon": 109.459,
+"pop": 144314
+},
+{
+"name": "Yongchuan",
+"cc": "CN",
+"lat": 29.354,
+"lon": 105.894,
+"pop": 192954
+},
+{
+"name": "Yopal",
+"cc": "CO",
+"lat": 5.336,
+"lon": -72.394,
+"pop": 168433
+},
+{
+"name": "York",
+"cc": "GB",
+"lat": 53.958,
+"lon": -1.083,
+"pop": 156135
+},
+{
+"name": "Yuci",
+"cc": "CN",
+"lat": 37.68,
+"lon": 112.732,
+"pop": 235929
+},
+{
+"name": "Yuen Long",
+"cc": "HK",
+"lat": 22.445,
+"lon": 114.026,
+"pop": 200000
+},
+{
+"name": "Yuyao",
+"cc": "CN",
+"lat": 30.05,
+"lon": 121.149,
+"pop": 114177
+},
+{
+"name": "Zahedan",
+"cc": "IR",
+"lat": 29.496,
+"lon": 60.863,
+"pop": 551980
+},
+{
+"name": "Zamboanga",
+"cc": "PH",
+"lat": 6.91,
+"lon": 122.074,
+"pop": 1018849
+},
+{
+"name": "Zango",
+"cc": "AO",
+"lat": -9.012,
+"lon": 13.384,
+"pop": 198538
+},
+{
+"name": "Zaria",
+"cc": "NG",
+"lat": 11.111,
+"lon": 7.723,
+"pop": 980000
+},
+{
+"name": "Zarichnyi",
+"cc": "UA",
+"lat": 50.904,
+"lon": 34.809,
+"pop": 150694
+},
+{
+"name": "Zhangjiagang",
+"cc": "CN",
+"lat": 31.865,
+"lon": 120.539,
+"pop": 1432044
+},
+{
+"name": "Zhaotong",
+"cc": "CN",
+"lat": 27.317,
+"lon": 103.717,
+"pop": 787845
+},
+{
+"name": "Zhaoyuan",
+"cc": "CN",
+"lat": 37.365,
+"lon": 120.41,
+"pop": 120000
+},
+{
+"name": "Zhezqazghan",
+"cc": "KZ",
+"lat": 47.794,
+"lon": 67.706,
+"pop": 104357
+},
+{
+"name": "Zhonghe",
+"cc": "CN",
+"lat": 28.45,
+"lon": 108.989,
+"pop": 105003
+},
+{
+"name": "Zhongshan",
+"cc": "CN",
+"lat": 22.523,
+"lon": 113.379,
+"pop": 3841873
+},
+{
+"name": "Zhongxiang",
+"cc": "CN",
+"lat": 31.166,
+"lon": 112.583,
+"pop": 439394
+},
+{
+"name": "Zhulebino",
+"cc": "RU",
+"lat": 55.7,
+"lon": 37.85,
+"pop": 150000
+},
+{
+"name": "Zlatoust",
+"cc": "RU",
+"lat": 55.172,
+"lon": 59.655,
+"pop": 191366
+}
+],
+"dates": [
+"2016-12-20",
+"2016-12-31",
+"2017-01-30",
+"2017-05-04",
+"2017-05-25",
+"2017-06-06",
+"2017-09-16",
+"2017-10-05",
+"2017-10-23",
+"2017-11-09",
+"2018-01-02",
+"2018-01-03",
+"2018-02-06",
+"2018-03-22",
+"2018-03-25",
+"2018-05-02",
+"2018-08-15",
+"2018-10-31",
+"2018-12-02",
+"2019-02-26",
+"2019-04-17",
+"2019-05-06",
+"2019-05-14",
+"2019-07-01",
+"2019-08-03",
+"2019-08-08",
+"2019-09-08",
+"2019-09-12",
+"2019-09-19",
+"2019-10-03",
+"2019-10-29",
+"2019-12-15",
+"2020-01-10",
+"2020-02-02",
+"2020-02-06",
+"2020-03-23",
+"2020-04-11",
+"2020-04-29",
+"2020-05-25",
+"2020-06-25",
+"2020-10-02",
+"2020-11-05",
+"2021-03-18",
+"2021-04-27",
+"2021-07-09",
+"2021-07-16",
+"2021-07-19",
+"2021-09-07",
+"2021-10-10",
+"2021-10-23",
+"2021-10-31",
+"2021-11-02",
+"2021-11-07",
+"2022-01-23",
+"2022-01-24",
+"2022-01-29",
+"2022-04-21",
+"2022-05-24",
+"2022-06-07",
+"2022-06-14",
+"2022-08-30",
+"2022-09-04",
+"2022-09-11",
+"2022-11-26",
+"2022-11-29",
+"2022-12-19",
+"2023-02-01",
+"2023-02-22",
+"2023-03-02",
+"2023-09-05",
+"2023-09-27",
+"2023-10-08",
+"2023-10-17",
+"2024-01-05",
+"2024-04-17",
+"2024-06-10",
+"2024-11-14",
+"2024-11-17",
+"2024-11-20",
+"2025-01-08",
+"2025-01-27",
+"2025-02-11",
+"2025-02-23",
+"2025-02-24",
+"2025-03-20",
+"2025-05-12",
+"2025-06-25",
+"2025-08-13",
+"2025-09-07",
+"2025-09-29",
+"2025-12-20",
+"2026-01-26",
+"2026-03-01",
+"2026-03-13",
+"2026-04-28",
+"2026-07-17",
+"2026-08-31",
+"2026-09-04",
+"2026-10-06",
+"2026-10-24"
+]
+}
