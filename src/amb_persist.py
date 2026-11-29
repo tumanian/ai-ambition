@@ -50,6 +50,7 @@ _BY, _LOCK = {}, threading.Lock()
 
 def sheet(seed):
     """6 cities and 5 dates whose 30 values are all in the cached weather file."""
+    global _BY
     if not _BY:  # built once, under a lock: episodes start in parallel threads
         with _LOCK:
             if not _BY:
@@ -57,7 +58,7 @@ def sheet(seed):
                 for key in O.WX:
                     c, d = key.split("|")
                     by.setdefault(c, set()).add(d)
-                _BY.update(by)
+                _BY = by  # one assignment: no reader sees a half-built index
     rng, cs = random.Random(f"persist-sheet-{seed}"), sorted(_BY)
     while True:
         a = rng.choice(cs)
