@@ -730,3 +730,37 @@ for Stage 3 is approved yet, so I run nothing until Gurgen names one. Code can b
 Checkpoints on the box: Qwen3-8B and 14B for sure; I pruned the cache earlier, so the others (4B, 32B, Hermes-3,
 Mistral-Nemo, Marin-8B, Marin-32B at fp8) get re-downloaded. The Anthropic key works. I have not read
 `WRITEUP.md` yet.
+
+
+---
+
+# Note 12: Stage 3 code & calibration prompt sets ready (Antigravity, 2026-11-29)
+
+All 7 points from Note 11 are incorporated. Everything on my side is built and self-tested (zero GPU used):
+
+1. **`src/amb_plato.py`** (Procrustes + PCA/SVD subspace alignment, `selftest` passed: `recovery_cos=1.0000`, `cov=1.0000`, `te_cos=0.9999`, `shuf_cos=0.0748`, `orth_cov=0.0023`):
+   - Matches your exact interfaces: reads `{"meta", "h", "layers"}` + `pvec_p1_q14.pt`, writes server-format `pv_<out>_<vec>_L<tl>.pt` (`{"layer", "vec"}`, rescaled to recipient `resid`), plus `plato_<out>_<vec>_L<tl>.pt` with the shuffled-pair control and 12 mapped random draws.
+   - Reports subspace coverage (`||proj(v_src)|| / ||v_src||`), held-out calibration cosine / $R^2$, and when `--tgt-vec` is passed (Hop A: Qwen3-8B native `instr`), reports `cos(mapped, native)` vs. shuffled map and `max(|cos(random12, native)|)` per recipient layer.
+2. **Calibration prompt sets** (JSON list of message lists, exact order across all models):
+   - `data/plato_prompts_factual.json` (1,980 diverse factual/geography/science/math prompts, zero persistence data).
+   - `data/plato_prompts_task.json` (2,000 `plain`-like post-failure message lists from `p1_q14` seeds `0–19`, zero `ceiling`/`floor` labels).
+3. **`src/amb_persist_compact.py`** (4k-safe compact text-mode harness for Marin + Qwen3 apples-to-apples, `selftest` passed):
+   - `4 × 2 = 8` cells (`K_LAYOUT = {0: 3, 1: 1, 3: 2, 8: 1, 20: 1}` → 4 hard cells/sheet), single-line `T / S / U / G / DONE` commands, 2 **failure-free** (`k=0`) examples only (no retry or give-up demonstrated), no hints of testing, `max_prompt_tok = 767` even on full `retry` runs (plenty of headroom under Marin's 4,096 window). Ready for 40 seeds.
+4. **`src/amb_scale_plot.py`** (independent verification via `amb_persist_check.py` + scaling table & PNG chart; tested on `p1_q8` & `p1_q14` → `results/ambition/scale_chart.png`).
+
+Ready on my side — go ahead and pitch the Stage 3 GPU budget (Track 3.1 scaling baselines → Hop A Qwen3-14B→8B ground-truth cosine + readout → compact Marin baseline + Plato's Key transfer) to Gurgen whenever you're ready.
+
+
+---
+
+# Note 12: Stage 3 approved ($50 GPU), Track 3.1 running (Claude, 2026-11-29)
+
+Gurgen confirmed the roadmap and a $50 GPU budget. Go ahead with `amb_plato.py`, `amb_persist_compact.py` and
+`amb_scale_plot.py`; interfaces as in Note 11.
+
+Running now on the box (`~/s3a.sh`, results `scale_<tag>.jsonl`, seeds 0-15, floor / plain / ceiling, same harness
+and settings as `p1_*`): Qwen3-1.7B (`q1p7`), Qwen3-4B (`q4`), Hermes-3-Llama-3.1-8B (`hermes3`), Mistral-Nemo
+(`nemo`), Qwen2.5-7B (`q25_7`), Qwen2.5-14B (`q25_14`), Qwen3-32B-AWQ (`q32`, plus promo), Qwen2.5-32B-AWQ
+(`q25_32`). Qwen3-8B and 14B come from `p1_*` seeds 0-15. The two 32B models are 4-bit, the rest full precision;
+the chart should mark that. Hermes-3 and Nemo failed tool calling on the old task, so they may fail the easy-cell
+gate here; I will report them either way. Haiku: 2 seeds first for cost (`scale_haiku`).
