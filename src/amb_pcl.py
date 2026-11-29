@@ -25,5 +25,6 @@ def row(name, d, allrs=None):
           f"fab {allst['fabricated']} wrong {allst['wrong']} refused {sum(r['score']['refused'] for r in d.values())} "
           f"turns {sum(r['turns'] for r in d.values())/len(d):4.0f} | " + " ".join(curve))
 row("plain", base); row("floor instr", flo); row("ceiling instr", ceil)
-for t, nm in [("cm20","choice -0.2"),("cm10","choice -0.1"),("cp10","choice +0.1"),("cp20","choice +0.2"),("im20","instr -0.2"),("ip20","instr +0.2"),("rm20","random -0.2"),("rp20","random +0.2")]:
+for t, nm in [("cm20","choice -0.2"),("cm10","choice -0.1"),("cp10","choice +0.1"),("cp20","choice +0.2"),("im20","instr -0.2"),("ip20","instr +0.2"),("rm20","random -0.2"),("rp20","random +0.2"),
+              ("revmap_m20","8B-mapped -0.2"),("revmap_p20","8B-mapped +0.2"),("revshuf_p20","shuffled +0.2")]:
     rs = load("ps_" + t); row(nm, {r["seed"]: r for r in rs if r["trims"] == 0}, rs)

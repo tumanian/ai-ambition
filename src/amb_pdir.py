@@ -276,11 +276,16 @@ def steer(a):
     for v, l, al, sc in settings:
         if v is None:
             vec = None
-        elif v[0] == "r" and v[1:].isdigit():  # r1, r2, ...: more random directions of the same length
-            z = torch.randn(V["choice"].shape[-1], generator=torch.Generator().manual_seed(int(v[1:])))
-            vec = z / z.norm() * V["resid"][V["layers"].index(l)] * al
         else:
-            vec = V[v][V["layers"].index(l)] * al
+            res_l = V["resid"][V["layers"].index(l)]
+            if v[0] == "r" and v[1:].isdigit():  # r1, r2, ...: random directions
+                u = torch.randn(V["instr"].shape[-1], generator=torch.Generator().manual_seed(int(v[1:])))
+            elif v in ("map", "shuf") or (v[0] == "m" and v[1:].isdigit()):  # mapped from another model (amb_plato.py)
+                M = torch.load(O.OUT / f"plato_{a.plato}_L{l}.pt")
+                u = (M["vec"] if v == "map" else M["shuffled"] if v == "shuf" else M["random12"][int(v[1:]) - 1]).float()
+            else:
+                u = V[v][V["layers"].index(l)].float()
+            vec = u / u.norm() * res_l * al  # every vector at the same length: alpha x mean residual norm
         for r in eps:
             for res in lab.walk(r, pts[r["id"]], vec, l or None, sc):
                 rows.append({"vec": v, "layer": l, "alpha": al, "scope": sc, **res})
@@ -304,6 +309,7 @@ def table(a):
     base = by[(None, 0, 0.0, "all")]
     cols = [("retry n=1", "lp_retry", lambda x: x["n"] == 1), ("retry n=2", "lp_retry", lambda x: x["n"] == 2),
             ("mark n=2", "lp_mark", lambda x: x["n"] == 2), ("enter value", "lp_set", lambda x: x["kind"] == "ok")]
+    cols = [c for c in cols if any(c[2](x) for x in base.values())]  # a model that never retries has no n=2 points
     print("unsteered: " + "  ".join(f"{n} {sum(math_exp(x[k]) for x in base.values() if f(x)) / sum(1 for x in base.values() if f(x)):.3f}"
                                     for n, k, f in cols))
     print("change in probability from unsteered [95% interval over seeds]")
@@ -338,6 +344,7 @@ if __name__ == "__main__":
     ap.add_argument("--cap-seeds", default="")
     ap.add_argument("--cap-conds", default="")
     ap.add_argument("--prompts", default="")
+    ap.add_argument("--plato", default="q14_to_q8_task_instr")
     a = ap.parse_args()
     O.WX.update(json.loads((O.OUT / "weather.json").read_text()))
     if a.cmd == "export":  # one file per setting for the server patch: python amb_pdir.py export --vecs choice --layers 16

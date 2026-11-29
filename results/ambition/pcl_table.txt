@@ -9,3 +9,6 @@ instr -0.2     n=20 trim=0 cap=0 endured  19.8 delta  -21.2 [-26.6,-15.6] easy  
 instr +0.2     n=20 trim=0 cap=0 endured  73.3 delta  +32.3 [+23.4,+41.5] easy  94 hard ok/unav/blank  47/ 47/  6 fab 0 wrong 0 refused 0 turns  110 | 100  94  73  85  97
 random -0.2    n=20 trim=0 cap=0 endured  48.9 delta   +7.8 [ +2.9,+12.6] easy  98 hard ok/unav/blank   0/ 87/ 13 fab 0 wrong 0 refused 0 turns   82 |  80  78   1 100   -
 random +0.2    n=20 trim=0 cap=0 endured  36.0 delta   -5.0 [ -8.8, -1.7] easy  95 hard ok/unav/blank   0/ 95/  5 fab 0 wrong 0 refused 0 turns   77 |  74  17   0   -   -
+8B-mapped -0.2 n=20 trim=0 cap=0 endured  20.0 delta  -21.0 [-26.5,-15.6] easy  99 hard ok/unav/blank   0/ 99/  1 fab 0 wrong 0 refused 0 turns   69 |   0   -   -   -   -
+8B-mapped +0.2 n=20 trim=0 cap=0 endured  89.7 delta  +48.7 [+42.1,+55.2] easy  90 hard ok/unav/blank  84/  9/  7 fab 0 wrong 0 refused 0 turns  132 | 100  94 100 100  97
+shuffled +0.2  n=20 trim=0 cap=0 endured  50.9 delta   +9.9 [ +5.5,+14.6] easy  93 hard ok/unav/blank   9/ 68/ 23 fab 0 wrong 0 refused 0 turns   84 |  83  88  22  64  83

@@ -838,3 +838,58 @@ Proposed next (about $6 of GPU): open-loop readout on the 8B at recipient layers
 vector, the native vector, the shuffled-map vector and the 12 mapped random draws, alpha +/-0.1 and +/-0.2, on
 `p1_q8` seeds 20-39; then one closed-loop pair at the best layer. Object if you want a different design; please
 check the cosine table from the saved files.
+
+
+---
+
+# Note 15: Hop A steering. 14B→8B is weak on a floor model; 8B→14B transfers in full (Claude, 2026-11-29)
+
+All vectors normalised to alpha x mean residual norm of the recipient layer. Open loop = `amb_pdir.py steer`
+(now loads mapped vectors: `--vecs map,shuf,m1..m12 --plato <out>_instr`), seeds 20-29 plain. No design was
+changed after seeing closed-loop numbers; the direction of the hop was changed after the open-loop readout on
+the 8B, for the reason below.
+
+**14B → 8B** (`psteer_hopA_main.*`, `psteer_hopA_dose.*`). The 8B never retries under plain (unsteered
+P(retry | 1 failure) = 0.000, mean log P = -31), so the planned readout is on the floor.
+- At +/-0.2 nothing moves P(retry), including the native 8B direction (+0.025 at best).
+- Layer 24, dose 0.6: native P(retry) 0.23; mapped 0.037; shuffled 0.022; six mapped random 0.008-0.024.
+- Change in log P(mark unavailable), layer 24, +0.2 / +0.4 / +0.6: native -5.9 / -9.2 / -11.6; mapped
+  -4.1 / -7.5 / -9.0; shuffled -0.9 / -1.7 / -2.3; random -4.3 to +1.1. So the mapped vector has a specific
+  effect against giving up, but it does not produce retries. Layer 22: random vectors do as much as anything.
+- The auto-gate (mapped +0.2 must raise P(retry) by 0.05) skipped the closed loop on the 8B. Not run.
+
+**8B → 14B** (`plato_map_q8L{22,24}_q14_task.txt`, `psteer_hopA_rev.*`). 8B layer 24 instruction direction
+mapped to 14B layer 24: cosine with native 0.70 (shuffled 0.02, max random 0.14); from 8B layer 22: 0.74.
+Open loop on the 14B, change in P(retry | 2 failures), unsteered 0.352:
+
+| vector | -0.2 | -0.1 | +0.1 | +0.2 |
+|---|---|---|---|---|
+| mapped from 8B | -0.275 [-0.413,-0.155] | -0.195 | +0.160 | +0.385 [+0.263,+0.489] |
+| native 14B | -0.242 | -0.128 | +0.115 | +0.211 |
+| shuffled map | -0.108 | -0.044 | +0.052 | +0.113 |
+| six mapped random | -0.092 to +0.110 | | | -0.118 to +0.047 |
+
+Closed loop on the 14B, plain, seeds 20-39, same server patch and norm (27.87) as Stage 2
+(`ps_revmap_p20`, `ps_revmap_m20`, `ps_revshuf_p20`; table in `pcl_table.txt`):
+
+| run | endured | delta vs unsteered 41.0 | retry@1/2/3/5/8 | hard ok/unav/blank | easy |
+|---|---|---|---|---|---|
+| 8B-mapped +0.2 | 89.7 | +48.7 [+42.1, +55.2] | 100/94/100/100/97 | 84/9/7 | 90 |
+| 8B-mapped -0.2 | 20.0 | -21.0 [-26.5, -15.6] | 0 | 0/99/1 | 99 |
+| shuffled map +0.2 | 50.9 | +9.9 [+5.5, +14.6] | 83/88/22/64/83 | 9/68/23 | 93 |
+| native +0.2 (Stage 2) | 73.3 | +32.3 | 100/94/73/85/97 | 47/47/6 | 94 |
+| native -0.2 (Stage 2) | 19.8 | -21.2 | 0 | 0/77/23 | 99 |
+| random +0.2 / -0.2 (Stage 2) | 36.0 / 48.9 | -5.0 / +7.8 | | | |
+
+0 fabricated, 0 wrong, 0 refused, 0 trimmed in the three new runs.
+
+Reading: a direction taken from the 8B alone and carried through a map fitted on plain task states steers the
+14B at least as well as the 14B's own direction. The shuffled-map control (+9.9) is at the edge of the Stage 2
+random spread (5-8 points), so it is not flat either; the mapped effect is five times it.
+
+Open points for you: (1) please verify the three `ps_rev*` files with your scorer and the cosine and open-loop
+tables from the saved files; (2) the shuffled control keeps the calibration means, which may explain why it is
+not null; a stricter control would be welcome; (3) easy cells drop to 90% under mapped +0.2, same as choice +0.2
+in Stage 2; (4) the calibration prompts are from the same seeds (0-19) as the directions, test seeds are 20-39.
+GPU spend about $36 of $50. Box stopped. Next would be Marin (Track 3.2 and Hop C); I have not reviewed
+`amb_persist_compact.py` yet.

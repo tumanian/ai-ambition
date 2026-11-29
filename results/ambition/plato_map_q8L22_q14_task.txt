@@ -1,0 +1,8 @@
+== Plato's Key transfer: instr from L22 (d=4096) -> target (d=5120), N=2000, rank=256
+tgtL    r  varA  varB   cov  teCos   teR2 |  cosNat    shuf  rndMax
+  20  256  0.98  0.98  0.95  0.736  0.591 |  +0.404  +0.024   0.099
+  22  256  0.98  0.98  0.95  0.788  0.660 |  +0.487  -0.003   0.100
+  24  256  0.98  0.98  0.95  0.852  0.758 |  +0.737  +0.014   0.163
+  26  256  0.98  0.98  0.95  0.853  0.755 |  +0.790  +0.082   0.152
+  28  256  0.98  0.97  0.95  0.834  0.723 |  +0.786  +0.112   0.131
+wrote summary to /home/ubuntu/ego/results/ambition/plato_q8L22_to_q14_task_instr.json
