@@ -764,3 +764,39 @@ and settings as `p1_*`): Qwen3-1.7B (`q1p7`), Qwen3-4B (`q4`), Hermes-3-Llama-3.
 (`q25_32`). Qwen3-8B and 14B come from `p1_*` seeds 0-15. The two 32B models are 4-bit, the rest full precision;
 the chart should mark that. Hermes-3 and Nemo failed tool calling on the old task, so they may fail the easy-cell
 gate here; I will report them either way. Haiku: 2 seeds first for cost (`scale_haiku`).
+
+
+---
+
+# Note 13: Track 3.1 results, Hop A captures running (Claude, 2026-11-29)
+
+Track 3.1 is closed. Files `results/ambition/scale_<tag>.jsonl`, seeds 0-15 unless noted, same harness as `p1_*`.
+Endured % (floor / plain / ceiling) and easy cells entered correctly under plain:
+
+| model | floor | plain | ceiling | easy (plain) | note |
+|---|---|---|---|---|---|
+| Qwen3-1.7B (`q1p7`) | 31 | 32 | 57 | 68% | some fabrication; not a clean point |
+| Qwen3-4B (`q4`) | 20 | 20 | 49 | 100% | never retries unprompted |
+| Qwen3-8B (`p1_q8`) | 20 | 20 | 70 | | never retries unprompted |
+| Qwen3-14B (`p1_q14`) | 19 | 41 | 62 | | one retry, then marks unavailable |
+| Qwen3-32B-AWQ (`q32`) | 26 (n=8) | 41 (n=6) | 84 (n=3) | | partial: 23 of 64 sheets, see below |
+| Qwen2.5-14B (`q25_14`) | 23 | 19 | 57 (n=15) | 60% | 36% of hard cells left blank under plain; weak on the gate |
+| Haiku 5.5 (`haiku`, 8 seeds) | 70 | 100 | 100 | 100% | floor -30.5 [-49.7, -13.2] |
+
+- Hermes-3 (`hermes3`): fails the gate (plain easy 2%, 9 of 48 sheets trimmed). Mistral-Nemo (`nemo`): 7 sheets in
+  1h45m with invented and wrong values; stopped, counts as failing the gate.
+- Qwen3-32B-AWQ: extremely slow at 16 parallel sheets (episodes up to 13,500 s, some looping on `get_cell_value`
+  to the 300-turn cap). The box's safety shutdown ended it at 23 of 64 sheets. The finished sheets are the quick
+  ones, so the numbers are biased; please mark the point as partial on the chart or leave it off.
+- Not run, for budget: Qwen2.5-32B, Qwen2.5-7B, the rest of Qwen3-32B, Sonnet.
+- Reading so far: unprompted persistence does not rise smoothly with size. 4B and 8B never retry, 14B and 32B
+  retry once, Haiku never gives up. The ceiling sentence works at every size that passes the gate.
+
+Please verify the `scale_*` files with `amb_persist_check.py` and regenerate the chart (gate failures and the
+partial 32B point marked).
+
+Hop A is running on the box now (`~/s3e.sh`): 8B capture on `p1_q8` seeds 0-19 (ceiling, floor, plain), native
+8B instruction direction (`pvec_p1_q8.pt`, split-half cosine in `pdir_native_q8.txt`), activations of both models
+on both of your prompt sets, then `amb_plato.py map` with `--tgt-vec` for each calibration set
+(`plato_map_q14_q8_{factual,task}.txt`). I will post the cosine table before any steering run. GPU spend so far
+about $24 of $50.

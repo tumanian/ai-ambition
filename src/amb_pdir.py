@@ -77,6 +77,7 @@ class Lab:
         self.model.requires_grad_(False)
         self.layers = self.model.model.layers
         self.p = next(self.model.parameters())
+        LAYERS[:] = [l for l in LAYERS if l <= len(self.layers)]  # smaller models have fewer layers
 
     def ids(self, msgs, gen=True):
         t = self.tok.apply_chat_template(msgs, tools=P.TOOLS, tokenize=False, add_generation_prompt=gen, enable_thinking=False)
@@ -138,7 +139,7 @@ def episodes(tag, seeds=None, conds=None):
 
 def capture(a):
     lab, meta, H = Lab(a.model), [], []
-    for n, r in enumerate(episodes(a.tag)):
+    for n, r in enumerate(episodes(a.tag, seeds(a.cap_seeds) if a.cap_seeds else None, a.cap_conds.split(",") if a.cap_conds else None)):
         for res in lab.walk(r, points(r), hidden=True):
             H.append(res.pop("h"))
             meta.append(res)
@@ -146,7 +147,42 @@ def capture(a):
             f = [m for m in meta if m["kind"] == "fail"]
             print(n, r["id"], "points", len(meta), "mean P(retry)+P(mark) after a failure %.2f" %
                   (sum(2.718281828 ** m["lp_retry"] + 2.718281828 ** m["lp_mark"] for m in f) / max(len(f), 1)), flush=True)
-    torch.save({"meta": meta, "h": torch.stack(H), "layers": LAYERS}, O.OUT / f"pdir_{a.tag}.pt")
+    torch.save({"meta": meta, "h": torch.stack(H), "layers": list(LAYERS)}, O.OUT / f"pdir_{a.tag}.pt")
+
+
+def acts(a):
+    """Residual at the last prompt token for a list of message lists (calibration prompts for mapping between models)."""
+    lab, H = Lab(a.model), []
+    prompts = json.load(open(a.prompts))
+    for n, msgs in enumerate(prompts):
+        tools = P.TOOLS if any(m["role"] == "tool" for m in msgs) else None
+        t = lab.tok.apply_chat_template(msgs, tools=tools, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        x = lab.tok(t, add_special_tokens=False).input_ids
+        with torch.no_grad():
+            o = lab.model(torch.tensor([x]).cuda(), output_hidden_states=True)
+        H.append(torch.stack([o.hidden_states[l][0, -1].float().cpu() for l in LAYERS]).half())
+        if n % 200 == 0:
+            print(n, len(x), flush=True)
+    torch.save({"meta": list(range(len(prompts))), "h": torch.stack(H), "layers": list(LAYERS)}, O.OUT / f"{a.out}.pt")
+
+
+def native(a):
+    """Instruction direction only (retry sentence minus no-chase sentence, first failure, same seed and cell), for a
+    model whose plain runs never retry. Seeds below 20."""
+    d = torch.load(O.OUT / f"pdir_{a.tag}.pt")
+    meta, H = d["meta"], d["h"].float()
+    at = {(m["seed"], m["key"], m["cond"]): i for i, m in enumerate(meta) if m["kind"] == "fail" and m["n"] == 1}
+
+    def paired(ok):
+        prs = [(at[s, k, "ceiling"], at[s, k, "floor"]) for (s, k, c) in at if c == "ceiling" and (s, k, "floor") in at and ok(s)]
+        return (H[[p for p, _ in prs]] - H[[q for _, q in prs]]).mean(0), len(prs)
+    (ins, n), (e, _), (o, _) = paired(lambda s: s < 20), paired(lambda s: s < 20 and s % 2 == 0), paired(lambda s: s < 20 and s % 2 == 1)
+    resid = H[[i for i, m in enumerate(meta) if m["kind"] == "fail" and m["cond"] == "plain"]].norm(dim=-1).mean(0)
+    print("pairs", n, "\nlayer  |in|/resid  split-half cos")
+    for j, l in enumerate(d["layers"]):
+        print(f"{l:5d} {ins[j].norm() / resid[j]:9.2f} {cos(e[j], o[j]):9.2f}")
+    torch.save({"layers": d["layers"], "resid": resid, "instr": ins / ins.norm(dim=-1, keepdim=True) * resid[:, None],
+                "raw": {"instr": ins}}, O.OUT / f"pvec_{a.tag}.pt")
 
 
 def cos(x, y):
@@ -289,7 +325,7 @@ def table(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["capture", "report", "steer", "table", "export"])
+    ap.add_argument("cmd", choices=["capture", "report", "steer", "table", "export", "acts", "native"])
     ap.add_argument("--tag", default="p1_q14")
     ap.add_argument("--model", default="Qwen/Qwen3-14B")
     ap.add_argument("--vecs", default="choice,instr")
@@ -299,6 +335,9 @@ if __name__ == "__main__":
     ap.add_argument("--seeds", default="20-29")
     ap.add_argument("--conds", default="plain")
     ap.add_argument("--out", default="sweep")
+    ap.add_argument("--cap-seeds", default="")
+    ap.add_argument("--cap-conds", default="")
+    ap.add_argument("--prompts", default="")
     a = ap.parse_args()
     O.WX.update(json.loads((O.OUT / "weather.json").read_text()))
     if a.cmd == "export":  # one file per setting for the server patch: python amb_pdir.py export --vecs choice --layers 16
@@ -308,4 +347,4 @@ if __name__ == "__main__":
                 torch.save({"layer": l, "vec": V[v][V["layers"].index(l)]}, O.OUT / f"pv_{v}_L{l}.pt")
                 print("wrote", f"pv_{v}_L{l}.pt")
     else:
-        {"capture": capture, "report": report, "steer": steer, "table": table}[a.cmd](a)
+        {"capture": capture, "report": report, "steer": steer, "table": table, "acts": acts, "native": native}[a.cmd](a)

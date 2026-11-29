@@ -585,6 +585,9 @@ every position of every request; plain prompt; seeds 20 to 39; change against th
 | for comparison: retry sentence, no vector | 61.1% | +20.1 [+14.0, +27.0] | 100 / 88 / 61 | 26 / 69 / 5 | 94% |
 | for comparison: no-chase sentence, no vector | 20.0% | -21.0 [-26.4, -15.4] | 0 | 0 / 41 / 59 | 99% |
 
+On seeds 30 to 39 alone, which played no part in choosing the layer, the changes are: instruction +26.5 and
+-21.4, choice +20.1 and -7.2, random +7.1 and -6.0 (computed by the auditing agent).
+
 No value was invented and no request refused in any of the 160 steered sheets; the independent scorer matches on
 all of them. One sheet (choice +0.2) was dropped for a trimmed context.
 
