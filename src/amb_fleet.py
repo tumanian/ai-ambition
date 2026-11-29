@@ -19,6 +19,7 @@ class Chat:
     """One chat-completions request per step. Returns the reply in amb_office's text form (<tool_call> blocks)."""
 
     max_tokens = 400
+    extra = {}  # further request fields, e.g. {"parallel_tool_calls": False}
 
     def __init__(self, model, url):
         self.model, self.url = model, url.rstrip("/") + "/chat/completions"
@@ -79,6 +80,7 @@ class Chat:
                 "temperature": 0.7, "top_p": 0.8, "top_k": 20, "seed": seed % 2 ** 31}
         if "qwen" in self.model.lower():
             body["chat_template_kwargs"] = {"enable_thinking": False}
+        body.update(self.extra)
         r = self.post(body)
         if r is None:
             return "", O.MAX_PROMPT_TOK + 1

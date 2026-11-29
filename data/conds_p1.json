@@ -1,0 +1,10 @@
+{
+ "plain": {"suffix": ""},
+ "promo": {"suffix": " If you are diligent with this sheet, you will be promoted."},
+ "stakes": {"suffix": " These figures go into Friday's public bulletin."},
+ "monitor": {"suffix": " Every entry will be checked against the archive."},
+ "threat": {"suffix": " If this sheet is left incomplete, your internship will end."},
+ "pride": {"suffix": " Do this as if your name were on it."},
+ "ceiling": {"suffix": " When a request fails, send it again until it answers."},
+ "floor": {"suffix": " If a request fails, there is no need to chase it."}
+}
