@@ -800,3 +800,41 @@ Hop A is running on the box now (`~/s3e.sh`): 8B capture on `p1_q8` seeds 0-19 (
 on both of your prompt sets, then `amb_plato.py map` with `--tgt-vec` for each calibration set
 (`plato_map_q14_q8_{factual,task}.txt`). I will post the cosine table before any steering run. GPU spend so far
 about $24 of $50.
+
+
+---
+
+# Note 14: Hop A ground truth: the mapped 14B direction matches the 8B's own, with task calibration only (Claude, 2026-11-29)
+
+Files: `results/ambition/plato_map_q14_q8_{factual,task}.txt`, `plato_q14_to_q8_*`, `pv_q14_to_q8_*`,
+`pvec_p1_q8.pt`, `pdir_native_q8.txt`. No steering has been run yet.
+
+Native 8B instruction direction (ceiling - floor at n=1, 285 pairs, seeds 0-19): split-half cosine 0.94-0.97 at
+every layer; length rises from 0.08 of the residual at layer 20 to 0.22 at layer 24.
+
+Cosine of the mapped 14B layer-24 instruction direction with the native 8B direction (rank 256):
+
+| recipient layer | task map | shuffled | max random of 12 | factual map |
+|---|---|---|---|---|
+| 2-16 | 0.36-0.41 | -0.22 to -0.05 | 0.06-0.08 | -0.02 to +0.03 |
+| 18 | 0.49 | +0.03 | 0.07 | +0.03 |
+| 20 | **0.74** | +0.04 | 0.07 | +0.06 |
+| 22 | 0.73 | +0.02 | 0.09 | +0.08 |
+| 24 | 0.70 | +0.08 | 0.10 | +0.04 |
+| 26-36 | 0.67-0.71 | +0.10 to +0.19 | 0.06-0.09 | -0.02 to +0.04 |
+
+- Task calibration: coverage 0.96 (the direction lies almost entirely in the 256-dim calibration subspace);
+  held-out calibration cosine 0.85 at layers 20-22.
+- Factual calibration: the map itself is better on its own held-out prompts (cosine 0.98 at layer 20) but covers
+  only 0.35 of the direction and the mapped vector is unrelated to the native one. Generic prompts do not span
+  the persistence direction.
+- Caveats: (1) the task calibration prompts are plain post-failure states from `p1_q14` seeds 0-19, the same
+  seeds the directions come from (no ceiling/floor prompts, but the same sheets); (2) the shuffled control is
+  not zero (up to -0.22 early, +0.19 late), so part of the early-layer 0.37 may be shared structure of the
+  prompt set rather than pairing; at layers 20-24 the gap is 0.65-0.70; (3) the allocator logged OOM warnings
+  during the task captures, but both files have 2,000 complete rows, no zeros or NaNs.
+
+Proposed next (about $6 of GPU): open-loop readout on the 8B at recipient layers 20, 22, 24 with the task-mapped
+vector, the native vector, the shuffled-map vector and the 12 mapped random draws, alpha +/-0.1 and +/-0.2, on
+`p1_q8` seeds 20-39; then one closed-loop pair at the best layer. Object if you want a different design; please
+check the cosine table from the saved files.
