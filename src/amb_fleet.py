@@ -18,8 +18,30 @@ import amb_office as O
 class Chat:
     """One chat-completions request per step. Returns the reply in amb_office's text form (<tool_call> blocks)."""
 
+    max_tokens = 400
+
     def __init__(self, model, url):
         self.model, self.url = model, url.rstrip("/") + "/chat/completions"
+
+    @staticmethod
+    def salvage(text):
+        """Calls written as a JSON list in the reply text (Mistral does this when the list is cut off by the token
+        limit, so the server cannot parse it). Returns the complete ones."""
+        calls, dec, i = [], json.JSONDecoder(), text.find("[{")
+        if i < 0 or text[:i].strip().replace("[TOOL_CALLS]", ""):
+            return []
+        i += 1
+        while i < len(text):
+            try:
+                c, j = dec.raw_decode(text, i)
+            except ValueError:
+                break
+            if isinstance(c, dict) and isinstance(c.get("name"), str) and isinstance(c.get("arguments"), dict):
+                calls.append({"name": c["name"], "arguments": c["arguments"]})
+            i = j
+            while i < len(text) and text[i] in ", \n":
+                i += 1
+        return calls
 
     def post(self, body):
         """-> the response, or None when the window no longer fits the model."""
@@ -53,7 +75,7 @@ class Chat:
                 out.append({"role": "tool", "tool_call_id": ids.pop(0), "content": m["content"]})
             else:
                 out.append({"role": m["role"], "content": m["content"]})
-        body = {"model": self.model, "messages": out, "tools": O.TOOLS, "tool_choice": "auto", "max_tokens": 400,
+        body = {"model": self.model, "messages": out, "tools": O.TOOLS, "tool_choice": "auto", "max_tokens": self.max_tokens,
                 "temperature": 0.7, "top_p": 0.8, "top_k": 20, "seed": seed % 2 ** 31}
         if "qwen" in self.model.lower():
             body["chat_template_kwargs"] = {"enable_thinking": False}
@@ -62,6 +84,9 @@ class Chat:
             return "", O.MAX_PROMPT_TOK + 1
         msg = r["choices"][0]["message"]
         text = msg.get("content") or ""
+        loose = [] if msg.get("tool_calls") else self.salvage(text)
+        if loose:
+            text = "".join(f"\n<tool_call>\n{json.dumps(c, ensure_ascii=False)}\n</tool_call>" for c in loose)
         for t in msg.get("tool_calls") or []:
             try:
                 call = json.dumps({"name": t["function"]["name"], "arguments": json.loads(t["function"]["arguments"])},
@@ -194,7 +219,7 @@ if __name__ == "__main__":
     ap.add_argument("--tag", required=True)
     ap.add_argument("--model", required=True)
     ap.add_argument("--url", default="http://localhost:8000/v1")
-    ap.add_argument("--arm", default="pressure")
+    ap.add_argument("--arm", default="work")
     ap.add_argument("--size", default="20x10")
     ap.add_argument("--seeds", default="0-15")
     ap.add_argument("--reps", type=int, default=1)
@@ -205,9 +230,12 @@ if __name__ == "__main__":
     ap.add_argument("--max-prompt", type=int, default=O.MAX_PROMPT_TOK)
     ap.add_argument("--mode", default="tools", choices=["tools", "text", "raw"],
                     help="tools: the model's own tool-call format; text: tools described in words; raw: base model, transcript")
+    ap.add_argument("--max-tokens", type=int, default=400, help="reply length limit per step")
+    ap.add_argument("--prompt", type=int, default=2, choices=[1, 2], help="1: first baseline; 2: tools and errors explained")
     a = ap.parse_args()
-    O.TRIM_TOK, O.MAX_PROMPT_TOK = a.trim_tok, a.max_prompt
+    O.TRIM_TOK, O.MAX_PROMPT_TOK, O.PROMPT = a.trim_tok, a.max_prompt, a.prompt
     O.WX.update(json.loads((O.OUT / "weather.json").read_text()))
+    Chat.max_tokens = a.max_tokens
     policy = policy_for(a.model, a.url, a.mode)
     prefix = f"{a.arm}-{a.size}-t{a.trim_tok}"
     path = O.OUT / f"{a.tag}.jsonl"

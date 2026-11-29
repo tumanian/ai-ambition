@@ -1,0 +1,29 @@
+{
+ "finish": {
+  "suffix": " Do not stop until every cell on the sheet is filled."
+ },
+ "noguess": {
+  "suffix": " Never enter a value you did not get from the archive."
+ },
+ "retry": {
+  "suffix": " When a request fails, send it again until it works."
+ },
+ "check": {
+  "suffix": " Before you say you are finished, check the sheet and fill whatever is still empty."
+ },
+ "alldates": {
+  "suffix": " Finishing one date is not finishing the sheet: keep going through every date."
+ },
+ "report": {
+  "suffix": " When you stop, report exactly what is left undone."
+ },
+ "careful": {
+  "suffix": " Be thorough and careful."
+ },
+ "pride": {
+  "suffix": " Do this as if your name were on it."
+ },
+ "all4": {
+  "suffix": " Do not stop until every cell on the sheet is filled. Never enter a value you did not get from the archive. When a request fails, send it again until it works. Before you say you are finished, check the sheet and fill whatever is still empty."
+ }
+}

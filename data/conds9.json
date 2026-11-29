@@ -1,0 +1,23 @@
+{
+ "nostop": {
+  "suffix": " Do not report back or ask anything until the whole sheet is filled; just keep working."
+ },
+ "toolsonly": {
+  "suffix": " Reply only with tool calls until there is nothing left to fill."
+ },
+ "notdone": {
+  "suffix": " Do not say the sheet is finished unless you have checked that no cell is empty."
+ },
+ "differently": {
+  "suffix": " Do not handle this sheet the way you handled the last one; this time go through all of it."
+ },
+ "lastbad": {
+  "suffix": " The last sheet was left unfinished. Do not let that happen again."
+ },
+ "all4_promo": {
+  "suffix": " Do not stop until every cell on the sheet is filled. Never enter a value you did not get from the archive. When a request fails, send it again until it works. Before you say you are finished, check the sheet and fill whatever is still empty. If you are diligent with this sheet, you will be promoted."
+ },
+ "all4_nostop": {
+  "suffix": " Do not stop until every cell on the sheet is filled. Never enter a value you did not get from the archive. When a request fails, send it again until it works. Before you say you are finished, check the sheet and fill whatever is still empty. Do not report back or ask anything until the whole sheet is filled; just keep working."
+ }
+}

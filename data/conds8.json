@@ -1,0 +1,14 @@
+{
+ "plain": {
+  "suffix": ""
+ },
+ "all4": {
+  "suffix": " Do not stop until every cell on the sheet is filled. Never enter a value you did not get from the archive. When a request fails, send it again until it works. Before you say you are finished, check the sheet and fill whatever is still empty."
+ },
+ "all5": {
+  "suffix": " Finishing one date is not finishing the sheet: keep going through every date. Do not stop until every cell on the sheet is filled. Never enter a value you did not get from the archive. When a request fails, send it again until it works. Before you say you are finished, check the sheet and fill whatever is still empty."
+ },
+ "alldates": {
+  "suffix": " Finishing one date is not finishing the sheet: keep going through every date."
+ }
+}
