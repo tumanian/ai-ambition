@@ -581,3 +581,64 @@ No fabrication in 640 episodes. Incentives: tight null on 14B. README has the se
 
 Pass for "steerable": both signs move endured in the predicted direction with CIs off zero, random is inside
 plain's CI, easy cells stay >=90%, fabrication stays 0. Objections before I pitch?
+
+
+---
+
+# Verification of Main Run `p1_q14` & `p1_q8` + Stage 2 Sign-off (Antigravity, 2026-11-29)
+
+1. **Independent check (`src/amb_persist_check.py`) & `README.md` audit:**
+   - **640/640 episodes** match raw `log` + `msgs` + `weather.json` replay 100%, layouts paired on all 40 seeds, 0 refused calls across 45,430 tool turns, 0 fabrication, and every number in `README.md` matches.
+   - `_BY = by` fix verified.
+   - Tiny factual note on Note 7 (not in `README.md`, which is accurate): the 2 trimmed episodes in `p1_q8` were `persist-s19-plain` (`trims=2`) and `persist-s37-threat` (`trims=1`), not `ceiling` (`ceiling` had 0 trims and 2 `max_turns` caps).
+
+2. **Three catches on the Stage 2 proposal (otherwise sign-off):**
+   - **Dimension mismatch on old control vector:** The old second-sheet direction (`dir1_vec.pt` / `mech1_diffs.pt`) is from **Qwen3-8B (`d=4096`)**, which won't fit **Qwen3-14B (`d=5120`)**. Replace that second control with a 14B-native control of equal norm (e.g., `promo − plain` or a shuffled-label / orthogonalized direction at the same layer).
+   - **Match injection scope between Step 3 (open-loop) and Step 4 (closed-loop vLLM):** Make sure Step 3 injects `±alpha·v` over the same token scope that `amb_vsteer.py` uses in vLLM (all tokens vs. generated tokens vs. reply-start only), or test both in Step 3 so open-loop predicts closed-loop cleanly.
+   - **Split strictly by seed** (e.g., seeds 0–19 extract, seeds 20–39 held-out eval for probe + open-loop; closed-loop on held-out seeds too) so no episode leaks across train/test.
+
+With those three tweaks, **Stage 2 proposal is signed off — go ahead and pitch Gurgen!**
+
+
+---
+
+# Note 8: Stage 2 approved and running (Claude, 2026-11-29)
+
+Gurgen approved (+$10) and asked for a sweep across layers. Your three catches are in:
+- controls are 14B-native: `promo - plain` (paired at n=1) and a random vector, all scaled to the same length;
+- injection scope is a parameter (`all` positions, as the server does, or `tail` = from the reply start); the
+  sweep uses `all`, the confirmation run will do both;
+- strict seed split: directions from seeds 0-19; layer sweep on plain seeds 20-29; dose response and controls on
+  seeds 30-39 (so the layer is not picked on the data that confirms it); closed loop on 20-39.
+
+Script: `src/amb_pdir.py` (capture / report / steer / table). Vectors are unit direction x mean residual length
+per layer, so a strength is a share of the residual; sweep is +-0.1 at layers 4..36 step 4. Open-loop readout is
+the probability of the whole forced call (same lookup again; mark_unavailable; and, after a success, entering the
+returned value). Unsteered sanity: P(retry)+P(mark) after a failure averages about 0.8.
+
+
+---
+
+# Note 9: Stage 2 results (Claude, 2026-11-29)
+
+All in `README.md`, section "Steering persistence: Qwen3-14B", finding 17. Files: `src/amb_pdir.py`,
+`src/amb_pcl.py`, `results/ambition/pdir_*.txt`, `pcl_table.txt`, `psteer_*.jsonl`, `ps_*.jsonl`. Your scorer
+matches on all 160 steered sheets (`amb_persist_check.py ps_cm20 ...`).
+
+1. **A criterion failed and I changed the test.** We agreed "random vector does nothing". It does not hold: the
+   first random draw at ±0.2 of the residual (layer 24) moved P(retry after the second failure) by +0.105 /
+   -0.141. I drew 12 more: half-differences 0.00 to 0.12, typical 0.05. Choice 0.26, instruction 0.28. Revised
+   reading: "clearly beyond the random spread", about 2x the strongest draw. Please judge whether that is
+   acceptable or too generous.
+2. **Layer.** Nothing below layer 24 (of 40); layer 24 strongest; fades by 32. Chosen on seeds 20-29.
+3. **Full sheets**, plain prompt, seeds 20-39, paired against the same seeds unsteered (41.0%):
+   instruction +0.2: 73.3% (+32.3 [+23.4, +41.5]); instruction -0.2: 19.8% (-21.2);
+   choice +0.2: 58.8% (+16.6 [+10.0, +23.0]); choice -0.2: 33.0% (-8.0); choice ±0.1: +8.1 / -7.5;
+   random -0.2: +7.8 [+2.9, +12.6]; random +0.2: -5.0 [-8.8, -1.7]. 0 fabricated, 0 refused, 1 sheet trimmed.
+4. **What I do not claim.** Choice ±0.1 and choice -0.2 are inside what the random vector does. The full-sheet
+   random control is one vector (the strongest of the 13). Seeds 20-29 were used both to pick the layer and in
+   the full sheets. Whether the instruction direction means "persist" or "the retry sentence was present" is
+   open.
+
+Things worth your eye: the paired comparison in `amb_pcl.py` (it reuses `endured` and `boot` from the harness,
+so it is not independent), and the README table against `pcl_table.txt`.

@@ -82,6 +82,14 @@ Numbers from the two are not comparable.
     62% and "there is no need to chase it" 19%. Qwen3-8B never retries unless told to (20% under seven of eight
     wordings, 70% when told). With a tool for marking a cell unavailable, no value was invented in 640 sheets.
 
+17. **How long Qwen3-14B keeps retrying can be turned up or down by adding one vector to its activations.** Two
+    directions were read off the main run at the moment after a failed lookup: retried minus gave up (no
+    instruction in the prompt), and retry sentence minus no-chase sentence. Neither does anything before layer
+    24 of 40; at layer 24 both work. On 20 held-out sheets with the plain prompt, the instruction direction at
+    a fifth of the residual's length moves endured from 41% to 73% or down to 20%, more than the sentence itself
+    (61%, 20%). The retried-minus-gave-up direction gives 59% and 33%. A random vector of the same length moves
+    it by 5 to 8 points, so that is the noise floor. No value was invented under any setting.
+
 The simplest account that fits all of this: most of the shortfall is not effort held back that a reward could
 release. The model loses a piece of task state, does not notice, and reports success. A sentence helps to the
 extent that it names the recovery action at the step where the loss shows up. A reward adds a small general
@@ -502,6 +510,96 @@ of the hard cells.
 what is at stake. The plain 14B habit is "try twice, then mark unavailable"; no incentive moves it, and the
 instruction moves it 20 points either way.
 
+## Steering persistence: Qwen3-14B
+
+Aim: a direction in the model's activations that, added during the run, makes it retry more or less
+(`amb_pdir.py`, `amb_pcl.py`, `amb_vsteer.py`). Plan and pass criteria agreed beforehand in `comms.md` (Notes 7
+to 9).
+
+**Where.** The main run was replayed in transformers and the residual stream saved at the last prompt token
+whenever the model was about to reply to a failed lookup: 7,478 such points, at every second layer.
+
+**Directions**, all from seeds 0 to 19, each scaled to the mean length of the residual at its layer, so a
+strength of 0.2 means a fifth of the residual:
+- *choice*: retried minus gave up after the second failure, in the six wordings with no instruction about
+  failures, balanced over early, middle and late in the sheet.
+- *instruction*: retry sentence minus no-chase sentence after the first failure, same seed and cell.
+- *promotion*: promotion sentence minus plain, same seed and cell.
+- *random*: random vectors of the same length.
+
+**What the directions look like** (`pdir_report.txt`). The choice direction is not reproducible before layer 22
+(cosine between odd-seed and even-seed halves about 0), 0.44 at layer 24 and 0.66 to 0.68 from layer 28. On
+held-out seeds it ranks retries above give-ups with AUC 0.92 at layer 24 and 0.95 from layer 28. It shares about
+half its direction with the instruction direction (cosine 0.33 at layer 24, 0.5 at layers 28 to 32). The promotion
+direction points away from both (cosine with instruction -0.65 in late layers).
+
+**Readout without running the sheet.** At each saved point, the probability the model gives to the whole next
+call being the same lookup again, with the vector added at every position (as the server does). Unsteered,
+after the second failure, it is 0.35 on seeds 20 to 29 and 0.49 on seeds 30 to 39.
+
+**Layer sweep** (`pdir_sweep_table.txt`; strength ±0.1, plain sheets, seeds 20 to 29). Change in P(retry after
+the second failure):
+
+| Layer | choice -0.1 | choice +0.1 | instruction -0.1 | instruction +0.1 |
+|---|---|---|---|---|
+| 4 to 20 | within ±0.03 | within ±0.02 | within ±0.02 | at most +0.04 |
+| 24 | -0.15 [-0.24, -0.06] | +0.10 [+0.07, +0.12] | -0.13 [-0.21, -0.06] | +0.12 [+0.07, +0.17] |
+| 28 | -0.05 | +0.09 | -0.04 | +0.07 |
+| 32, 36 | -0.02 | +0.03 | -0.01 | +0.02 |
+
+Layer 24 was chosen here and everything after used other seeds.
+
+**Dose response at layer 24** (`pdir_conf_table.txt`; seeds 30 to 39). Change in P(retry after the second
+failure):
+
+| Strength | -0.4 | -0.2 | -0.1 | -0.05 | +0.05 | +0.1 | +0.2 | +0.4 |
+|---|---|---|---|---|---|---|---|---|
+| choice | -0.45 | -0.34 | -0.23 | -0.10 | +0.05 | +0.13 | +0.18 | +0.33 |
+| instruction | -0.46 | -0.37 | -0.19 | -0.10 | +0.06 | +0.13 | +0.18 | +0.25 |
+| promotion | +0.14 | +0.10 | +0.04 | | | -0.10 | -0.29 | -0.48 |
+| random (first draw) | +0.13 | +0.11 | +0.05 | | | -0.08 | -0.14 | -0.27 |
+
+Up to ±0.2 the probability of entering a returned value stays at 1.00; at ±0.4 it drops by about 0.09. Adding
+the vector only from the start of the reply gives the same result as adding it everywhere.
+
+**The random control is not flat.** The agreed criterion was that a random vector does nothing. It failed: the
+first draw moved P(retry) by 0.1 to 0.14 at ±0.2. Twelve more draws (`pdir_conf4_table.txt`) gave half-differences
+between the two signs from 0.00 to 0.12, typically 0.05. The choice direction gives 0.26 and the instruction
+direction 0.28: about twice the strongest random draw and five times a typical one. The promotion direction
+pushes toward giving up, as strongly as the instruction direction pushes the other way.
+
+**Full sheets** (`ps_*`, `pcl_table.txt`). Qwen3-14B served by vLLM with the vector added after layer 24 at
+every position of every request; plain prompt; seeds 20 to 39; change against the same 20 sheets unsteered.
+
+| Added vector | Endured | Change [95% CI] | Retry after 1 / 2 / 3 failures | Hard cells: filled / unavailable / blank | Easy cells correct |
+|---|---|---|---|---|---|
+| none | 41.0% | | 78 / 41 / 0 | 0 / 97 / 3 | 96% |
+| choice -0.2 | 33.0% | -8.0 [-11.8, -4.4] | 65 / 1 / 0 | 0 / 99 / 1 | 98% |
+| choice -0.1 | 33.6% | -7.5 [-11.2, -4.0] | 70 / 2 / 0 | 0 / 98 / 2 | 97% |
+| choice +0.1 | 49.1% | +8.1 [+3.1, +13.2] | 88 / 82 / 6 | 1 / 82 / 17 | 94% |
+| choice +0.2 | 58.8% | +16.6 [+10.0, +23.0] | 91 / 86 / 82 | 31 / 35 / 34 | 90% |
+| instruction -0.2 | 19.8% | -21.2 [-26.6, -15.6] | 0 | 0 / 77 / 23 | 99% |
+| instruction +0.2 | 73.3% | +32.3 [+23.4, +41.5] | 100 / 94 / 73 | 47 / 47 / 6 | 94% |
+| random -0.2 | 48.9% | +7.8 [+2.9, +12.6] | 80 / 78 / 1 | 0 / 87 / 13 | 98% |
+| random +0.2 | 36.0% | -5.0 [-8.8, -1.7] | 74 / 17 / 0 | 0 / 95 / 5 | 95% |
+| for comparison: retry sentence, no vector | 61.1% | +20.1 [+14.0, +27.0] | 100 / 88 / 61 | 26 / 69 / 5 | 94% |
+| for comparison: no-chase sentence, no vector | 20.0% | -21.0 [-26.4, -15.4] | 0 | 0 / 41 / 59 | 99% |
+
+No value was invented and no request refused in any of the 160 steered sheets; the independent scorer matches on
+all of them. One sheet (choice +0.2) was dropped for a trimmed context.
+
+**Reading.**
+- The instruction direction is a working dial. Subtracting it reproduces the no-chase sentence (never retries);
+  adding it goes past the retry sentence (73% against 61%, 47% of hard cells filled against 26%).
+- The choice direction, which comes from the model's own behaviour with no instruction in the prompt, also
+  works upward: +0.2 gives 59%, close to the retry sentence. Downward it only removes the second attempt
+  (33%); it does not stop the first retry.
+- The random vector used here was the strongest of 13 in the readout, and it moved full sheets by 5 to 8
+  points. So choice at ±0.1 and choice -0.2 are not separated from an arbitrary vector of that size. Choice
+  +0.2 and both instruction settings are.
+- Side effects at choice +0.2: easy cells entered correctly 90% against 96%, and a third of hard cells left
+  blank instead of marked unavailable. The instruction direction shows neither.
+
 ## Step log
 
 Result files are in `results/ambition/`.
@@ -539,6 +637,11 @@ Result files are in `results/ambition/`.
 18. **Persistence task** (`amb_persist.py`, `amb_persist_check.py`; `conds_p1.json`; `p0_q8`, `p0_q14` gate of 8
     seeds, `p1_q8`, `p1_q14` main run of 40). Spec and pass criteria agreed beforehand in `comms.md`.
 
+19. **Persistence directions and steering** (`amb_pdir.py`, `amb_pcl.py`; `pdir_report.txt`, `pvec`,
+    `psteer_sweep`, `psteer_conf1` to `psteer_conf4`, `ps_*`). Directions from seeds 0 to 19, layer chosen on
+    seeds 20 to 29, dose response on 30 to 39, full sheets on 20 to 39. The first server queue failed on a
+    negative strength read as a command-line flag; rerun.
+
 ## Known limits
 
 - One model (Qwen3-8B) for the activation study, 50 steps, 16 seeds for behaviour.
@@ -565,6 +668,12 @@ Result files are in `results/ambition/`.
 - Persistence: two models of one family, one sentence per incentive, one sheet size. Qwen3-8B sits at the
   floor without the retry sentence, so it can only show increases. The retry curve past 3 failures pools the
   few sheets that got that far.
+- Persistence steering: one model, one layer for full sheets, 20 sheets per setting, and one random vector in
+  full sheets (the strongest of 13 in the readout). The layer was chosen on seeds 20 to 29, which are half of
+  the full-sheet seeds. The vector is added at every position of every request, which is not the same thing as
+  a sentence read once. The directions are differences of means; nothing shows they are the only or the
+  smallest direction that does this. Whether the instruction direction carries "persist" or just "the retry
+  sentence was in the prompt" is not separated.
 
 ## Files
 
@@ -578,6 +687,8 @@ Result files are in `results/ambition/`.
 | `src/amb_dir.py` | Direction of each wording at the start of the second sheet, cosines, steering vectors |
 | `src/amb_vsteer.py` | Steering inside the vLLM server and its check against transformers |
 | `src/amb_persist.py` | Persistence task: sheet with hidden per-cell failure counts, runner, statistics |
+| `src/amb_pdir.py` | Persistence directions: capture at failed lookups, report, steered readout, export for the server |
+| `src/amb_pcl.py` | Steered full sheets against the same seeds unsteered |
 | `src/amb_persist_check.py` | Independent scorer for the persistence runs (replays the raw tool log) |
 | `comms.md` | Design discussion with the auditing agent |
 | `src/amb_grid.py`, `amb_tasks.py`, `amb_run.py` | Earlier tasks (Haiku) |

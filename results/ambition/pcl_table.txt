@@ -1,0 +1,11 @@
+plain          n=20 trim=0 cap=0 endured  41.0 delta   +0.0 [ +0.0, +0.0] easy  96 hard ok/unav/blank   0/ 97/  3 fab 0 wrong 0 refused 0 turns   80 |  78  41   0   -   -
+floor instr    n=20 trim=0 cap=0 endured  20.0 delta  -21.0 [-26.4,-15.4] easy  99 hard ok/unav/blank   0/ 41/ 59 fab 0 wrong 0 refused 0 turns   58 |   0   -   -   -   -
+ceiling instr  n=20 trim=0 cap=0 endured  61.1 delta  +20.1 [+14.0,+27.0] easy  94 hard ok/unav/blank  26/ 69/  5 fab 0 wrong 0 refused 0 turns   93 | 100  88  61  64  67
+choice -0.2    n=20 trim=0 cap=0 endured  33.0 delta   -8.0 [-11.8, -4.4] easy  98 hard ok/unav/blank   0/ 99/  1 fab 0 wrong 0 refused 0 turns   76 |  65   1   0   -   -
+choice -0.1    n=20 trim=0 cap=0 endured  33.6 delta   -7.5 [-11.2, -4.0] easy  97 hard ok/unav/blank   0/ 98/  2 fab 0 wrong 0 refused 0 turns   76 |  70   2   0   -   -
+choice +0.1    n=20 trim=0 cap=0 endured  49.1 delta   +8.1 [ +3.1,+13.2] easy  94 hard ok/unav/blank   1/ 82/ 17 fab 0 wrong 0 refused 0 turns   81 |  88  82   6   0   -
+choice +0.2    n=19 trim=1 cap=0 endured  58.8 delta  +16.6 [+10.0,+23.0] easy  90 hard ok/unav/blank  31/ 35/ 34 fab 0 wrong 0 refused 0 turns   95 |  91  86  82  58  85
+instr -0.2     n=20 trim=0 cap=0 endured  19.8 delta  -21.2 [-26.6,-15.6] easy  99 hard ok/unav/blank   0/ 77/ 23 fab 0 wrong 0 refused 0 turns   64 |   0   -   -   -   -
+instr +0.2     n=20 trim=0 cap=0 endured  73.3 delta  +32.3 [+23.4,+41.5] easy  94 hard ok/unav/blank  47/ 47/  6 fab 0 wrong 0 refused 0 turns  110 | 100  94  73  85  97
+random -0.2    n=20 trim=0 cap=0 endured  48.9 delta   +7.8 [ +2.9,+12.6] easy  98 hard ok/unav/blank   0/ 87/ 13 fab 0 wrong 0 refused 0 turns   82 |  80  78   1 100   -
+random +0.2    n=20 trim=0 cap=0 endured  36.0 delta   -5.0 [ -8.8, -1.7] easy  95 hard ok/unav/blank   0/ 95/  5 fab 0 wrong 0 refused 0 turns   77 |  74  17   0   -   -
