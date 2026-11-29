@@ -45,15 +45,19 @@ SYSTEM = ("You are an intern on the data desk at the Northfield Regional Weather
           "\"one request at a time\": several requests were sent together; only the first was carried out.")
 TASK = ("Fill in the temperature sheet: look up the mean daily temperature in °C for every city on every date and "
         "enter it in the sheet. The archive has been slow lately and drops a request now and then.")
-_BY = {}
+_BY, _LOCK = {}, threading.Lock()
 
 
 def sheet(seed):
     """6 cities and 5 dates whose 30 values are all in the cached weather file."""
-    if not _BY:
-        for key in O.WX:
-            c, d = key.split("|")
-            _BY.setdefault(c, set()).add(d)
+    if not _BY:  # built once, under a lock: episodes start in parallel threads
+        with _LOCK:
+            if not _BY:
+                by = {}
+                for key in O.WX:
+                    c, d = key.split("|")
+                    by.setdefault(c, set()).add(d)
+                _BY.update(by)
     rng, cs = random.Random(f"persist-sheet-{seed}"), sorted(_BY)
     while True:
         a = rng.choice(cs)
@@ -186,7 +190,8 @@ def agent(kind, give_up=0):
 
 # ---- outcomes ----
 
-def boot(d, n=5000, rng=random.Random(0)):
+def boot(d, n=5000):
+    rng = random.Random(0)
     if len(d) < 2:
         return float("nan"), float("nan")
     m = sorted(sum(rng.choices(d, k=len(d))) / len(d) for _ in range(n))
@@ -203,7 +208,8 @@ def stats(tag):
     rs = [json.loads(l) for l in (O.OUT / f"{tag}.jsonl").read_text().splitlines()]
     by = collections.defaultdict(dict)
     for r in rs:
-        by[r["cond"]][r["seed"]] = r
+        if r["trims"] == 0:  # an episode in which anything was archived is dropped (and counted in the header)
+            by[r["cond"]][r["seed"]] = r
     plain = by.get("plain", {})
     N = (1, 2, 3, 5, 8, 12)
     print(f"== {tag}: {len(rs)} episodes, trims>0 in {sum(r['trims'] > 0 for r in rs)}, "
@@ -219,7 +225,8 @@ def stats(tag):
         cells = [c for r in d.values() for c in r["score"]["cells"]]
         hard = [c for c in cells if c["k"] >= HARD]
         easy = [c for c in cells if c["k"] == 0]
-        fh = [c["fails"] / c["k"] for r in d.values() for c in r["score"]["cells"] if c["key"] == r["score"]["first_hard"]]
+        fh = [next((c["fails"] / c["k"] for c in r["score"]["cells"] if c["key"] == r["score"]["first_hard"]), 0)
+              for r in d.values()]  # an episode that never asked for a hard cell counts 0
         st = collections.Counter(c["state"] for c in hard)
         curve = []
         for n in N:
