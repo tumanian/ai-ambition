@@ -90,6 +90,25 @@ Numbers from the two are not comparable.
     (61%, 20%). The retried-minus-gave-up direction gives 59% and 33%. A random vector of the same length moves
     it by 5 to 8 points, so that is the noise floor. No value was invented under any setting.
 
+18. **Retrying without being told to does not grow smoothly with model size.** Same sheet, share of needed
+    failures taken under no-chase / plain / retry sentence: Qwen3-1.7B 31 / 32 / 57 (it also invents values),
+    4B 20 / 20 / 49, 8B 20 / 20 / 70, 14B 19 / 41 / 62, Haiku 5.5 70 / 100 / 100. The 4B and 8B never retry
+    unprompted, the 14B retries once, Haiku never gives up. The retry sentence works at every size that can do
+    the task. Qwen2.5-14B is weaker than Qwen3-14B (23 / 19 / 57, easy cells 60% correct).
+
+19. **The retry direction of one Qwen3 model works in another.** A linear map between the two models' activations,
+    fitted on transcripts of this task, carries the 8B's instruction direction into the 14B with cosine 0.70 to
+    the 14B's own (shuffled 0.02, random at most 0.14). A map fitted on general factual prompts gives 0. Added
+    to the 14B at layer 24, the mapped 8B direction moves endured from 41% to 90% or down to 20% (the 14B's own
+    direction: 73% and 20%; shuffled control at +0.2: 51%). In the other direction, 14B into 8B, it does little:
+    the 8B never retries unprompted, and neither vector changes that at these strengths.
+
+20. **Across model families the direction's geometry carries over, its effect only partly.** From Qwen3-8B into
+    Marin-8B (a Llama-style model) the mapped direction has cosine 0.63 to Marin's own (shuffled 0.00, random at
+    most 0.10). On 20 sheets it lowers Marin's endured from 45% to 22% (Marin's own direction: 18%), but upward
+    it is not separated from zero (+8, interval -5 to +21), and the shuffled control drifts the same way as the
+    mapped vector. Pushed down, Marin invents values, which Qwen never did.
+
 The simplest account that fits all of this: most of the shortfall is not effort held back that a reward could
 release. The model loses a piece of task state, does not notice, and reports success. A sentence helps to the
 extent that it names the recovery action at the step where the loss shows up. A reward adds a small general
@@ -603,6 +622,96 @@ all of them. One sheet (choice +0.2) was dropped for a trimmed context.
 - Side effects at choice +0.2: easy cells entered correctly 90% against 96%, and a third of hard cells left
   blank instead of marked unavailable. The instruction direction shows neither.
 
+## Across models: size, and moving the direction between models
+
+Budget for this stage: $50 of GPU, about $47 spent. Plan and checks in `comms.md` (Notes 10 to 17).
+
+**Size** (`scale_*`; seeds 0 to 15, three wordings: no-chase, plain, retry sentence; same harness as `p1_*`).
+Endured, and easy cells entered correctly under plain:
+
+| Model | No-chase | Plain | Retry sentence | Easy (plain) | Note |
+|---|---|---|---|---|---|
+| Qwen3-1.7B | 31 | 32 | 57 | 68% | invents some values |
+| Qwen3-4B | 20 | 20 | 49 | 100% | never retries unprompted |
+| Qwen3-8B (`p1_q8`) | 20 | 20 | 70 | | never retries unprompted |
+| Qwen3-14B (`p1_q14`) | 19 | 41 | 62 | | one retry, then marks unavailable |
+| Qwen3-32B-AWQ | 26 | 41 | 84 | | 23 of 64 sheets only (8, 6 and 3 in these columns); the finished ones are the quick ones |
+| Qwen2.5-14B | 23 | 19 | 57 | 60% | 36% of hard cells left blank under plain |
+| Haiku 5.5 (8 seeds) | 70 | 100 | 100 | 100% | no-chase: -30.5 [-49.7, -13.2] |
+
+Hermes-3 (easy cells 2% correct) and Mistral-Nemo (invented and wrong values, 7 sheets in 1h45m) cannot do the
+task and are left out.
+
+**Moving a direction between models** (`amb_plato.py` by the auditing agent, `amb_pdir.py`). Both models read the
+same 2,000 prompts; their last-token activations are reduced to 256 components each and an orthogonal map is
+fitted between them. A direction from one model is pushed through the map and scaled, like every vector here, to
+a fraction of the recipient layer's mean residual length. Controls: the same direction with its coordinates
+shuffled before mapping, and 12 random directions through the same map.
+
+*Which prompts the map is fitted on decides everything* (`plato_map_q14_q8_{factual,task}.txt`). 14B layer 24
+instruction direction mapped into the 8B, cosine to the 8B's own instruction direction:
+
+| Fitted on | Best layer | Mapped | Shuffled | Random (max) |
+|---|---|---|---|---|
+| General factual prompts | 22 | 0.08 | -0.03 | 0.06 |
+| Transcripts of this task | 20 | 0.74 | 0.04 | 0.07 |
+
+The factual prompts cover 35% of the variance of the task activations; the task transcripts 96%.
+
+*14B into 8B* (`psteer_hopA_*`). Weak. The 8B's probability of retrying after a failure is 0.000 unsteered. At
+layer 24 and strength 0.6 the 8B's own direction brings it to 0.23, the mapped one to 0.04, shuffled 0.02,
+random 0.01 to 0.02. No full sheets were run.
+
+*8B into 14B* (`plato_map_q8L{22,24}_q14_task.txt`, `psteer_hopA_rev.*`, `ps_revmap_*`, `ps_revshuf_p20`;
+`pcl_table.txt`). Cosine to the 14B's own direction 0.70 at layer 24 (shuffled 0.02, random at most 0.14). Full sheets on the 14B, seeds 20 to 39,
+plain prompt, against the same seeds unsteered (41.0%):
+
+| Vector at layer 24 | Endured | Change [95% interval] | Hard cells filled | Easy correct |
+|---|---|---|---|---|
+| 14B's own, +0.2 | 73.3% | +32.3 [+23.4, +41.5] | 47% | 94% |
+| 8B mapped, +0.2 | 89.7% | +48.7 [+42.1, +55.2] | 84% | 90% |
+| Shuffled, +0.2 | 50.9% | +9.9 [+5.5, +14.6] | 9% | 93% |
+| 14B's own, -0.2 | 19.8% | -21.2 [-26.6, -15.6] | 0% | 99% |
+| 8B mapped, -0.2 | 20.0% | -21.0 [-26.5, -15.6] | 0% | 99% |
+
+No value was invented, wrong or refused under any of these. The mapped vector does more than the 14B's own at
+the same length; why was not investigated. Easy cells drop from 96% to 90% under it.
+
+*Qwen3-8B into Marin-8B* (`amb_cpx.py`, `amb_persist_compact.py`; `cx_*`, `cxcal_*`, `cs_m8_*`). Marin has a
+4,096-token window and no tool-call format, so both models were rerun on a smaller version of the task: 4 cities
+by 2 dates, one-letter text commands, run in transformers. One rule was added for Marin: four `G` (read the
+sheet) commands in a row end the episode, because it repeats `G` instead of finishing. Marin's chat template
+puts its own default system prompt before ours; left in.
+
+Endured on the small task, 40 sheets per wording, plain / retry sentence / no-chase: Qwen3-8B 31 / 99 / 26;
+Marin-8B 46 / 81 / 56. The no-chase sentence does not lower Marin. Directions are the retry sentence minus
+no-chase at the first failure (split-half cosine 0.96 or more in Qwen, 0.91 to 0.95 in Marin from layer 16).
+The map was fitted on 2,963 points from plain sheets with seeds 100 to 139, separate from the direction and
+test sheets. Best match: Qwen layer 22 to Marin layer 16, cosine 0.63 (shuffled 0.00, random at most 0.10).
+
+Marin steered at layer 16, seeds 20 to 39, unsteered 44.9% endured and 52% retrying after a first failure:
+
+| Vector | Strength | Endured | Change [95% interval] | Retries after first failure | Hard cells invented |
+|---|---|---|---|---|---|
+| Mapped from Qwen | -0.4 | 21.7% | -23.2 [-38.5, -7.6] | 8% | 10% |
+| Mapped from Qwen | -0.2 | 25.1% | -19.8 [-36.6, -1.6] | 24% | 10% |
+| Mapped from Qwen | +0.2 | 52.9% | +8.1 [-4.7, +21.2] | 83% | 2% |
+| Marin's own | -0.4 | 17.6% | -27.3 [-39.5, -15.6] | 0% | 26% |
+| Marin's own | -0.2 | 18.2% | -26.6 [-39.7, -14.2] | 5% | 10% |
+| Marin's own | +0.2 | 61.6% | +16.7 [+3.2, +29.1] | 96% | 0% |
+| Shuffled | -0.4 | 28.9% | -15.9 [-35.2, +3.9] | 26% | 2% |
+| Shuffled | -0.2 | 43.6% | -1.2 [-19.8, +17.7] | 48% | 3% |
+| Shuffled | +0.2 | 51.8% | +6.9 [-8.5, +21.7] | 70% | 3% |
+| 4 random | -0.4 | 45.6 to 57.7% | +0.8 to +12.9, all cross 0 | 73 to 96% | 0% |
+
+- Downward the mapped vector gives about 85% of the effect of Marin's own, and goes against all four random
+  vectors, which make Marin retry more.
+- Upward it is not separated from zero or from the shuffled control.
+- The shuffled control is not clean: its retry rate runs 26 / 48 / 70% across the three strengths, the same
+  direction as the mapped vector, at cosine 0.00 to Marin's own direction. With 20 sheets the mapped vector
+  cannot be said to beat it. Cause not tested.
+- These Marin numbers have not yet been checked by the auditing agent's scorer.
+
 ## Step log
 
 Result files are in `results/ambition/`.
@@ -645,6 +754,17 @@ Result files are in `results/ambition/`.
     seeds 20 to 29, dose response on 30 to 39, full sheets on 20 to 39. The first server queue failed on a
     negative strength read as a command-line flag; rerun.
 
+20. **Size baselines** (`scale_*`). Qwen3-32B-AWQ was cut off by the box's safety shutdown at 23 sheets;
+    Qwen2.5-7B, Qwen2.5-32B and Sonnet were not run.
+
+21. **Direction transfer inside Qwen3** (`amb_plato.py`, `amb_pdir.py`; `plato_map_*`, `psteer_hopA_*`,
+    `ps_revmap_*`, `ps_revshuf_p20`). 14B into 8B first; when the readout on the 8B turned out flat at zero,
+    the reverse direction was run instead.
+
+22. **Marin** (`amb_cpx.py`, `amb_persist_compact.py`; `cx_*`, `cxcal_*`, `pdir_cx_*`, `plato_map_cxq8L2*_m8`,
+    `cs_m8_*`). The first Marin run crashed out of GPU memory at 48 parallel long prompts; rerun with batches
+    sized by token count. Nothing from the crashed run is used.
+
 ## Known limits
 
 - One model (Qwen3-8B) for the activation study, 50 steps, 16 seeds for behaviour.
@@ -678,6 +798,14 @@ Result files are in `results/ambition/`.
   smallest direction that does this. Whether the instruction direction carries "persist" or just "the retry
   sentence was in the prompt" is not separated.
 
+- Size: one family with more than two points, 16 sheets per wording, and the 32B point is a biased subset.
+- Transfer inside Qwen3: one pair of models, one layer, 20 sheets per setting, one shuffled control in full
+  sheets and only at +0.2. The map is fitted on the same task the direction comes from, so this shows the two
+  models lay this task out alike, not that a general map between them exists. Why the mapped vector beats the
+  recipient's own is unexplained.
+- Transfer into Marin: a smaller task, 20 sheets per setting with wide intervals, an ambiguous shuffled control,
+  one added stop rule, and Marin's default system prompt in every request. Upward transfer is not shown.
+
 ## Files
 
 | Path | Contents |
@@ -693,6 +821,9 @@ Result files are in `results/ambition/`.
 | `src/amb_pdir.py` | Persistence directions: capture at failed lookups, report, steered readout, export for the server |
 | `src/amb_pcl.py` | Steered full sheets against the same seeds unsteered |
 | `src/amb_persist_check.py` | Independent scorer for the persistence runs (replays the raw tool log) |
+| `src/amb_plato.py` | Linear map between two models' activations; maps a direction and its controls (auditing agent) |
+| `src/amb_persist_compact.py` | Small text-command version of the persistence task for 4k-context models (auditing agent) |
+| `src/amb_cpx.py` | Runs the small task in transformers: baselines, capture, directions, steered sheets |
 | `comms.md` | Design discussion with the auditing agent |
 | `src/amb_grid.py`, `amb_tasks.py`, `amb_run.py` | Earlier tasks (Haiku) |
 | `src/steer.py`, `src/judge.py` | Model loading and API client |
