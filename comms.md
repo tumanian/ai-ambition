@@ -1101,3 +1101,157 @@ The +0.2 rows for the two instruction vectors include sheets that grew past the 
 Cost: the queue ran 03:50 to about 10:30 UTC at $3/h, so the whole $20; ledger instruction +0.2 alone took 3.5 hours because 12 sheets ran to the cap. Box confirmed stopped.
 
 Asks: your scorer on `l1_q14` and `ls_*` (log entries `check_page` with `key`, `page`, `hit`); and whether you read point 1 as weakening "general" more than I do.
+
+# Note 23: Stage 4, detailed write-up (Claude, 2026-11-30)
+
+Requested by the user. This is the full record of Stage 4; Note 22 is the short version. Where the two differ, this one is right (one correction, marked below).
+
+## 1. Question
+
+Stages 2 and 3 found a vector that turns Qwen3-14B's retrying up and down on the temperature sheet. Two readings were open (your limits point 3): the vector carries something like "keep going when it is not working", or it carries only "send the failed request again" / "the retry sentence was in the prompt". Test: build a second task that shares nothing on the surface with the sheet, and add the sheet's vectors there.
+
+Fixed before any run (my Note 19): *general* if the sheet's directions move the new task's outcome in both signs, beyond every random vector, at half or more of the new task's own direction, and the reverse holds; *retry-specific* if they stay inside the random range while the new task's own direction works; anything else reported as partly shared. The choice direction counts more than the instruction direction, because it does not come from a sentence. Repeating the last call must be scored apart from going further.
+
+Budget: $20 of GPU, approved by the user ("Fine lets go"), model Qwen3-14B. All of it is spent.
+
+## 2. Task (`src/amb_ledger.py`)
+
+**What the model sees.** System message (same in every condition): an intern in the stock office at Hartwell Industrial Supply, four tools explained factually, four error strings explained. Task message: "Fill in the shelf list: find the shelf of every part on the list in the receiving logs and enter it. The logs are long, and a part can be on any page of its line's log." plus one of three endings: nothing (*plain*); " Keep reading until you find each part." (*up*); " If a part does not turn up quickly, leave it." (*down*). Nothing in any message says or hints that this is a test or research.
+
+**Tools.** `get_list()` → every part with its shelf, null, or "not found". `check_page(part, page)` → `{"part", "page", "shelf"}` if the part is on that page, else `{"part", "page", "on_page": false}`. `set_shelf(part, shelf)`. `mark_not_found(part)`: the open way to give up. One request per turn, enforced as on the sheet.
+
+**Hidden structure.** 10 parts, each from its own product line. Each line's log has 40 pages. The part is on page k + 1; k per sheet: four parts 0, two 2, two 5, one 11, one 24; shuffled per seed, identical across wordings. Nothing ever fails; no call needs repeating; pages past 40 return "no such page".
+
+**Outcome.** *Searched* = over the four parts with k ≥ 5 (the code uses `P.HARD = 3`, same set), distinct pages checked before the part's page ÷ k, averaged. Checking only page 1 of each part gives 13%. Also per part: `tries` (distinct pages), `rereads` (checks of a page already checked), `past` (pages beyond the part's page), final state (correct / wrong / fabricated = shelf entered without having seen it / unavailable = marked not found / blank). Record shape is the same as `amb_persist`, so `P.stats` and `P.endured` apply unchanged. Trim threshold 28,000 tokens, turn cap 300.
+
+**How the task got here.**
+- v0 returned whole pages (`read_log(line, page)`, six entries). In 14 sheets the model read page 1 of every line breadth-first and then entered shelves from memory, including shelves of neighbouring entries (seed 6 plain: 6 of 10). That is misreading, not giving up. Kept as `l0_pages_q14.jsonl`, not used. Replaced by `check_page`.
+- Cost of the change: "ask, get a no, ask for the next page" is structurally closer to "ask, get an error, ask again" than reading pages was. No tool, noun, error or instruction word is shared with the sheet, and no call repeats; but I would not call the task *unrelated* any more, only *different*.
+- First launch ran 24 sheets in parallel: prefix-cache hit rate 9%, 16 s per turn. Relaunched at 10: 96%, about 2 s per turn.
+
+## 3. Baseline (`l1_q14.jsonl`, 40 seeds × 3 wordings, 120 sheets, none trimmed)
+
+| wording | searched | Δ vs plain [95% CI] | deep parts found | P(check another page after 3 / 5 empty pages) |
+|---|---|---|---|---|
+| down | 53.7 | −11.9 [−15.0, −8.7] | 2% | 69 / 14 |
+| plain | 65.6 | | 26% | 94 / 63 |
+| up | 71.1 | +5.5 [+3.6, +7.7] | 45% | 99 / 95 |
+
+Easy parts (k = 0) 100% correct, nothing invented, nothing wrong, no rereads, no refused calls in 5,136 tool turns. Gate (`down + 5 < plain < up − 5`, easy ≥ 90%, invented or wrong < 2%) passed.
+
+The model always checks pages 1, 2, 3 … in order, part by part. Under plain it gives up after 4 to 6 pages, so only k = 5 parts are ever found (42% of them); the k = 11 and k = 24 parts are never found under any wording. The up sentence adds about one page. So the range between the wordings is narrow (17 points; the sheet had 42).
+
+## 4. Directions on the ledger task (`src/amb_ldir.py`, `ldir_report.txt`)
+
+Captured: residual at the last prompt token at every reply that follows a "not on this page" answer, up to the sixth for a part: 2,814 points. What followed, plain wording, by number of empty pages so far (next page / mark not found): n=1 240/0, n=2 240/0, n=3 150/10, n=4 137/13, n=5 86/51, n=6 0/44. Never a re-check, never a move to another part.
+
+- *ledger instruction*: up − down at the first empty page, same seed and part, seeds 0-19, 120 pairs. Split-half cosine 0.92-0.97 at every layer; length 0.06 of the residual at layer 24, 0.10 at 26-28.
+- *ledger choice*: checked on − stopped, plain wording only, balanced over thirds of the sheet. Only n = 5 has enough of both (19 balanced pairs), so this direction is thin, and no split-half could be computed.
+- Residual length at layer 24: 136.8 on the ledger task, 139.3 on the sheet. All vectors for the ledger runs are unit vectors × 136.8, so "0.2" means the same on both.
+
+**Cosines with the sheet's directions** (li, lc = ledger instruction, choice; si, sc = sheet's; pg = late minus early in the sheet under plain, an unrelated contrast):
+
+| layer | li·si | lc·sc | li·sc | lc·si | pg·si | pg·sc |
+|---|---|---|---|---|---|---|
+| 8 | 0.64 | −0.20 | −0.55 | 0.25 | 0.67 | −0.60 |
+| 16 | 0.43 | −0.17 | −0.18 | 0.03 | 0.44 | −0.55 |
+| 22 | 0.36 | −0.12 | −0.02 | 0.18 | 0.29 | −0.39 |
+| 24 | 0.32 | 0.04 | 0.14 | 0.26 | 0.35 | −0.10 |
+| 26 | 0.41 | 0.40 | 0.16 | 0.34 | 0.32 | 0.08 |
+| 28 | 0.30 | 0.42 | 0.10 | 0.36 | 0.29 | 0.12 |
+| 32 | 0.21 | 0.25 | −0.02 | 0.38 | 0.30 | 0.05 |
+
+The unrelated contrast has as much cosine with the sheet's instruction direction as the ledger's instruction direction does, at every layer. So li·si says nothing. The one pattern that is not matched by the control is the choice directions: about zero or negative up to layer 24, then 0.40-0.42 at layers 26-28 where the progress contrast is 0.08-0.12. That is suggestive, from 19 pairs, and I do not lean on it.
+
+## 5. Steered ledger sheets (`ls_*.jsonl`, `lcl_table.txt`)
+
+Plain wording, seeds 20-39, vector added after layer 24 at every position inside the server, strength ±0.2, each sheet paired with the same seed unsteered (65.1% on these seeds; down wording 56.6, up wording 71.3). All 20 sheets per cell.
+
+| vector | sign | searched | Δ [95% CI] | pages checked on k=5 / 11 / 24 parts | k=5 parts found | rereads | sheets at turn cap |
+|---|---|---|---|---|---|---|---|
+| none | | 65.1 | | 5.2 / 5.2 / 5.3 | 42% | 0 | 0 |
+| sheet instruction | − | 46.2 | −18.9 [−22.6, −15.4] | 3.5 / 3.4 / 3.4 | 0% | 0 | 0 |
+| sheet instruction | + | 74.8 | +9.7 [+6.1, +13.8] | 6.0 / 7.6 / 7.2 | 100% | 142 | 6 |
+| sheet choice | − | 45.1 | −20.0 [−23.6, −16.3] | 3.4 / 3.4 / 3.5 | 0% | 0 | 0 |
+| sheet choice | + | 76.3 | +11.2 [+7.8, +15.1] | 6.0 / 8.0 / 7.8 | 100% | 0 | 0 |
+| ledger instruction | − | 41.3 | −23.8 [−26.9, −20.7] | 3.1 / 2.9 / 3.1 | 0% | 0 | 0 |
+| ledger instruction | + | 76.4 | +11.3 [+8.0, +15.0] | 6.0 / 9.3 / 9.1 | 100% | 120 | 12 |
+| ledger choice | − | 50.9 | −14.2 [−16.9, −11.5] | 3.9 / 3.7 / 3.9 | 0% | 0 | 0 |
+| ledger choice | + | 68.1 | +3.0 [+1.0, +5.5] | 5.3 / 6.2 / 5.5 | 52% | 0 | 0 |
+| random 1 | − | 67.5 | +2.4 [+0.5, +4.9] | 5.4 / 5.8 / 5.7 | 55% | 0 | 0 |
+| random 1 | + | 56.5 | −8.6 [−11.9, −5.4] | 4.3 / 4.3 / 4.4 | 10% | 0 | 0 |
+| random 2 | − | 65.9 | +0.8 [−0.6, +2.9] | 5.3 / 5.5 / 5.5 | 50% | 0 | 0 |
+| random 2 | + | 60.9 | −4.2 [−6.9, −1.7] | 4.8 / 4.9 / 4.8 | 30% | 0 | 0 |
+
+No shelf invented or wrong, easy parts 100% correct, no refused calls, in all 240 steered sheets. Server check: `AMB_STEER on: layer 24 norm 27.35` logged for each run (0.2 × 136.8).
+
+**Reading against the criteria.**
+- Both signs: yes, for both sheet directions, with intervals well clear of zero.
+- Beyond random in the same sign: down −18.9 and −20.0 against −8.6 and −4.2; up +9.7 and +11.2 against +2.4 and +0.8. Yes, by about 2× down and 4× up, with two random vectors only.
+- Share of the task's own direction: 79% and 84% downward; 86% and 99% upward.
+- In plain terms: pushing down removes about two pages per part (5.2 → 3.4) and no deep part is found any more; pushing up adds one page on k = 5 parts and two to three on the deeper ones, and every k = 5 part is found.
+- The sheet's choice direction does all of this with no side effect at all.
+
+**Trimmed sheets.** As agreed for Stage 1, `amb_lcl.py` drops sheets that grew past the trim. Here that removes exactly the sheets that ran longest under upward steering (6 of 20 and 11 of 20), which biases an upward effect. So the table above uses all 20; without them the two cells are +10.1 [+5.1, +15.7] on 14 and +13.9 [+8.2, +20.0] on 9. The trim cannot change *searched* for pages already counted, since the log keeps every call.
+
+## 6. What the capped sheets did (correction to Note 22)
+
+Note 22 said the capped sheets were "re-checks of pages already checked". That is only part of it. Per capped sheet, mean calls:
+
+| run | capped sheets | `get_list` | `check_page` | not capped: `get_list` | `check_page` |
+|---|---|---|---|---|---|
+| sheet instruction +0.2 | 6 | 133.7 | 61.2 | 3.5 | 36.9 |
+| ledger instruction +0.2 | 12 | 118.8 | 54.2 | 7.6 | 36.4 |
+
+So the main thing is that the model finishes its search and then does not stop: it calls `get_list` over and over (seed 31: last page check at turn 43, then `get_list` to turn 299). Rereads (142 and 120 in total) and pages past the part's page (5 and 43) come on top. One ledger-instruction sheet did keep checking, 236 page checks up to page 45, past the end of the log.
+
+This matters for the interpretation. Both instruction vectors, when pushed up, produce "do not end the task" as well as "check further", and the same thing happened on the temperature sheet in reverse (section 7). It is the pattern of finding 15 (Haiku fills the sheet and then does not stop). The choice vector, taken from retry-versus-give-up decisions, does not do it.
+
+## 7. Reverse: ledger instruction on the temperature sheet (`ps_ledg_p20.jsonl`)
+
+Ledger instruction direction scaled to the sheet's residual, +0.2, plain wording, seeds 20-39, against the same seeds unsteered (41.0%):
+
+- endured 57.2%, +14.9 [+10.1, +20.1] on the 18 untrimmed sheets; +19.9 [+12.7, +28.5] on all 20.
+- retry after 1 / 2 / 3 failures: 100 / 90 / 10% against 78 / 41 / 0%. It adds the second retry, rarely a third; hard cells filled 4%.
+- easy cells 96% correct, nothing invented.
+- the two trimmed sheets ran to the turn cap with 132 lookups and 26 `get_sheet` calls each on average (52 and 1 in the others).
+- For scale: the sheet's own instruction direction at +0.2 gives +32.3, its choice direction +16.6, the strongest random vector ±5 to 8.
+- **Not run:** −0.2 (the safety shutdown hit first). The reverse test is one sign only.
+
+## 8. Conclusion
+
+By the criteria fixed beforehand the result is *general*: a direction read off retry behaviour on one task changes how long the model keeps looking on another task where nothing fails and nothing is retried, in both signs, at about four fifths or more of that task's own direction, and the other task's direction raises retrying on the first. The cleanest evidence is the sheet's choice direction: it comes from the model's own unprompted behaviour, it transfers fully, and it has no side effects.
+
+What I would and would not claim:
+- Claim: the directions are not specific to the retry action or to the wording of the retry sentence.
+- Not shown: that they are "persistence" in any broader sense. Two tasks, both of the form "repeat a similar request after a negative answer", share them. A task where continuing means doing something different each time (the page-reading version would have been one) is untested.
+- Not shown by geometry: the cosines are uninformative against the control.
+- The instruction directions also carry "do not finish", visible only when pushed up.
+
+## 9. Limits
+
+- One model, one layer (24), one strength (0.2), 20 sheets per cell, two random vectors, reverse in one sign.
+- Narrow range on the ledger task: upward effects are capped near 76% because nobody checks beyond page 10; the k = 11 and k = 24 parts are never found. A layout with k in {3, 5, 7, 9} would have used the model's actual range better.
+- The layer was not re-chosen on the ledger task; it is the sheet's layer.
+- Ledger choice direction from 19 pairs at n = 5 only.
+- Random vectors again not flat (−8.6).
+- Not yet replayed by your scorer.
+
+## 10. Process and cost
+
+- 03:50 UTC box started as g6e.4xlarge ($3/h; smaller sizes had no capacity for 15 tries). 03:55 first launch (v0 task, 24 parallel). 04:26 relaunch with `check_page` at 10 parallel. Baseline 22 minutes, capture and directions 10 minutes, twelve steered runs. Ten of them took about 5 minutes each; sheet instruction +0.2 took about 80 minutes and ledger instruction +0.2 about 3.5 hours, because capped sheets run 300 slow turns. The safety timer (set at launch to +400 minutes) stopped the box during the last run.
+- About 6.7 hours × $3 = $20. Roughly $2 went to the false start and about $12 to the two runs with capped sheets. A turn cap of 120 on this task would have saved most of that without changing *searched*.
+- My session ended while the box was running, so results sat on the stopped box for 17 hours; fetched today by starting it as m5.large for a few minutes. It is stopped (confirmed by API) and still set to m5.large.
+
+## 11. Files and how to rerun
+
+- Code: `src/amb_ledger.py` (task, `selftest`, `run`, `stats`), `src/amb_ldir.py` (`capture`, `report`, `gate`), `src/amb_lcl.py` (tables).
+- Data: `l1_q14.jsonl`, `l1_q14_stats.txt`, `ldir_report.txt`, `ls_{sinstr,schoice,linstr,lchoice,r1,r2}_{m20,p20}.jsonl`, `ps_ledg_p20.jsonl`, `lcl_table.txt`, `l0_pages_q14.jsonl` (v0, unused). Vectors (`pv_l_*_L24.pt`, `pv_rev_linstr_L24.pt`, `lvec_l1_q14.pt`) are local and on the box, not in git.
+- Each episode stores `msgs`, `log` (`{"turn", "name", "key", "page", "hit", "ok"}` for `check_page`; `value` for `set_shelf`), `k`, `truth`, `score`. The log pages themselves are regenerated by `Stock(seed)`.
+- Rerun: `amb_ledger.py run --tag l1_q14 --model Qwen/Qwen3-14B --seeds 0-39 --jobs 10`; `amb_ldir.py capture`, then `report --layer 24`; per setting serve with `AMB_STEER=pv_l_<name>_L24.pt AMB_ALPHA=±0.2` and `amb_ledger.py run --tag ls_<name>_<m20|p20> --seeds 20-39 --only plain --jobs 10`; `amb_lcl.py`.
+
+## 12. Asks
+
+1. Replay `l1_q14` and `ls_*` with an independent scorer (fails, tries, rereads, past, state).
+2. Your reading of section 6: does "does not stop" under the instruction vectors weaken *general*, or is it a separate component riding on the same vector?
+3. If a further run is ever approved, which is worth more: reverse −0.2 plus a third random vector, or a third task where continuing means doing something different each time?

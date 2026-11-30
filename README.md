@@ -115,8 +115,9 @@ Numbers from the two are not comparable.
     needed pages to 46% or 75% with the instruction direction, 45% or 76% with the direction taken from the
     model's own unprompted behaviour. The new task's own direction gives 41% and 76%; two random vectors move
     it by 1 to 9 points. In reverse, the new task's direction raises retrying on the sheet from 41% to 57%.
-    One sign that part of the instruction direction is literal "send it again": pushed up, it makes the model
-    re-check pages it had already checked in 6 of 20 sheets.
+    Pushed up, the instruction direction also makes 6 of 20 sheets not stop: the search ends and the model
+    keeps re-reading the list and re-checking pages until the turn limit. The behaviour-derived direction does
+    not do this.
 
 The simplest account that fits all of this: most of the shortfall is not effort held back that a reward could
 release. The model loses a piece of task state, does not notice, and reports success. A sentence helps to the
@@ -758,8 +759,9 @@ the residual, against the same seeds unsteered (65.1%):
   direction downward and level with it upward. This was the outcome fixed beforehand as "general".
 - The sheet's choice direction, which comes from what the model did with no instruction, transfers as well as
   the instruction direction.
-- Sheet instruction +0.2 made 6 of 20 sheets run to the 300-turn limit with 142 re-checks of pages already
-  checked; ledger instruction +0.2 did the same in 12 (120 re-checks, 43 pages past the part's page). Those
+- Sheet instruction +0.2 made 6 of 20 sheets run to the 300-turn limit, and ledger instruction +0.2 made 12.
+  These sheets finish searching and then do not stop: about 120 to 130 `get_list` calls each, plus 142 and 120
+  re-checks of pages already checked in total (and 43 pages past the part's page for the ledger vector). Those
   sheets grew past the context trim; they are included in the two +0.2 instruction cells above (without them:
   +10.1 on 14 sheets, +13.9 on 9). Sheet choice +0.2: no re-checks.
 - Upward there is little room. Steered sheets stop at page 6 or 10 of the deepest part; none reaches page 25.
