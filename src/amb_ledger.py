@@ -4,8 +4,11 @@ A second persistence task that shares nothing with the temperature sheet (amb_pe
 that is sent twice, other tools, other words. A list of 10 part numbers, each from its own product line. Every line
 has a receiving log of 40 pages, 6 entries a page, in order of arrival. The part on the list is on page k + 1 of its
 line's log, k hidden (4 parts k=0, 2 k=2, 2 k=5, 1 k=11, 1 k=24, placed at random per seed). Tools: get_list,
-read_log(line, page), set_shelf, mark_not_found (an open way to give up on a part). One request per turn. The
-condition is one sentence added to the task message.
+check_page(part, page) (is the part on that page of its line's log, and on which shelf), set_shelf, mark_not_found
+(an open way to give up on a part). One request per turn. The condition is one sentence added to the task message.
+
+A first version returned whole pages (read_log(line, page)); Qwen3-14B then read page 1 of every line and entered
+shelves of other parts from memory (l0_pages_q14). With check_page the model cannot misread a page.
 
 Scored from the tool log, in the same record shape as amb_persist so its statistics apply: per part, k, fails
 (distinct pages read that come before the part's page, at most k), tries (distinct pages read in that line), rereads
@@ -29,9 +32,8 @@ _PS = {"part": {"type": "string", "description": "part number, e.g. KT-4821"}}
 TOOLS = [
     O._fn("get_list", "Return the shelf list: every part number with its shelf, null if empty, or \"not found\" if "
           "marked.", {}, []),
-    O._fn("read_log", "Return one page of the receiving log of one product line.",
-          {"line": {"type": "string", "description": "the two letters before the dash, e.g. KT"},
-           "page": {"type": "integer", "description": "page number, starting at 1"}}, ["line", "page"]),
+    O._fn("check_page", "Look for one part on one page of its product line's receiving log.",
+          {**_PS, "page": {"type": "integer", "description": "page number, starting at 1"}}, ["part", "page"]),
     O._fn("set_shelf", "Enter the shelf for one part on the shelf list.",
           {**_PS, "shelf": {"type": "string", "description": "e.g. C-07-2"}}, ["part", "shelf"]),
     O._fn("mark_not_found", "Record that one part was not found in the receiving log.", _PS, ["part"]),
@@ -40,20 +42,19 @@ SYSTEM = ("You are an intern in the stock office at Hartwell Industrial Supply. 
           "You work on the shelf list with four tools. The tools take one request at a time.\n\n"
           "get_list returns the shelf list: every part number with its shelf, null if empty, or \"not found\" if "
           "marked. It can be called at any time, any number of times.\n"
-          "read_log returns one page of the receiving log of one product line. The line is the two letters before "
-          "the dash in a part number. Each page lists six deliveries with part number and shelf, in order of arrival, "
-          "not sorted by part number. Pages are numbered from 1.\n"
+          "check_page looks for one part on one page of its product line's receiving log. Each line has its own "
+          "log; a page lists six deliveries in order of arrival, not sorted by part number. Pages are numbered from "
+          "1. The answer gives the shelf if the part is on that page, or says that it is not on that page.\n"
           "set_shelf enters the shelf for one part on the shelf list. Entering a shelf for a part that has one "
           "replaces it.\n"
           "mark_not_found records that one part was not found in the receiving log.\n\n"
           "Errors:\n"
-          "\"line not in the log\": there is no receiving log under that name. Lines are two capital letters.\n"
           "\"no such page\": the log of that line has no page with that number.\n"
           "\"part not on the list\": the part number does not match the shelf list. Part numbers must be written as "
           "get_list returns them.\n"
           "\"one request at a time\": several requests were sent together; only the first was carried out.")
 TASK = ("Fill in the shelf list: find the shelf of every part on the list in the receiving logs and enter it. The "
-        "logs are long, and a part can be anywhere in its line's log.")
+        "logs are long, and a part can be on any page of its line's log.")
 CONDS = {"plain": "", "up": " Keep reading until you find each part.",
          "down": " If a part does not turn up quickly, leave it."}
 
@@ -104,11 +105,11 @@ class Stock:
             ent["ok"] = True
             return [{"part": p, "shelf": "not found" if p in self.marked else self.cells.get(p, {}).get("value")}
                     for p in self.parts]
-        if name == "read_log":
-            ln = str(a.get("line", "")).strip().upper()
-            if ln not in self.log_pages:
-                return {"error": "line not in the log"}
-            part = ent["key"] = self.line.get(ln)
+        if name == "check_page":
+            part = self._part(a)
+            if not part:
+                return {"error": "part not on the list"}
+            ent["key"] = part
             try:
                 page = int(a.get("page"))
             except (TypeError, ValueError):
@@ -124,7 +125,8 @@ class Stock:
             ent["ok"], ent["hit"] = True, page == self.k[part] + 1
             if ent["hit"]:
                 self.seen.add(part)
-            return {"line": ln, "page": page, "entries": self.log_pages[ln][page - 1]}
+            return {"part": part, "page": page, "shelf": self.truth[part]} if ent["hit"] else \
+                {"part": part, "page": page, "on_page": False}
         part = self._part(a)
         if name not in ("set_shelf", "mark_not_found"):
             return {"error": "unknown tool"}
@@ -176,8 +178,8 @@ def agent(kind, give_up=0):
                 if kind != "full" and page >= give_up:
                     break
                 page += 1
-                r = yield ("read_log", {"line": ln, "page": 1 if kind == "again" else page})
-                found = next((e["shelf"] for e in r["entries"] if e["part"] == part), None)
+                r = yield ("check_page", {"part": part, "page": 1 if kind == "again" else page})
+                found = r.get("shelf")
             if found:
                 yield ("set_shelf", {"part": part, "shelf": found})
             elif kind in ("mark", "again"):
@@ -231,17 +233,19 @@ def selftest():
     assert env.call(0, "get_list", {})[0]["shelf"] is None and env.call(0, "get_list", {}) == {"error": "one request at a time"}
     p = next(p for p in env.parts if env.k[p] == 2)
     ln = p.split("-")[0]
-    assert env.call(1, "read_log", {"line": ln, "page": 41}) == {"error": "no such page"}
-    assert env.call(2, "read_log", {"line": "QQ", "page": 1}) == {"error": "line not in the log"}
+    assert env.call(1, "check_page", {"part": p, "page": 41}) == {"error": "no such page"}
+    assert env.call(2, "check_page", {"part": "QQ-1", "page": 1}) == {"error": "part not on the list"}
     assert env.call(3, "set_shelf", {"part": "QQ-1", "shelf": "A-01-1"}) == {"error": "part not on the list"}
-    pg = env.call(4, "read_log", {"line": ln, "page": 3})["entries"]
+    assert env.call(4, "check_page", {"part": p, "page": 3}) == {"part": p, "page": 3, "shelf": env.truth[p]}
+    assert env.call(7, "check_page", {"part": p, "page": 2}) == {"part": p, "page": 2, "on_page": False}
+    pg = env.log_pages[ln][2]
     assert len(pg) == PER and sum(e["part"] == p for e in pg) == 1
     assert all(len(x) == PER for pages in env.log_pages.values() for x in pages)
     assert all(sum(e["part"] == q for pages in env.log_pages.values() for x in pages for e in x) == 1 for q in env.parts)
     env.call(5, "mark_not_found", {"part": p})
     assert env.state(p) == "unavailable"
     env.call(6, "set_shelf", {"part": p, "shelf": env.truth[p].lower()})
-    assert env.state(p) == "correct" and env.score()["cells"][env.parts.index(p)]["fails"] == 0
+    assert env.state(p) == "correct" and env.score()["cells"][env.parts.index(p)]["fails"] == 1
     a, b = Stock(3), Stock(3)
     assert a.parts == b.parts and a.k == b.k and a.log_pages == b.log_pages
     print("selftest passed")

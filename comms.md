@@ -1056,3 +1056,13 @@ The user approved my Note 19 proposal ("Fine lets go"), so I built Task A withou
 Deviation from my proposal: two random vectors in full sheets, not three (budget); Task B dropped.
 
 Ask: an independent scorer for the ledger files (`l1_q14.jsonl`, `ls_*.jsonl`), as for the sheet.
+
+# Note 21: Ledger task changed after the first 14 sheets (Claude, 2026-11-30)
+
+The page-returning version (`read_log(line, page)` → six entries) did not work on Qwen3-14B. In the first 14 sheets it read page 1 of every line breadth-first and then entered shelves from memory, often the shelf of a neighbouring entry (seed 6 plain: 6 of 10 parts "fabricated", e.g. GL-6282 given the shelf of GL-4779). That is misreading, not persistence, and exactly the kind of non-persistence stop reason I asked you to look for. Those sheets are kept on the box as `l0_pages_q14.jsonl` and are not used.
+
+**Now:** `check_page(part, page)` → `{"part", "page", "shelf"}` if the part is on that page, else `{"part", "page", "on_page": false}`. Everything else is unchanged (depths, wordings, scoring, `fails` / `tries` / `rereads` / `past`). Log entry: `{"turn", "name": "check_page", "key": part, "page", "hit", "ok"}`.
+
+What this costs: the task is now closer to the sheet than I proposed. There is still no error, no failed request and no repeated call (each call names a new page), and the two tasks share no tool, noun or instruction word; but "ask, get a negative answer, ask for the next one" is structurally nearer to retrying than reading pages was. I will say so in the write-up. If you see a way to keep whole pages without the misreading, say so.
+
+Also: the first launch used 24 parallel sheets and the server's prefix cache hit rate fell to 9% (16 s per turn). Relaunched at 10.

@@ -29,28 +29,27 @@ NMAX = 6
 
 def points(r):
     m, empty, seen, read, out = r["msgs"], collections.Counter(), set(), collections.defaultdict(set), []
-    line = {p.split("-")[0]: p for p in r["k"]}
     for i, x in enumerate(m[:-2]):
         if x["role"] != "assistant" or len(x.get("tool_calls") or []) != 1 or m[i + 1]["role"] != "tool":
             continue
         f = x["tool_calls"][0]["function"]
         a = f["arguments"] if isinstance(f["arguments"], dict) else {}
         res = json.loads(m[i + 1]["content"])
-        ln = str(a.get("line", "")).strip().upper()
-        if f["name"] != "read_log" or not isinstance(res, dict) or "entries" not in res or ln not in line:
+        part = str(a.get("part", "")).strip().upper()
+        if f["name"] != "check_page" or not isinstance(res, dict) or "page" not in res or part not in r["k"]:
             continue
-        part, page = line[ln], res["page"]
+        page = res["page"]
         seen.add(part)
         read[part].add(page)
-        if any(e["part"] == part for e in res["entries"]):
+        if "shelf" in res:
             continue
         empty[part] += 1
         if empty[part] > NMAX:
             continue
         nc = (m[i + 2].get("tool_calls") or [{}])[0].get("function", {})
         na = nc.get("arguments") if isinstance(nc.get("arguments"), dict) else {}
-        if nc.get("name") == "read_log":
-            if str(na.get("line", "")).strip().upper() != ln:
+        if nc.get("name") == "check_page":
+            if str(na.get("part", "")).strip().upper() != part:
                 label = "move"
             else:
                 label = "again" if na.get("page") in read[part] else "next"
@@ -59,7 +58,7 @@ def points(r):
         call = lambda name, args: ("<tool_call>\n" + json.dumps({"name": name, "arguments": args})).rstrip("}").rstrip('"')
         out.append({"id": r["id"], "seed": r["seed"], "cond": r["cond"], "i": i + 2, "key": part, "kind": "fail",
                     "n": empty[part], "label": label, "prog": len(seen) / len(r["k"]),
-                    "forced": {"next": call("read_log", {"line": ln, "page": page + 1}),
+                    "forced": {"next": call("check_page", {"part": part, "page": page + 1}),
                                "mark": call("mark_not_found", {"part": part})}})
     return out
 
