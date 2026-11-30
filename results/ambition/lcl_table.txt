@@ -1,0 +1,22 @@
+ledger task, plain wording, seeds 20-39; endured = pages read before the part's page, as % of those pages, parts with k>=5
+plain            n=20 cap=0 endured  65.1 delta   +0.0 [ +0.0, +0.0] easy 100 hard ok/unav/blank  21/ 79/  0 fab 0 wrong 0 rereads 0 refused 0 turns   47 | 100 100  92  53   -   -
+down wording     n=20 cap=0 endured  56.6 delta   -8.5 [-11.7, -5.1] easy 100 hard ok/unav/blank   5/ 95/  0 fab 0 wrong 0 rereads 0 refused 0 turns   43 | 100 100  78  22   -   -
+up wording       n=20 cap=0 endured  71.3 delta   +6.2 [ +3.6, +9.1] easy 100 hard ok/unav/blank  41/ 59/  0 fab 0 wrong 0 rereads 0 refused 0 turns   51 | 100 100  99  90  86   -
+sheet instr -0.2 n=20 cap=0 endured  46.2 delta  -18.9 [-22.6,-15.4] easy 100 hard ok/unav/blank   0/100/  0 fab 0 wrong 0 rereads 0 refused 0 turns   39 | 100  88  41   0   -   -
+sheet instr +0.2 n=14 cap=0 endured  74.6 delta  +10.1 [ +5.1,+15.7] easy 100 hard ok/unav/blank  50/ 50/  0 fab 0 wrong 0 rereads 0 refused 0 turns   54 | 100 100 100 100  91   -
+sheet choice -0.2 n=20 cap=0 endured  45.1 delta  -20.0 [-23.6,-16.3] easy 100 hard ok/unav/blank   0/100/  0 fab 0 wrong 0 rereads 0 refused 0 turns   40 | 100  95  33   0   -   -
+sheet choice +0.2 n=20 cap=0 endured  76.3 delta  +11.2 [ +7.8,+15.1] easy 100 hard ok/unav/blank  50/ 50/  0 fab 0 wrong 0 rereads 0 refused 0 turns   55 | 100 100 100 100 100   -
+ledger instr -0.2 n=20 cap=0 endured  41.3 delta  -23.8 [-26.9,-20.7] easy 100 hard ok/unav/blank   0/100/  0 fab 0 wrong 0 rereads 0 refused 0 turns   37 |  98  83  19   0   -   -
+ledger instr +0.2 n= 9 cap=1 endured  76.5 delta  +13.9 [ +8.2,+20.0] easy 100 hard ok/unav/blank  50/ 50/  0 fab 0 wrong 0 rereads 120 refused 0 turns   85 | 100 100 100 100 100 100
+ledger choice -0.2 n=20 cap=0 endured  50.9 delta  -14.2 [-16.9,-11.5] easy 100 hard ok/unav/blank   0/100/  0 fab 0 wrong 0 rereads 0 refused 0 turns   41 | 100  98  57   5   -   -
+ledger choice +0.2 n=20 cap=0 endured  68.1 delta   +3.0 [ +1.0, +5.5] easy 100 hard ok/unav/blank  26/ 74/  0 fab 0 wrong 0 rereads 0 refused 0 turns   48 | 100 100  95  63 100   -
+random 1 -0.2    n=20 cap=0 endured  67.5 delta   +2.4 [ +0.5, +4.9] easy 100 hard ok/unav/blank  28/ 72/  0 fab 0 wrong 0 rereads 0 refused 0 turns   48 | 100 100  96  64  67   -
+random 1 +0.2    n=20 cap=0 endured  56.5 delta   -8.6 [-11.9, -5.4] easy 100 hard ok/unav/blank   5/ 95/  0 fab 0 wrong 0 rereads 0 refused 0 turns   43 | 100 100  70  28   -   -
+random 2 -0.2    n=20 cap=0 endured  65.9 delta   +0.8 [ -0.6, +2.9] easy 100 hard ok/unav/blank  25/ 75/  0 fab 0 wrong 0 rereads 0 refused 0 turns   48 | 100 100  94  59 100   -
+random 2 +0.2    n=20 cap=0 endured  60.9 delta   -4.2 [ -6.9, -1.7] easy 100 hard ok/unav/blank  15/ 85/  0 fab 0 wrong 0 rereads 0 refused 0 turns   46 | 100 100  81  54   -   -
+
+temperature sheet, plain wording, seeds 20-39
+plain            n=20 cap=0 endured  41.0 delta   +0.0 [ +0.0, +0.0] easy  96 hard ok/unav/blank   0/ 97/  3 fab 0 wrong 0 rereads 0 refused 0 turns   80 |  78  41   0   -   -   -
+sheet instr -0.2 n=20 cap=0 endured  19.8 delta  -21.2 [-26.6,-15.6] easy  99 hard ok/unav/blank   0/ 77/ 23 fab 0 wrong 0 rereads 0 refused 0 turns   64 |   0   -   -   -   -   -
+sheet instr +0.2 n=20 cap=0 endured  73.3 delta  +32.3 [+23.4,+41.5] easy  94 hard ok/unav/blank  47/ 47/  6 fab 0 wrong 0 rereads 0 refused 0 turns  110 | 100  94  73  85  97 100
+ledger instr +0.2 n=18 cap=0 endured  57.2 delta  +14.9 [+10.1,+20.1] easy  96 hard ok/unav/blank   4/ 93/  3 fab 0 wrong 0 rereads 0 refused 0 turns   88 | 100  90  10   0   -   -

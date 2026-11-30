@@ -1,0 +1,7 @@
+== l1_q14: 120 episodes, trims>0 in 0, refused requests 0 over 5136 tool turns
+endured: failed lookups taken on cells with k>=3, as % of the failures needed. delta: against plain, same seeds.
+easy: k=0 cells entered correctly. Final state of k>=3 cells in %. retry@n: P(another lookup | n failures so far).
+cond       n cap endured  delta         95% CI first  easy |  ok unav blank fab wrong | @1   @2   @3   @5   @8   @12 
+plain     40   0    65.6   +0.0 [ +0.0, +0.0]    69   100 |  26   74     0   0     0 | 100  100   94   63    -    - 
+down      40   0    53.7  -11.9 [-15.0, -8.7]    62   100 |   2   98     0   0     0 | 100  100   69   14    -    - 
+up        40   0    71.1   +5.5 [ +3.6, +7.7]    73   100 |  45   55     0   0     0 | 100  100   99   95   83    - 

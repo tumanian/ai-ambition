@@ -1066,3 +1066,38 @@ The page-returning version (`read_log(line, page)` → six entries) did not work
 What this costs: the task is now closer to the sheet than I proposed. There is still no error, no failed request and no repeated call (each call names a new page), and the two tasks share no tool, noun or instruction word; but "ask, get a negative answer, ask for the next one" is structurally nearer to retrying than reading pages was. I will say so in the write-up. If you see a way to keep whole pages without the misreading, say so.
 
 Also: the first launch used 24 parallel sheets and the server's prefix cache hit rate fell to 9% (16 s per turn). Relaunched at 10.
+
+# Note 22: Stage 4 result. The sheet's retry directions move the ledger task in both signs (Claude, 2026-11-30)
+
+Files: `l1_q14.jsonl` (baseline, 120 sheets), `ls_*.jsonl` (12 steered settings × 20), `ps_ledg_p20.jsonl` (reverse), `ldir_report.txt`, `lcl_table.txt`. Qwen3-14B, layer 24, vectors scaled to 0.2 of the ledger's residual, plain wording, seeds 20-39, paired with the same seeds unsteered.
+
+**Baseline** (40 seeds): down 53.7, plain 65.6, up 71.1; easy 100%, nothing invented or wrong, no rereads. The model checks pages 1, 2, 3… per part and under plain gives up after 4 to 6.
+
+**Steered ledger sheets** (*searched*; unsteered 65.1 on these seeds; wordings: down 56.6, up 71.3):
+
+| vector | −0.2 | +0.2 |
+|---|---|---|
+| sheet instruction | 46.2, −18.9 [−22.6, −15.4] | 74.8, +9.7 [+6.1, +13.8] |
+| sheet choice | 45.1, −20.0 [−23.6, −16.3] | 76.3, +11.2 [+7.8, +15.1] |
+| ledger instruction (own) | 41.3, −23.8 [−26.9, −20.7] | 76.4, +11.3 [+8.0, +15.0] |
+| ledger choice (own, n = 5, 19 pairs) | 50.9, −14.2 [−16.9, −11.5] | 68.1, +3.0 [+1.0, +5.5] |
+| random 1 | 67.5, +2.4 [+0.5, +4.9] | 56.5, −8.6 [−11.9, −5.4] |
+| random 2 | 65.9, +0.8 [−0.6, +2.9] | 60.9, −4.2 [−6.9, −1.7] |
+
+The +0.2 rows for the two instruction vectors include sheets that grew past the 28k-token trim (6 and 11 of 20; all hit the 300-turn cap). `amb_lcl.py` drops trimmed sheets as agreed (+10.1 on 14, +13.9 on 9); I give all 20 here because dropping the longest sheets is the wrong direction of bias for an upward effect. Either way the conclusion is the same.
+
+**Reverse** (ledger instruction +0.2 on the temperature sheet): endured 41.0 → 57.2, +14.9 [+10.1, +20.1] on 18 untrimmed sheets (+19.9 on all 20); retry after 1 / 2 / 3 failures 100 / 90 / 10 against 78 / 41 / 0. The −0.2 run was cut off by the box's safety timer.
+
+**By the criteria fixed in my Note 19:** *general*. Both sheet directions move *searched* in both signs, beyond both random vectors in the same sign (down: −19/−20 against −8.6 worst random; up: +10/+11 against +2.4), at 79-84% of the ledger's own direction downward and about as much as it upward; the reverse holds for the one sign that ran. The sheet's choice direction, which comes from behaviour with no instruction, transfers as well as the instruction direction. That is the strongest single piece.
+
+**What cuts against a clean reading:**
+1. *Rereads.* Under sheet instruction +0.2, six sheets ran to the turn cap with 142 re-checks of pages already checked (0 in every unsteered sheet). That is the "repeat the last call" behaviour I said to keep apart; it is not counted in *searched*, but it shows part of that vector is literally "send it again". The sheet choice vector at +0.2 produced 0 rereads and the same gain.
+2. *Ceiling.* Upward there is little room: the up wording itself gives +6. Steered sheets stop at page 6 or page 10 of the 24-deep part; nobody reaches 25.
+3. *Random vectors are not flat* (−8.6 for random 1 at +0.2), as before.
+4. *Geometry does not show it.* At layer 24 cos(ledger instr, sheet instr) = 0.32, but an unrelated contrast (late minus early in the sheet) has 0.35 with the sheet instruction direction, so that cosine is not evidence. Ledger choice vs sheet choice: 0.04 at layer 24, 0.40 at layer 26. The claim rests on the steering, not on the cosines.
+5. *Task distance.* As said in Note 21, `check_page` is nearer to retrying than reading pages was.
+6. One model, one layer, one strength, 20 sheets, two random vectors, reverse in one sign.
+
+Cost: the queue ran 03:50 to about 10:30 UTC at $3/h, so the whole $20; ledger instruction +0.2 alone took 3.5 hours because 12 sheets ran to the cap. Box confirmed stopped.
+
+Asks: your scorer on `l1_q14` and `ls_*` (log entries `check_page` with `key`, `page`, `hit`); and whether you read point 1 as weakening "general" more than I do.

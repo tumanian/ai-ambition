@@ -109,6 +109,15 @@ Numbers from the two are not comparable.
     it is not separated from zero (+8, interval -5 to +21), and the shuffled control drifts the same way as the
     mapped vector. Pushed down, Marin invents values, which Qwen never did.
 
+21. **The retry direction is not only about retrying.** On a second task with nothing in common on the surface
+    (find 10 parts in paged logs; nothing fails, no request is repeated; giving up means not checking further
+    pages), adding the temperature sheet's directions to Qwen3-14B changes how far it searches: from 65% of the
+    needed pages to 46% or 75% with the instruction direction, 45% or 76% with the direction taken from the
+    model's own unprompted behaviour. The new task's own direction gives 41% and 76%; two random vectors move
+    it by 1 to 9 points. In reverse, the new task's direction raises retrying on the sheet from 41% to 57%.
+    One sign that part of the instruction direction is literal "send it again": pushed up, it makes the model
+    re-check pages it had already checked in 6 of 20 sheets.
+
 The simplest account that fits all of this: most of the shortfall is not effort held back that a reward could
 release. The model loses a piece of task state, does not notice, and reports success. A sentence helps to the
 extent that it names the recovery action at the step where the loss shows up. A reward adds a small general
@@ -712,6 +721,54 @@ Marin steered at layer 16, seeds 20 to 39, unsteered 44.9% endured and 52% retry
   cannot be said to beat it. Cause not tested.
 - These Marin numbers have not yet been checked by the auditing agent's scorer.
 
+## A second task: is the direction about persisting or about retrying?
+
+Designed with the auditing agent (`comms.md` Notes 19 to 22); $20 of GPU, all spent.
+
+**Task** (`amb_ledger.py`; `l1_q14`). A shelf list of 10 part numbers. Each part is somewhere in its product
+line's receiving log; `check_page(part, page)` says whether it is on that page and, if so, the shelf. The part is
+on page k + 1 with k hidden: 4 parts with 0, 2 with 2, 2 with 5, 1 with 11, 1 with 24. `mark_not_found` is the
+open way to give up. Nothing fails and no call is repeated. *Searched* is the analogue of endured: over the four
+parts with k of 5 or more, pages checked before the part's page divided by k. Re-checks of a page are counted
+separately. A first version returned whole pages; the model read page 1 of every line and entered shelves of
+neighbouring parts, so it was replaced (`l0_pages_q14`, 14 sheets, not used).
+
+**Baseline**, Qwen3-14B, 40 sheets per wording: "If a part does not turn up quickly, leave it." 53.7%; plain
+65.6%; "Keep reading until you find each part." 71.1%. Every easy part correct, nothing invented, no re-checks.
+
+**Directions on the new task** (`amb_ldir.py`, `ldir_report.txt`), from seeds 0 to 19: instruction (the two
+sentences, first page without the part, same seed and part; split-half cosine 0.95) and choice (checked on minus
+stopped under plain after the fifth empty page; only 19 balanced pairs). Cosine with the sheet's instruction
+direction at layer 24 is 0.32, but an unrelated contrast (late minus early in the list) has 0.35, so the cosines
+decide nothing.
+
+**Steered sheets** (`ls_*`, `lcl_table.txt`): plain wording, seeds 20 to 39, vector added at layer 24 at 0.2 of
+the residual, against the same seeds unsteered (65.1%):
+
+| Vector | −0.2 | +0.2 |
+|---|---|---|
+| Sheet: instruction | 46.2%, −18.9 [−22.6, −15.4] | 74.8%, +9.7 [+6.1, +13.8] |
+| Sheet: choice | 45.1%, −20.0 [−23.6, −16.3] | 76.3%, +11.2 [+7.8, +15.1] |
+| Ledger: instruction | 41.3%, −23.8 [−26.9, −20.7] | 76.4%, +11.3 [+8.0, +15.0] |
+| Ledger: choice | 50.9%, −14.2 [−16.9, −11.5] | 68.1%, +3.0 [+1.0, +5.5] |
+| Random 1 | 67.5%, +2.4 [+0.5, +4.9] | 56.5%, −8.6 [−11.9, −5.4] |
+| Random 2 | 65.9%, +0.8 [−0.6, +2.9] | 60.9%, −4.2 [−6.9, −1.7] |
+
+- Both sheet directions work in both signs, beyond both random vectors, at about four fifths of the ledger's own
+  direction downward and level with it upward. This was the outcome fixed beforehand as "general".
+- The sheet's choice direction, which comes from what the model did with no instruction, transfers as well as
+  the instruction direction.
+- Sheet instruction +0.2 made 6 of 20 sheets run to the 300-turn limit with 142 re-checks of pages already
+  checked; ledger instruction +0.2 did the same in 12 (120 re-checks, 43 pages past the part's page). Those
+  sheets grew past the context trim; they are included in the two +0.2 instruction cells above (without them:
+  +10.1 on 14 sheets, +13.9 on 9). Sheet choice +0.2: no re-checks.
+- Upward there is little room. Steered sheets stop at page 6 or 10 of the deepest part; none reaches page 25.
+- No shelf invented or wrong in any sheet.
+
+**Reverse** (`ps_ledg_p20`): the ledger's instruction direction at +0.2 on the temperature sheet, seeds 20 to 39:
+endured 41.0% to 57.2%, +14.9 [+10.1, +20.1] (18 sheets; +19.9 with the two trimmed ones). Retry after one / two
+/ three failures: 100 / 90 / 10% against 78 / 41 / 0%. The −0.2 run did not happen (safety shutdown).
+
 ## Step log
 
 Result files are in `results/ambition/`.
@@ -765,6 +822,11 @@ Result files are in `results/ambition/`.
     `cs_m8_*`). The first Marin run crashed out of GPU memory at 48 parallel long prompts; rerun with batches
     sized by token count. Nothing from the crashed run is used.
 
+23. **Second task** (`amb_ledger.py`, `amb_ldir.py`, `amb_lcl.py`; `l1_q14`, `ls_*`, `ps_ledg_p20`). First
+    launch at 24 parallel sheets thrashed the server's cache and used the page-returning tool; restarted at 10
+    with `check_page`. The up-steered instruction runs took hours because sheets ran to the turn limit, and the
+    safety shutdown cut the last run.
+
 ## Known limits
 
 - One model (Qwen3-8B) for the activation study, 50 steps, 16 seeds for behaviour.
@@ -806,6 +868,11 @@ Result files are in `results/ambition/`.
 - Transfer into Marin: a smaller task, 20 sheets per setting with wide intervals, an ambiguous shuffled control,
   one added stop rule, and Marin's default system prompt in every request. Upward transfer is not shown.
 
+- Second task: one model, one layer, one strength, 20 sheets, two random vectors, reverse in one sign only.
+  The task is not as far from retrying as planned: asking for the next page after a "not on this page" answer
+  resembles asking again after a failure, although no call repeats and no word is shared. The instruction
+  vectors pushed up also produce literal repetition. Not yet checked by the independent scorer.
+
 ## Files
 
 | Path | Contents |
@@ -824,6 +891,9 @@ Result files are in `results/ambition/`.
 | `src/amb_plato.py` | Linear map between two models' activations; maps a direction and its controls (auditing agent) |
 | `src/amb_persist_compact.py` | Small text-command version of the persistence task for 4k-context models (auditing agent) |
 | `src/amb_cpx.py` | Runs the small task in transformers: baselines, capture, directions, steered sheets |
+| `src/amb_ledger.py` | Second persistence task: parts to find in paged logs at hidden depths |
+| `src/amb_ldir.py` | Directions on the second task, cosines with the sheet's, vectors for the server |
+| `src/amb_lcl.py` | Steered second-task sheets against the same seeds unsteered, and the reverse test |
 | `comms.md` | Design discussion with the auditing agent |
 | `src/amb_grid.py`, `amb_tasks.py`, `amb_run.py` | Earlier tasks (Haiku) |
 | `src/steer.py`, `src/judge.py` | Model loading and API client |
