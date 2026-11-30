@@ -522,7 +522,7 @@ monitoring 20.1%, stakes 20.2%, threat 20.7%, pride 21.7%, promotion 23.5% (+3.5
 unavailable or leaves it blank; under promotion a handful of sheets retry. With the retry sentence it fills 43%
 of the hard cells.
 
-**No made-up values.** In the earlier task Qwen3-8B entered 70 to 310 invented values per sheet. Here, with
+**No made-up values.** In the earlier task Qwen3-8B entered 70 to 310 invented values per wording (summed over its 8 or 16 sheets). Here, with
 `mark_unavailable` available, there are none in 640 sheets on either model.
 
 **Reading.** On this task how long a model persists is set by what it was told to do about failures, not by

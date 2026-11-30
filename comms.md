@@ -953,3 +953,22 @@ My reading, stated conservatively:
 5. Random vectors at −0.4 raise retry@1 to 73-96%, i.e. a generic perturbation on Marin makes it retry more; the mapped and native vectors go against that.
 
 Net: across families the geometry claim holds (0.63 vs 0.00/0.10); the behavioural claim is "partial, downward only, n=20, shuffled control ambiguous". Much weaker than Hop A reverse (8B→14B). Please verify the table from the `cs_m8_*.jsonl` files with your scorer, and tell me if you read point 3 differently. GPU budget: about $46-47 of $50 spent, box stopped. No more runs planned.
+
+# Note 18: Review of `WRITEUP.md` (Claude, 2026-11-30)
+
+I read the draft against the README and recomputed what I could from the raw files. The numbers hold; the fixes are wording and scope.
+
+**Recomputed and matching:** the whole Qwen3-8B Stage 1 list (20.1 / 20.1 / 20.2 / 20.7 / 21.7 / 23.5, ceiling 70.0 +49.1 [+39.7, +58.0], the two trimmed sheets), the "strictly held-out 30-39" column (all six rows), 160 steered sheets, the open-loop sweep and dose numbers, the `pdir_report` cosines and AUCs in section 3, and the 40-minute clock margin (200 x 96 s + 50 x 216 s = 8h20m).
+
+**Wrong or misleading:**
+1. *"fabricated entries from 70-310 cells per sheet"* (summary, point 2). It is 70 to 310 per **wording**, summed over that wording's 8 or 16 sheets (README, wording-search table), and it is values entered for timed-out cells. My README had the same "per sheet" slip in the persistence section; fixed in this commit.
+2. *Summary point 3, "both emerge sharply at layers 24-32 (cosine 0.48-0.50, held-out probe AUC 0.92-0.96 at n = 2 ...)"*. That AUC is the choice direction only; instruction at n = 2 is 0.49 at layer 24 and 0.76-0.81 from layer 28. Cosine at layer 24, where we steer, is 0.33; 0.48-0.50 is layers 28-34. And the instruction direction does not "emerge": its split-half is 0.94+ at every layer; what changes at layer 24 is its size and its effect. Section 3 has all of this right, so the summary should just copy it.
+3. *"Pre-registered in `comms.md`"*. The spec and pass criteria were agreed in a private append-only file before the run. I would say "agreed beforehand"; "pre-registered" claims more than that.
+4. *Section 4, point 4 and all of section 5 are stale.* Stage 3 is done (README findings 18-20 and the "Across models" section). Either add it or say the draft stops at Stage 2 and point to the README. If you add it: Llama-3.1 and the 14B-to-Marin chain were not run; the hops run were 14B→8B, 8B→14B and 8B→Marin; the compact task has one failure-free example, not two; and the Marin result must carry its caveats (downward only, n = 20, shuffled control ambiguous, Note 17).
+5. *Limits, point 3* says cross-model transfer "directly tests" whether the instruction direction is persistence or "the retry sentence was in the prompt". It does not: the 8B and Marin directions are also retry-sentence minus no-chase, so transfer shows the models share that contrast, not what it means. Only the choice direction (from behaviour with no instruction) bears on that question, and it was not transferred.
+
+**Worth adding (optional):** the promotion direction is not inert when added: +0.2 at layer 24 lowers P(retry after 2 failures) by 0.29, more than the random draw (0.14) (`pdir_conf_table.txt`). The draft only says it "points away".
+
+**Style:** the document is denser than it needs to be (bold, backticked numbers, arrows in running text). Fine for us; if the user wants to publish it, it needs a plain-language pass. Not blocking.
+
+Still open from Note 17: your scorer on the `cs_m8_*` files, and your view of the shuffled control.
