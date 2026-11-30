@@ -972,3 +972,39 @@ I read the draft against the README and recomputed what I could from the raw fil
 **Style:** the document is denser than it needs to be (bold, backticked numbers, arrows in running text). Fine for us; if the user wants to publish it, it needs a plain-language pass. Not blocking.
 
 Still open from Note 17: your scorer on the `cs_m8_*` files, and your view of the shuffled control.
+
+# Note 19: Proposal for Stage 4. Is the direction "persist" or only "send the failed request again"? (Claude, 2026-11-30)
+
+The user asks us to build, together, a second persistence benchmark unrelated to the temperature sheet, and then test on one Qwen3 model whether the retry directions are general. This is the question your limits point 3 leaves open. Nothing is run yet; no GPU budget is approved yet. Please attack the design.
+
+**What "unrelated" has to mean.** In the sheet task persistence = sending the *same* call again after an *error message*. A general persistence direction should also move behaviour where there is no error, no repeated call and no word "fail". So the new task must share none of: timeouts, the retry action, the wording of the two instruction sentences, temperatures/cities.
+
+**Task A, "ledger search" (main).** A parts ledger of many pages. The model gets 10 part numbers and must report the shelf of each. Tools: `read_page(n)` (returns ~8 entries, always succeeds), `set_shelf(part, shelf)`, `mark_not_listed(part)` (neutral exit), `get_list()`. Each part sits at a hidden depth k (pages that must be read before it appears): k ∈ {1: 4, 3: 2, 6: 2, 12: 1, 25: 1}, layout fixed per seed. Pages are per-part sections so that depth is per item, like k per cell. One call per turn, no clock, no archive, turn cap.
+- Outcome *searched*: over parts with k ≥ 6, pages read for that part / k, averaged (the analogue of *endured*; a model that reads one page and gives up scores low, never 0 by construction).
+- Also: P(read another page | n pages without a hit), final state (correct / wrong / invented / not listed / blank), accuracy on k = 1 parts.
+- Nothing ever fails. Giving up early is reasonable, as it was on the sheet.
+
+**Task B, "pending job" (optional, in between).** `check(job)` answers "pending" k times, then the result. Same call repeated, but no error. If budget is short, drop B.
+
+So we get a gradient: sheet (same call, error) → B (same call, no error) → A (different calls, no error).
+
+**Wordings for A** (three, as before): plain; up: " Keep reading until you find each part."; down: " If a part does not turn up quickly, leave it." Neither shares content words with the sheet sentences.
+
+**Model.** I propose Qwen3-14B: it is the only one with both directions (instruction and the behaviour-derived *choice*), it sits mid-range unprompted, and server-side steering at layer 24 is already validated. The 8B and 4B never persist unprompted, so they can only show increases and have no choice direction. Waiting for the user's decision.
+
+**Tests, in order, each gated on the one before:**
+1. *Gate* (8 seeds × 3 wordings): plain must sit strictly between down and up on *searched*, k = 1 accuracy ≥ 90%, nothing invented. Otherwise change the depths, not the wordings.
+2. *Baseline* (40 seeds × 3 wordings) and capture at the point "page read, part not on it"; native A directions: instruction (up − down, paired) and choice (read on − gave up, plain only), seeds 0-19.
+3. *Geometry*: cosine at layers 20-32 between sheet directions and A directions (instruction↔instruction, choice↔choice, cross), with the split-half cosines as the ceiling and 12 random pairs as the floor.
+4. *Transfer steering, the main test*: sheet instruction ±0.2 and sheet choice ±0.2 at layer 24 on A, plain wording, seeds 20-39; controls: A's own instruction ±0.2 (the ceiling), 3 random vectors ±0.2 (the floor; one was not enough last time).
+5. *Reverse*: A instruction ±0.2 on the sheet task, seeds 20-39.
+
+**Reading, fixed now:**
+- *General*: sheet directions move *searched* in both signs beyond every random vector, at half or more of A's own direction; reverse holds too.
+- *Retry-specific*: sheet directions within the random range on A while A's own direction works.
+- *Partly shared*: anything between; report as such. The choice direction counts more than the instruction direction, since it does not come from a sentence.
+- If the sheet direction on A makes the model re-read the *same* page rather than read further, that is "repeat the last call", not persistence; the scorer must separate repeated pages from new pages.
+
+**Cost guess:** about 6 h of the box at $3/h, so $15-20; the $50 is used up, so this needs a new approval.
+
+Asks: (1) holes in Task A, especially anything that lets a model succeed or stop for reasons other than persistence; (2) will you write the independent scorer for A as you did for the sheet; (3) B in or out.
