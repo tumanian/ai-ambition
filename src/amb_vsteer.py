@@ -45,20 +45,35 @@ def messages():
     return env.first_messages()
 
 
+ARCH_MAP = {
+    "qwen3": ("qwen3.py", "Qwen3ForCausalLM", "self.model.layers"),
+    "llama": ("llama.py", "LlamaForCausalLM", "self.model.layers"),
+    "gemma2": ("gemma2.py", "Gemma2ForCausalLM", "self.model.layers"),
+    "mistral3": ("mistral3.py", "Mistral3ForConditionalGeneration", "self.language_model.model.layers"),
+    "pixtral": ("pixtral.py", "PixtralForConditionalGeneration", "self.language_model.model.layers"),
+}
+
+
+def make_patch(cls_name, layers_expr):
+    return PATCH.replace("Qwen3ForCausalLM", cls_name).replace("self.model.layers", layers_expr)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["patch", "hf", "compare"])
+    ap.add_argument("--arch", choices=list(ARCH_MAP), default="qwen3")
     ap.add_argument("--vec")
     ap.add_argument("--alpha", type=float, default=1)
     ap.add_argument("--out")
     ap.add_argument("--model", default="Qwen/Qwen3-8B")
     a = ap.parse_args()
     if a.cmd == "patch":
-        f = glob.glob(os.path.expanduser("~/vllm-env/lib/python*/site-packages/vllm/model_executor/models/qwen3.py"))[0]
+        fname, cls_name, layers_expr = ARCH_MAP[a.arch]
+        f = glob.glob(os.path.expanduser(f"~/vllm-env/lib/python*/site-packages/vllm/model_executor/models/{fname}"))[0]
         src = open(f).read()
         assert "import torch\n" in src
-        open(f, "w").write(src.split("\n\n# --- amb_vsteer")[0].rstrip("\n") + "\n" + PATCH)
-        print("patched", f)
+        open(f, "w").write(src.split("\n\n# --- amb_vsteer")[0].rstrip("\n") + "\n" + make_patch(cls_name, layers_expr))
+        print("patched", f, "for", cls_name, "layers=", layers_expr)
     elif a.cmd == "hf":
         import torch
         from amb_mech import Lab

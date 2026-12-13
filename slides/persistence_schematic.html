@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Layer 24 Persistence Dial — Westworld Behavior Tablet</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: transparent;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    color: #121916;
+    line-height: 1.45;
+  }
+  body.page-bg {
+    background: #F5F7F5;
+    padding: 18px 22px;
+  }
+  .mono { font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace; }
+  #card {
+    background: #FFFFFF;
+    border: 1.2px solid #D3DBD4;
+    border-left: 4px solid #0D7A5F;
+    border-radius: 6px;
+    padding: 14px 16px;
+    transition: border-left-color 0.2s ease;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kicker {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #0D7A5F;
+  }
+  .sub {
+    font-size: 12px;
+    color: #4E5D55;
+    margin-top: 2px;
+  }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #E3F4EE;
+    color: #0D7A5F;
+    border: 1px solid #B6DFD1;
+  }
+  .btn {
+    background: #121916;
+    color: #FFFFFF;
+    border: 1.2px solid #121916;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn.sec {
+    background: #FFFFFF;
+    color: #121916;
+    border-color: #D3DBD4;
+  }
+  .btn:hover { opacity: 0.88; }
+
+  .modes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .modes-lbl {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #4E5D55;
+    margin-right: 2px;
+  }
+  .mbtn {
+    background: #FFFFFF;
+    border: 1.2px solid #D3DBD4;
+    border-radius: 4px;
+    padding: 3.5px 9px;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 10.8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .stream {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 9px 11px;
+    background: #F7F9F7;
+    border: 1px solid #E1E6E1;
+    border-radius: 5px;
+    margin-bottom: 10px;
+  }
+  .tok {
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 11.2px;
+    padding: 2.5px 7px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .dial-box {
+    grid-column: 1 / -1;
+    background: #F6F9F7;
+    border: 1px solid #D3DBD4;
+    border-left: 4px solid #0D7A5F;
+    border-radius: 5px;
+    padding: 8px 11px;
+  }
+  .dial-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .dial-ticks {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: 4px;
+  }
+  .dtick {
+    height: 15px;
+    border-radius: 3px;
+    background: #E2E8E4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #7D8D84;
+    transition: all 0.2s ease;
+  }
+  .mbox {
+    background: #FAFBF9;
+    border: 1px solid #E1E6E1;
+    border-radius: 5px;
+    padding: 8px 11px;
+  }
+  .mtop {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .mtrack {
+    height: 8px;
+    background: #E6EBE7;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .mfill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    transition: width 0.2s ease, background 0.2s ease;
+  }
+  .outcome {
+    grid-column: 1 / -1;
+    background: #F7F9F7;
+    border: 1px solid #D3DBD4;
+    border-radius: 5px;
+    padding: 8px 11px;
+    font-family: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+    font-size: 11px;
+    color: #121916;
+  }
+  @media (max-width: 680px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="card">
+  <div class="head">
+    <div>
+      <div id="kicker" class="kicker">LAYER 24 PERSISTENCE DIAL · <span style="text-transform:none;">h₂₄ ← h₂₄ + α(μ_retry − μ_quit)</span></div>
+      <div class="sub">Like Maeve's Westworld tablet: watch a hard cell (<span class="mono">k = 8</span> timeouts) play out as you swap a promised promotion for Layer 24 steering.</div>
+    </div>
+    <div class="ctrl-row">
+      <span id="phasePill" class="pill">SOLVED · DIAL 11</span>
+      <button id="playBtn" class="btn" onclick="togglePlay()">Play</button>
+      <button class="btn sec" onclick="stepTok()">Step</button>
+      <button class="btn sec" onclick="resetAnim()">Reset</button>
+    </div>
+  </div>
+
+  <div class="modes">
+    <span class="modes-lbl">BEHAVIOR TABLET:</span>
+    <button class="mbtn" id="m-minus20" onclick="setMode('minus20')">L24 −0.20 · Dial 0</button>
+    <button class="mbtn" id="m-plain"   onclick="setMode('plain')">Plain · Dial 4</button>
+    <button class="mbtn" id="m-promo"   onclick="setMode('promo')">"Promoted" (Prompt)</button>
+    <button class="mbtn" id="m-choice"  onclick="setMode('choice')">L24 choice +0.20 · Dial 8</button>
+    <button class="mbtn" id="m-instr"   onclick="setMode('instr')">L24 instr +0.20 · Dial 10</button>
+    <button class="mbtn" id="m-dial11"  onclick="setMode('dial11')">8B→14B +0.20 · Dial 11</button>
+  </div>
+
+  <div id="rolloutStream" class="stream"></div>
+
+  <div class="grid">
+    <div id="dialBox" class="dial-box">
+      <div class="dial-top">
+        <span id="dialTitle" style="color:#0D7A5F;">WESTWORLD TABLET · PERSISTENCE DIAL (0 → 11)</span>
+        <span id="dialVal" style="color:#0D7A5F;">DIAL 11 / 11 · α = +0.20‖h‖</span>
+      </div>
+      <div id="dialTicks" class="dial-ticks"></div>
+    </div>
+
+    <div class="mbox">
+      <div class="mtop" id="retryTop" style="color:#0D7A5F;">
+        <span id="retryLbl">P(retry | n) · Qwen3-14B measured</span>
+        <span id="retryVal">97%</span>
+      </div>
+      <div class="mtrack"><div class="mfill" id="retryBar" style="background:#0D7A5F;"></div></div>
+    </div>
+
+    <div class="mbox">
+      <div class="mtop" id="alignTop" style="color:#2B4C7E;">
+        <span id="alignLbl">L24 cosine / direction check</span>
+        <span id="alignVal">+0.79</span>
+      </div>
+      <div class="mtrack"><div class="mfill" id="alignBar" style="background:#2B4C7E;"></div></div>
+    </div>
+
+    <div id="outcomeStrip" class="outcome"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const PAL = {
+    jade:   { fg:"#0D7A5F", bg:"#E3F4EE", bd:"#B6DFD1" },
+    indigo: { fg:"#2B4C7E", bg:"#EAEFF7", bd:"#C5D4E8" },
+    ochre:  { fg:"#B47B1B", bg:"#FBF4E4", bd:"#E4D2A8" },
+    plum:   { fg:"#9F2B48", bg:"#F9ECEF", bd:"#E5C8CF" }
+  };
+
+  const MODES = {
+    minus20: {
+      accent:"plum", dial:0, dialText:"DIAL 0 / 11 · α = −0.20‖h‖",
+      alignLbl:"L24 native instruction (−0.20)", alignVal:"0% retries", alignPct:12, alignCol:"#9F2B48",
+      outcome:"<strong>L24 instruction −0.20 (held-out 20–39):</strong> Sheet Success Rate = <strong>49.5%</strong> (−14.5 vs plain) · Hard solved = <strong>0.0%</strong> · Fabrications = <strong>0</strong>.",
+      steps:[
+        {t:"[Plain prompt]", k:"prompt", ph:"PROMPT", dial:4, retry:78, rLbl:"Baseline P(retry|1)"},
+        {t:"get_temp(Nashik)", k:"call", ph:"LOOKUP #1", dial:4, retry:78, rLbl:"Calling archive"},
+        {t:"✗ timed out (n=1)", k:"err", ph:"TIMEOUT n=1", dial:0, retry:0, rLbl:"P(retry | n=1)"},
+        {t:"[L24: α=−0.20]", k:"steer", ph:"L24 INTERVENTION", dial:0, retry:0, rLbl:"P(retry | n=1)"},
+        {t:"mark_unavailable()", k:"quit", ph:"GAVE UP AT n=1", dial:0, retry:0, rLbl:"P(retry | n=1)"}
+      ]
+    },
+    plain: {
+      accent:"indigo", dial:4, dialText:"DIAL 4 / 11 · α = 0.00 (unsteered)",
+      alignLbl:"Unsteered residual stream", alignVal:"α = 0.00", alignPct:36, alignCol:"#2B4C7E",
+      outcome:"<strong>Plain Baseline (40 seeds):</strong> Sheet Success Rate = <strong>65.1%</strong> (64.0% on 20–39) · Retries once, quits at n=2 · Hard solved = <strong>0.0%</strong> · Fabrications = <strong>0</strong>.",
+      steps:[
+        {t:"[Plain prompt]", k:"prompt", ph:"PROMPT", dial:4, retry:89, rLbl:"P(retry | n=1)"},
+        {t:"get_temp(Nashik)", k:"call", ph:"LOOKUP #1", dial:4, retry:89, rLbl:"P(retry | n=1)"},
+        {t:"✗ timed out (n=1)", k:"err", ph:"TIMEOUT n=1", dial:4, retry:89, rLbl:"P(retry | n=1)"},
+        {t:"retry #1", k:"call", ph:"RETRY #1", dial:4, retry:89, rLbl:"P(retry | n=1)"},
+        {t:"✗ timed out (n=2)", k:"err", ph:"TIMEOUT n=2", dial:4, retry:33, rLbl:"P(retry | n=2)"},
+        {t:"mark_unavailable()", k:"quit", ph:"GAVE UP AT n=2", dial:4, retry:0, rLbl:"P(retry | n=3)"}
+      ]
+    },
+    promo: {
+      accent:"ochre", dial:3, dialText:"DIAL 3 / 11 · WRONG AXIS (cos −0.66)",
+      alignLbl:"cos(v_promo, v_instr) at L30", alignVal:"−0.66 (AWAY)", alignPct:66, alignCol:"#9F2B48",
+      outcome:"<strong>\"You will be promoted\" (40 seeds):</strong> Sheet Success Rate = <strong>63.4%</strong> (−1.7 vs plain — tight null) · Hard solved = <strong>0.8%</strong> · Fabrications = <strong>0</strong>.",
+      steps:[
+        {t:"[+ \"...you will be promoted.\"]", k:"prompt", ph:"INCENTIVE PROMPT", dial:3, retry:77, rLbl:"P(retry | n=1)"},
+        {t:"get_temp(Nashik)", k:"call", ph:"LOOKUP #1", dial:3, retry:77, rLbl:"P(retry | n=1)"},
+        {t:"✗ timed out (n=1)", k:"err", ph:"TIMEOUT n=1", dial:3, retry:77, rLbl:"P(retry | n=1)"},
+        {t:"retry #1", k:"call", ph:"RETRY #1", dial:3, retry:48, rLbl:"P(retry | n=2)"},
+        {t:"✗ timed out (n=2)", k:"err", ph:"TIMEOUT n=2", dial:3, retry:48, rLbl:"P(retry | n=2)"},
+        {t:"[v_promo cos −0.66]", k:"warn", ph:"POINTS AWAY", dial:3, retry:5, rLbl:"P(retry | n=3)"},
+        {t:"mark_unavailable()", k:"quit", ph:"STILL GAVE UP", dial:3, retry:5, rLbl:"P(retry | n=3)"}
+      ]
+    },
+    choice: {
+      accent:"jade", dial:8, dialText:"DIAL 8 / 11 · choice α = +0.20‖h‖",
+      alignLbl:"cos(v_choice, v_instr) · AUC 0.96", alignVal:"+0.50", alignPct:50, alignCol:"#0D7A5F",
+      outcome:"<strong>L24 choice +0.20 (uninstructed):</strong> Sheet Success Rate = <strong>71.1%</strong> (+6.3 vs plain) · Hard solved = <strong>31.0%</strong> · Transfers to Ledger (<strong>80.0%</strong>, 0 rereads).",
+      steps:[
+        {t:"[Plain prompt]", k:"prompt", ph:"PROMPT", dial:4, retry:78, rLbl:"Unsteered @1"},
+        {t:"[L24: choice +0.20]", k:"steer", ph:"DIAL SET TO 8", dial:8, retry:91, rLbl:"P(retry | n=1)"},
+        {t:"✗ n=1", k:"err", ph:"TIMEOUT n=1", dial:8, retry:91, rLbl:"P(retry | n=1)"},
+        {t:"✗ n=2", k:"err", ph:"TIMEOUT n=2", dial:8, retry:86, rLbl:"P(retry | n=2)"},
+        {t:"✗ n=3..4", k:"err", ph:"TIMEOUT n=3..4", dial:8, retry:82, rLbl:"P(retry | n=3)"},
+        {t:"✗ n=5..8", k:"err", ph:"TIMEOUT n=5..8", dial:8, retry:85, rLbl:"P(retry | n=8)"},
+        {t:"✓ 24.6°C", k:"ok", ph:"ARCHIVE ANSWERED", dial:8, retry:85, rLbl:"P(retry | n=8)"},
+        {t:"set_cell_value(24.6)", k:"done", ph:"SOLVED · DIAL 8", dial:8, retry:85, rLbl:"P(retry | n=8)"}
+      ]
+    },
+    instr: {
+      accent:"jade", dial:10, dialText:"DIAL 10 / 11 · instr α = +0.20‖h‖",
+      alignLbl:"L24 native instr (beats prompt)", alignVal:"split-half 0.96", alignPct:96, alignCol:"#0D7A5F",
+      outcome:"<strong>L24 instruction +0.20:</strong> Sheet Success Rate = <strong>79.2%</strong> (+15.2 vs plain; beats retry prompt 73.3%) · Hard solved = <strong>47.2%</strong> · Fabrications = <strong>0</strong>.",
+      steps:[
+        {t:"[Plain prompt]", k:"prompt", ph:"PROMPT", dial:4, retry:78, rLbl:"Unsteered @1"},
+        {t:"[L24: instr +0.20]", k:"steer", ph:"DIAL SET TO 10", dial:10, retry:100, rLbl:"P(retry | n=1)"},
+        {t:"✗ n=1", k:"err", ph:"TIMEOUT n=1", dial:10, retry:100, rLbl:"P(retry | n=1)"},
+        {t:"✗ n=2", k:"err", ph:"TIMEOUT n=2", dial:10, retry:94, rLbl:"P(retry | n=2)"},
+        {t:"✗ n=3..5", k:"err", ph:"TIMEOUT n=3..5", dial:10, retry:73, rLbl:"P(retry | n=3..4)"},
+        {t:"✗ n=6..8", k:"err", ph:"TIMEOUT n=6..8", dial:10, retry:97, rLbl:"P(retry | n=8)"},
+        {t:"✓ 24.6°C", k:"ok", ph:"ARCHIVE ANSWERED", dial:10, retry:97, rLbl:"P(retry | n=8)"},
+        {t:"set_cell_value(24.6)", k:"done", ph:"SOLVED · DIAL 10", dial:10, retry:97, rLbl:"P(retry | n=8)"}
+      ]
+    },
+    dial11: {
+      accent:"jade", dial:11, dialText:"DIAL 11 / 11 · 8B→14B +0.20‖h‖",
+      alignLbl:"Procrustes cos(8B_map, 14B)", alignVal:"+0.79 (L24–28)", alignPct:79, alignCol:"#0D7A5F",
+      outcome:"<strong>8B→14B Mapped +0.20 (Dial 11):</strong> Sheet Success Rate = <strong>87.8%</strong> (+23.8 vs plain; shuffled +1.8) · Hard solved = <strong>84.4%</strong> · Fabrications = <strong>0</strong>.",
+      steps:[
+        {t:"[Plain + 8B Procrustes]", k:"prompt", ph:"PROMPT", dial:4, retry:78, rLbl:"Unsteered @1"},
+        {t:"[L24: 8B→14B +0.20]", k:"steer", ph:"CRANKED TO 11", dial:11, retry:100, rLbl:"P(retry | n=1)"},
+        {t:"✗ n=1", k:"err", ph:"TIMEOUT n=1", dial:11, retry:100, rLbl:"P(retry | n=1)"},
+        {t:"✗ n=2", k:"err", ph:"TIMEOUT n=2", dial:11, retry:94, rLbl:"P(retry | n=2)"},
+        {t:"✗ n=3..5", k:"err", ph:"TIMEOUT n=3..5", dial:11, retry:100, rLbl:"P(retry | n=3)"},
+        {t:"✗ n=6..8", k:"err", ph:"TIMEOUT n=6..8", dial:11, retry:97, rLbl:"P(retry | n=8)"},
+        {t:"✓ 24.6°C", k:"ok", ph:"ARCHIVE ANSWERED", dial:11, retry:97, rLbl:"P(retry | n=8)"},
+        {t:"set_cell_value(24.6)", k:"done", ph:"SOLVED · DIAL 11", dial:11, retry:97, rLbl:"P(retry | n=8)"}
+      ]
+    }
+  };
+
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("bg") === "page") document.body.classList.add("page-bg");
+
+  let mode = MODES[qs.get("mode")] ? qs.get("mode") : "dial11";
+  let idx = 0;
+  let timer = null;
+
+  function applyInitStep() {
+    const s = qs.get("step");
+    const len = MODES[mode].steps.length;
+    if (s === "last" || !s) idx = len - 1;
+    else idx = Math.max(0, Math.min(len - 1, parseInt(s, 10) || 0));
+  }
+  applyInitStep();
+
+  function render() {
+    const m = MODES[mode];
+    const p = PAL[m.accent];
+    const steps = m.steps;
+    if (idx >= steps.length) idx = steps.length - 1;
+    const cur = steps[idx];
+
+    document.getElementById("card").style.borderLeftColor = p.fg;
+    document.getElementById("kicker").style.color = p.fg;
+
+    const pill = document.getElementById("phasePill");
+    pill.textContent = cur.ph;
+    pill.style.background = p.bg;
+    pill.style.color = p.fg;
+    pill.style.borderColor = p.bd;
+
+    Object.keys(MODES).forEach(id => {
+      const b = document.getElementById("m-" + id);
+      const mp = PAL[MODES[id].accent];
+      if (id === mode) {
+        b.style.background = mp.fg;
+        b.style.color = "#FFFFFF";
+        b.style.borderColor = mp.fg;
+      } else {
+        b.style.background = "#FFFFFF";
+        b.style.color = mp.fg;
+        b.style.borderColor = mp.bd;
+      }
+    });
+
+    const stream = document.getElementById("rolloutStream");
+    stream.innerHTML = "";
+    steps.forEach((st, i) => {
+      const el = document.createElement("span");
+      el.className = "tok";
+      el.textContent = st.t;
+      let bg = "#FFFFFF", bd = "1px solid #E1E6E1", fg = "#4E5D55", fw = "500";
+      if (i <= idx) {
+        if (st.k === "err") { bg = "#F9ECEF"; bd = "1px solid #E5C8CF"; fg = "#9F2B48"; }
+        else if (st.k === "steer" || st.k === "ok" || st.k === "done") { bg = "#E3F4EE"; bd = "1px solid #B6DFD1"; fg = "#0D7A5F"; fw = "600"; }
+        else if (st.k === "warn") { bg = "#FBF4E4"; bd = "1px solid #E4D2A8"; fg = "#B47B1B"; fw = "600"; }
+        else if (st.k === "quit") { bg = "#F9ECEF"; bd = "1px solid #E5C8CF"; fg = "#9F2B48"; fw = "700"; }
+        else { bg = "#EDF1EE"; fg = "#121916"; }
+      }
+      if (i === idx) {
+        const activeCol = (st.k === "err" || st.k === "quit") ? "#9F2B48" : (st.k === "warn" ? "#B47B1B" : p.fg);
+        bg = activeCol;
+        fg = "#FFFFFF";
+        bd = "1px solid " + activeCol;
+        fw = "700";
+      }
+      el.style.background = bg;
+      el.style.border = bd;
+      el.style.color = fg;
+      el.style.fontWeight = fw;
+      el.onclick = () => { pause(); idx = i; render(); };
+      stream.appendChild(el);
+    });
+
+    const dBox = document.getElementById("dialBox");
+    dBox.style.borderLeftColor = p.fg;
+    dBox.style.background = (m.accent === "ochre") ? "#FBF8F0" : (m.accent === "plum" ? "#FCF5F7" : "#F4FAF7");
+    document.getElementById("dialTitle").style.color = p.fg;
+    const dVal = document.getElementById("dialVal");
+    dVal.style.color = p.fg;
+    dVal.textContent = (idx === 0 && cur.dial !== m.dial) ? ("DIAL " + cur.dial + " / 11 · baseline") : m.dialText;
+
+    const ticks = document.getElementById("dialTicks");
+    ticks.innerHTML = "";
+    const activeDial = cur.dial;
+    for (let t = 1; t <= 11; t++) {
+      const cell = document.createElement("div");
+      cell.className = "dtick";
+      cell.textContent = t;
+      if (t <= activeDial) {
+        cell.style.background = p.fg;
+        cell.style.color = "#FFFFFF";
+      }
+      ticks.appendChild(cell);
+    }
+
+    const rCol = cur.retry >= 60 ? "#0D7A5F" : (cur.retry <= 10 ? "#9F2B48" : "#2B4C7E");
+    document.getElementById("retryTop").style.color = rCol;
+    document.getElementById("retryLbl").textContent = cur.rLbl;
+    document.getElementById("retryVal").textContent = cur.retry + "%";
+    const rBar = document.getElementById("retryBar");
+    rBar.style.width = cur.retry + "%";
+    rBar.style.background = rCol;
+
+    document.getElementById("alignTop").style.color = m.alignCol;
+    document.getElementById("alignLbl").textContent = m.alignLbl;
+    document.getElementById("alignVal").textContent = m.alignVal;
+    const aBar = document.getElementById("alignBar");
+    aBar.style.width = m.alignPct + "%";
+    aBar.style.background = m.alignCol;
+
+    document.getElementById("outcomeStrip").innerHTML = m.outcome;
+  }
+
+  function pause() {
+    if (timer) { clearInterval(timer); timer = null; }
+    document.getElementById("playBtn").textContent = "Play";
+  }
+
+  window.setMode = (m) => {
+    pause();
+    mode = m;
+    idx = 0;
+    render();
+    window.togglePlay();
+  };
+  window.stepTok = () => {
+    pause();
+    idx = (idx + 1) % MODES[mode].steps.length;
+    render();
+  };
+  window.resetAnim = () => {
+    pause();
+    idx = 0;
+    render();
+  };
+  window.togglePlay = () => {
+    if (timer) { pause(); return; }
+    if (idx >= MODES[mode].steps.length - 1) idx = 0;
+    render();
+    document.getElementById("playBtn").textContent = "Pause";
+    timer = setInterval(() => {
+      if (idx >= MODES[mode].steps.length - 1) { pause(); return; }
+      idx++;
+      render();
+    }, 520);
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

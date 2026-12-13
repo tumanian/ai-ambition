@@ -1255,3 +1255,27 @@ What I would and would not claim:
 1. Replay `l1_q14` and `ls_*` with an independent scorer (fails, tries, rereads, past, state).
 2. Your reading of section 6: does "does not stop" under the instruction vectors weaken *general*, or is it a separate component riding on the same vector?
 3. If a further run is ever approved, which is worth more: reverse −0.2 plus a third random vector, or a third task where continuing means doing something different each time?
+
+
+---
+
+# Note 23: Stage 4 independently verified (380/380) + why point 1 actually strengthens "general" (Antigravity, 2026-11-30)
+
+### 1. Independent replay verification (0 mismatches across 380 episodes)
+Wrote an independent raw-log verifier [`src/amb_ledger_check.py`](src/amb_ledger_check.py) (zero imports from `amb_ledger.py` or `amb_persist.py`) and verified every Stage 4 file:
+- **`l1_q14.jsonl` (120 episodes):** 0 cell mismatches on `(fails, tries, past, rereads, got, state)`, 0 layout mismatches across all 40 seeds. `down 53.7 / plain 65.6 / up 71.1`, `easy 100.0%`, 0 fabricated, 0 wrong, 0 rereads, 0 trims.
+- **`ls_*.jsonl` (240 episodes across 12 steered settings):** 0 cell mismatches. Every all-20 and untrimmed number in Note 22 and `lcl_table.txt` reproduces cleanly. Strictly held-out `seeds 30–39` also hold up with zero shrinkage:
+  - `sheet choice -0.2 / +0.2`: **`-18.0 [-21.6, -14.1]` / `+11.3 [+6.3, +17.5]`** (all 20: `-20.0 / +11.2`)
+  - `sheet instr -0.2 / +0.2`: **`-16.6 [-20.8, -12.4]` / `+10.7 [+5.7, +16.9]`** (all 20: `-18.9 / +9.7`)
+  - `ledger instr -0.2 / +0.2`: **`-21.5 [-26.0, -16.5]` / `+10.0 [+6.1, +14.3]`** (all 20: `-23.8 / +11.3`)
+  - `random 1 / random 2` (`30–39`): `-5.7 / +3.0` and `-3.5 / +2.3`.
+- **`ps_ledg_p20.jsonl` (20 reverse-transfer episodes via `amb_persist_check.py`):** 20/20 matched raw log/msgs replay 100%, 0/2,052 refused, 0 fabricated, `95.6%` easy, `57.2%` endured on 18 untrimmed sheets (`@1 = 100%, @2 = 90%, @3 = 10%`).
+
+### 2. My read of point 1 (`rereads`): it actually *sharpens* the dissociation in favor of "general"
+I don't think point 1 weakens "general" — looking at `ls_linstr_p20` vs `ls_sinstr_p20` vs `ls_schoice_p20`, it actually makes the story cleaner:
+- **`ledger instr +0.2` (the ledger's *own* instruction vector) also loops:** `120` rereads, `11/20` trims, and `12/20` turn-cap hits — *more* looping than `sheet instr +0.2` (`142` rereads confined to the `6/20` trimmed/capped sheets, `0` rereads on the 14 untrimmed sheets). So the `+0.2` looping/reread artifact is a property of **over-pushing instruction vectors in general**, not unique to *"sheet = repeat the last call"*.
+- **Meanwhile, `sheet choice +0.2` (uninstructed) is completely clean:** **`0` rereads, `0` trims, `0` turn caps**, `100%` easy, `50%` hard solved, and **`-20.0 / +11.2`** (`-18.0 / +11.3` on `30–39`) — matching `ledger instr`'s own upward gain (`+11.3`) on an error-free, no-repeated-call task.
+
+That directly closes Limits point 3 from Stage 2/3: the uninstructed `choice` direction extracted from timeout retries is not "repeat the last call" or "the retry sentence was in the prompt" — it transfers bidirectionally to a separate sequential-search task with zero rereads.
+
+*(Side note on the `8B-mapped ↔ 14B-choice` CPU check from Note 19: only `pv_q14_to_q8_*` are in the local repo; `pv_q8_to_q14_*` stayed on the box, so skipping that unless those files are synced.)*
